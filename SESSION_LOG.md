@@ -36,6 +36,15 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Do not repeat:** CP-01 unless learner explicitly requests revisiting it.
 - **Elapsed active time:** not measured.
 
+## 2026-12-29 — CP02-WP01 completed
+- **Status:** PASS — assistant completed at learner's explicit request. Model and independent actual numerical evaluation verified; MATLAB script not run in MATLAB.
+- **Model:** Jp=0.009 kg*m^2, Jw=0.000125 kg*m^2, K=0.4905 N*m; state [theta, body speed, relative wheel speed], frictionless model, u=0.
+- **Observed RK4 results:** initial 0/2/5 deg -> final 0/39.705749/94.404539 deg at 0.5 s. Energy drift below 1.1e-12 J, step-halving difference below 6e-9 deg, rotor absolute speed conserved.
+- **Artifacts:** CP-02_Reaction_Wheel/RESULTS.md, wp01_nonlinear.m, wp01_rk4.js, wp01_rk4.csv.
+- **Progress:** 7/24 WPs completed or closed for study progression; 1/24 formally verified, CP-01 remains learner-directed closure.
+- **Next:** CP02-WP02; use existing nonlinear model, do not repeat WP01.
+- **Time spent:** not measured.
+
 ---
 
 ## Session template (copy on every WP completion)
