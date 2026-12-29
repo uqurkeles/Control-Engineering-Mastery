@@ -24,3 +24,8 @@
 
 ## Continuity
 Use the repository as the source of truth. **Before each new session read `STATE.md`, `MASTER_PLAN.md` and active `PLAN.md`**; after each lesson update both checkpoint files. If a session happened locally but its data is not accessible, request the actual model/results rather than fabricating progress.
+
+## Learner-led work and incremental checkpoints
+- Read the checkpoint before assigning anything. Do not repeat completed tasks or require a restart just because another verification item remains open.
+- After each submitted experiment, validated result, or partial lesson, save the actual user code and evidence and update STATE.md and SESSION_LOG.md immediately; do not wait for the entire WP to end or a reminder.
+- Let the learner perform derivations and write code. Provide physical context, parameters, requirements, acceptance criteria and hints; provide complete solutions only on explicit request.
