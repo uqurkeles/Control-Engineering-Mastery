@@ -33,7 +33,10 @@ User code includes pzmap(G), pole(G), damp(G). Exact numeric output was not subm
 - Dominant pole: -14.475294 1/s.
 - Dominant-pole 2% settling estimate: 0.276333 s, approximately 0.16% above the reported MATLAB 0.2759 s.
 
-Study covered; no repeat required. Root Locus is next.
+Study covered; no repeat required.
 
 ## Outstanding verification
-WP01 state-space / transfer-function numerical equivalence and doubled-inertia MATLAB output not yet supplied. Prior inductance/pole study was completed in conversation. Verify outstanding details during a later relevant model-validation task, without repeating completed experiments.
+WP01 state-space / transfer-function numerical equivalence and doubled-inertia MATLAB output not yet supplied. Prior inductance/pole study was completed in conversation. These details remain optional for later verification; do not repeat the project automatically.
+
+## Learner-directed closeout (2026-12-29)
+The learner requested to count WP01–WP06 as completed for study progression and move to CP-02. No new outputs were supplied for WP02.04–06 or WP03–06; their experiment results and acceptance criteria are not independently verified. Study closure is not a technical PASS. All existing actual data above remains unchanged.
