@@ -9,7 +9,7 @@ Five compact engineering labs joining classical control, state-space control, ro
 | Project | Focus | Budget | Status |
 |---|---|---:|---|
 | [CP-01 DC Motor](CP-01_DC_Motor/PLAN.md) | Modeling, identification, classical and digital control | 3–4 h | Closed by learner (partial evidence) |
-| [CP-02 Reaction Wheel](CP-02_Reaction_Wheel/PLAN.md) | Nonlinear dynamics, linearization, LQR, observer | 3–4 h | In progress |
+| [CP-02 Reaction Wheel](CP-02_Reaction_Wheel/PLAN.md) | Nonlinear dynamics, linearization, LQR, observer | 3–4 h | Numerical track closed (Multibody pending) |
 | [CP-03 Robotic Arm](CP-03_Robotic_Arm/PLAN.md) | 2-DOF kinematics, Multibody, tracking, motor sizing | 3–4 h | Not started |
 | [CP-04 Op-Amp](CP-04_OpAmp_Stability/PLAN.md) | Analog loop gain, capacitive loading, compensation | 1–2 h | Not started |
 | [CP-05 LDO](CP-05_LDO_Stability/PLAN.md) | Small-signal stability, ESR/Cout, load transient | 2–3 h | Not started |
@@ -23,7 +23,7 @@ Five compact engineering labs joining classical control, state-space control, ro
 3. Perform **one work package at a time**; no unapproved scope expansion.
 4. After **every task/lesson/work package**, update [STATE.md](STATE.md) and append to [SESSION_LOG.md](SESSION_LOG.md). Do not mark a simulation PASS without verified results.
 
-**Next:** `CP02-WP05 — Simscape Multibody & Validation`.
+**Next:** `CP03-WP01 — 2R Physical Model`.
 
 ## Repository conventions
 
