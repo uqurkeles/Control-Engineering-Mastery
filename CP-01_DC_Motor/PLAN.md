@@ -1,6 +1,6 @@
 # CP-01 — DC Motor Modeling, Identification & Control
 
-**Purpose:** from physical motor equations to validated classical/digital speed control. **Budget:** 3–4 h active. **Status:** NOT STARTED.
+**Purpose:** from physical motor equations to validated classical/digital speed control. **Budget:** 3–4 h active. **Status:** IN PROGRESS.
 
 **Plant:** constant-field brushed DC motor, voltage input `Va`, angular-speed output `ω`; load torque `TL` as disturbance; motor current observed. Simple voltage actuator with saturation; **no switched H-bridge**.
 
@@ -24,4 +24,4 @@ G(s) = ω(s)/Va(s) = Kt / ((L*s+R)*(J*s+b) + Kt*Ke)  [TL=0]
 
 **PASS:** parameters and units recorded; TF and Simscape **nominal steady speed** within ~5% for equal assumptions (explain mismatch); separately validated identification; stable speed controller with near-zero nominal PI steady-state error and specified overshoot/settling; load step, saturation and anti-windup shown; continuous vs discrete comparison done.
 
-**Transfer:** modeling → classical analysis → controller tuning → verification. CP-02 should *not* reteach Bode/PID fundamentals. **Next:** CP01-WP01.
+**Transfer:** modeling → classical analysis → controller tuning → verification. CP-02 should *not* reteach Bode/PID fundamentals. **Next:** CP01-WP02.04 — Root Locus (see STATE.md for verification status).
