@@ -1,6 +1,6 @@
 # CP-02 — Reaction Wheel Inverted Pendulum
 
-**Purpose:** stabilize an inherently unstable nonlinear system around its upright equilibrium. **Budget:** 3–4 h active. **Status:** IN PROGRESS — WP01 PASS (independent numerical verification; MATLAB script unrun); WP02 next.
+**Purpose:** stabilize an inherently unstable nonlinear system around its upright equilibrium. **Budget:** 3–4 h active. **Status:** IN PROGRESS — WP01–WP04 PASS (independent numerical verification; MATLAB scripts unrun); WP05 next.
 
 **Plant:** hinged pendulum body + reaction wheel. Input: motor torque; outputs: body angle, angular speed and wheel speed. Rotation conventions and motor counter-torque must be explicitly defined. **Swing-up excluded**; design is for local upright stabilization.
 
@@ -16,7 +16,7 @@
 
 **PASS:** uncontrolled unstable equilibrium demonstrated; correct controllability/observability evaluation; LQR vs pole placement comparison under equal conditions; nonlinear plant locally stabilizes; at least one disturbance/actuator-limitation experiment; observer validated for an observable sensor arrangement.
 
-**Transfer from CP-01:** state-space foundation, performance measurement and actuator limits. **To CP-03:** nonlinear physics and Multibody joint concepts. **Next:** CP02-WP02.
+**Transfer from CP-01:** state-space foundation, performance measurement and actuator limits. **To CP-03:** nonlinear physics and Multibody joint concepts. **Next:** CP02-WP05.
 
 ## WP01 baseline — educational planar model
 Selected example parameters, not measured hardware data:
@@ -41,3 +41,6 @@ Selected example parameters, not measured hardware data:
 
 ## WP01 completion
 Completed by assistant at learner request. See RESULTS.md, wp01_rk4.csv and code artifacts for verified numerical evidence; MATLAB ode45 script is provided for reproduction but has not been executed in MATLAB.
+
+## WP02–WP04 completion
+See RESULTS.md and wp02_04_* artifacts for executed SciPy results and unrun MATLAB counterpart. Selected controller LQR with R=400 and observer with angle + relative wheel speed sensors. WP05 must still address Multibody and disturbance/limits; use these existing gains and model as the starting point.
