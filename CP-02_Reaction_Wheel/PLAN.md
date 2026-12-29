@@ -1,6 +1,6 @@
 # CP-02 — Reaction Wheel Inverted Pendulum
 
-**Purpose:** stabilize an inherently unstable nonlinear system around its upright equilibrium. **Budget:** 3–4 h active. **Status:** IN PROGRESS — WP01 assigned, not run.
+**Purpose:** stabilize an inherently unstable nonlinear system around its upright equilibrium. **Budget:** 3–4 h active. **Status:** IN PROGRESS — WP01 PASS (independent numerical verification; MATLAB script unrun); WP02 next.
 
 **Plant:** hinged pendulum body + reaction wheel. Input: motor torque; outputs: body angle, angular speed and wheel speed. Rotation conventions and motor counter-torque must be explicitly defined. **Swing-up excluded**; design is for local upright stabilization.
 
@@ -16,7 +16,7 @@
 
 **PASS:** uncontrolled unstable equilibrium demonstrated; correct controllability/observability evaluation; LQR vs pole placement comparison under equal conditions; nonlinear plant locally stabilizes; at least one disturbance/actuator-limitation experiment; observer validated for an observable sensor arrangement.
 
-**Transfer from CP-01:** state-space foundation, performance measurement and actuator limits. **To CP-03:** nonlinear physics and Multibody joint concepts. **Next:** CP02-WP01.
+**Transfer from CP-01:** state-space foundation, performance measurement and actuator limits. **To CP-03:** nonlinear physics and Multibody joint concepts. **Next:** CP02-WP02.
 
 ## WP01 baseline — educational planar model
 Selected example parameters, not measured hardware data:
@@ -38,3 +38,6 @@ Selected example parameters, not measured hardware data:
 - Learner derives equations and equilibrium, implements MATLAB ODE model (ode45), simulates u=0 at theta(0)=0, 2, 5 degrees, both speeds initially zero. Use radians and 0.5 s observation interval; plot body angle and relative wheel speed. At upright, no motion at exact zero; with nonzero perturbation, observe departure from upright. No controller yet.
 - WP01 acceptance: correct torque-reaction signs and inertia treatment, stationary ideal equilibria, uncontrolled instability shown for small nonzero angles. Distinguish simulation evidence from mathematical predictions.
 - Keep the linearization and controller design for WP02 and WP03 respectively.
+
+## WP01 completion
+Completed by assistant at learner request. See RESULTS.md, wp01_rk4.csv and code artifacts for verified numerical evidence; MATLAB ode45 script is provided for reproduction but has not been executed in MATLAB.
