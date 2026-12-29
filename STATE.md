@@ -2,14 +2,14 @@
 
 **Updated:** 2026-12-29 (Europe/Istanbul)  
 **Program version:** 1.0  
-**Study progression:** 10 / 24 WPs completed or administratively closed (41.7%); 1 / 5 projects closed for progression.  
-**Formal verification:** 4 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction, with only partial evidence submitted.  
-**Current work:** **CP02-WP05 — Simscape Multibody & Validation**.
+**Study progression:** 11 / 24 WPs completed or closed for progression (45.8%); 2 / 5 projects closed for progression.  
+**Formal verification:** 4 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
+**Current work:** **CP03-WP01 — 2R Physical Model**.
 
 | Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
 | CP-01 DC Motor | CLOSED BY LEARNER (not fully verified) | 6/6 | None |
-| CP-02 Reaction Wheel | IN PROGRESS | 4/5 | CP02-WP05 |
+| CP-02 Reaction Wheel | NUMERICAL TRACK CLOSED (Multibody pending) | 5/5 | Optional Simscape check |
 | CP-03 Robotic Arm | NOT STARTED | 0/5 | CP03-WP01 |
 | CP-04 Op-Amp | NOT STARTED | 0/4 | CP04-WP01 |
 | CP-05 LDO | NOT STARTED | 0/4 | CP05-WP01 |
@@ -25,7 +25,8 @@
 - Actual independent RK4 experiments (not MATLAB execution): initial angles 0/2/5 deg at u=0 reach 0/39.705749/94.404539 deg at 0.5 s. Max energy drift <1.1e-12 J; step-halving error <6e-9 deg.
 - Artifacts: [RESULTS.md](CP-02_Reaction_Wheel/RESULTS.md), wp01_nonlinear.m (MATLAB ode45 counterpart, unrun in MATLAB), wp01_rk4.js, wp01_rk4.csv.
 - WP02–WP04 PASS (assistant-completed, actual SciPy numerical verification, MATLAB counterpart authored but unrun): controllability rank 3; observability ranks 2/3/3/3; open-loop poles 0,+/-7.3824. Full-state PP and LQR stabilize nonlinear plant; selected LQR R=400, torque 0.14746 Nm and settling 1.543 s. Observer with noisy angle/speed measurements stabilizes with 1.555 s settling and peak torque 0.16585 Nm; RMS angle estimation error 0.02143 deg after 1 s. See RESULTS.md and wp02_04_* artifacts.
-- **Next: WP05** Simscape Multibody model, external disturbance, actuator torque/speed limits and final verification. No physical or Multibody run yet.
+- WP05 numerical PASS: five actual coupled rigid-body RK4 tests with torque saturation, speed governor, external torque pulse and noisy observer. Combined peak applied torque 0.15 Nm, peak relative wheel speed 96.769 rad/s, final settling at 3.800 s. URDF XML/inertia checked; import/controller wiring/Mechanics Explorer not actually run (MATLAB unavailable). See wp05_* files and WP05_MULTIBODY.md. WP05 closed for study progression, not a full technical PASS.
+- **Next: CP03-WP01** 2R physical model; do not repeat CP-02 unless learner requests optional Simscape verification.
 - No swing-up; local upright stabilization only.
 
 ## Workflow
