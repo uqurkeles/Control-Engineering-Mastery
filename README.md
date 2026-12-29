@@ -23,7 +23,7 @@ Five compact engineering labs joining classical control, state-space control, ro
 3. Perform **one work package at a time**; no unapproved scope expansion.
 4. After **every task/lesson/work package**, update [STATE.md](STATE.md) and append to [SESSION_LOG.md](SESSION_LOG.md). Do not mark a simulation PASS without verified results.
 
-**Next:** `CP02-WP01 — Nonlinear Modeling & Upright Equilibrium`.
+**Next:** `CP02-WP02 — Linearization, Controllability & Observability`.
 
 ## Repository conventions
 
