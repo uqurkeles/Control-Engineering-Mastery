@@ -2,41 +2,34 @@
 
 **Updated:** 2026-12-29 (Europe/Istanbul)  
 **Program version:** 1.0  
-**Overall:** 0 / 24 work packages fully verified; 0 / 5 projects completed. CP01-WP01 study finished, formal SS verification pending; WP02 in progress.  
-**Current work:** **CP01-WP02.04 — Root Locus**.
+**Study progression:** 6 / 24 WPs administratively closed (25%); 1 / 5 projects closed for progression.  
+**Formal verification:** 0 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction, with only partial evidence submitted.  
+**Current work:** **CP02-WP01 — Nonlinear Modeling & Upright Equilibrium**.
 
-| Project | Status | Fully verified WPs | Next |
+| Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
-| CP-01 DC Motor | IN PROGRESS | 0/6 | CP01-WP02.04 |
-| CP-02 Reaction Wheel | NOT STARTED | 0/5 | CP02-WP01 |
+| CP-01 DC Motor | CLOSED BY LEARNER (not fully verified) | 6/6 | None |
+| CP-02 Reaction Wheel | IN PROGRESS | 0/5 | CP02-WP01 |
 | CP-03 Robotic Arm | NOT STARTED | 0/5 | CP03-WP01 |
 | CP-04 Op-Amp | NOT STARTED | 0/4 | CP04-WP01 |
 | CP-05 LDO | NOT STARTED | 0/4 | CP05-WP01 |
 
-## CP-01 checkpoint
+## CP-01 closeout
+- Learner explicitly requested to count WP01–WP06 as completed for progression and move on. Do not reinterpret this as proof of execution or a technical PASS.
+- WP02.01 and WP02.02 actual MATLAB output verified; WP02.03 analytical check and user code recorded. WP01 formal state-space/inertia verification and WP02.04–06/WP03–06 experiment outputs not supplied.
+- Existing evidence and user script retained in [CP-01 results](CP-01_DC_Motor/RESULTS.md). No fabricated results or additional MATLAB/Simulink artifacts.
+- Do not reassign CP-01 unless learner requests it; missing evidence remains available for optional later verification.
 
-| Work | Status / evidence |
-|---|---|
-| WP01 Mathematical Modeling | Study completed; voltage-to-speed TF executed and cross-checked against analytical DC gain. Earlier inductance/pole sweep covered. State-space equivalence and doubled-inertia MATLAB outputs not supplied; formal verification pending, not a blocker to WP02. |
-| WP02.01 Step Response | PASS — observed MATLAB results for 12 V, TL=0: DC gain 18.5185 (rad/s)/V; 222.2222 rad/s, 2122.1 rpm; rise 0.1525 s, settling 0.2759 s, OS 0%. |
-| WP02.02 Impulse Response | PASS — observed MATLAB results: unit voltage impulse peak 216.1892 rad/s, t_peak 0.0148 s (sampled). |
-| WP02.03 Pole-Zero Analysis | Covered; user code already calls pzmap, pole, damp. Independent analytical check: poles -14.4753, -186.5247 1/s; no finite zeros; dominant -14.4753 1/s; 4/abs(p_dom)=0.27633 s (0.16% difference from observed settling time). User numeric pole/damp output not supplied; do not repeat the analysis. |
-| WP02.04 Root Locus | NEXT |
-| WP02.05 Frequency Response | Pending |
-| WP02.06 Nyquist Analysis | Pending |
-| WP03–WP06 | Pending |
+## CP-02 checkpoint
+- WP01 assigned, not yet executed: derive nonlinear dynamics of hinged body + reaction wheel; identify upright/hanging equilibria; simulate uncontrolled falling with 2 and 5 degree initial body angles.
+- Parameters and conventions: [CP-02 PLAN.md](CP-02_Reaction_Wheel/PLAN.md), WP01 baseline.
+- No CP-02 simulation evidence yet.
+- Next after WP01 validation: WP02 linearization, controllability/observability and local-model comparison.
+- No swing-up; local upright stabilization only. Avoid repeating CP-01 classical analysis.
 
-## Model and artifacts
-- Educational motor (not manufacturer data): 12 V, R=2 ohm, L=10 mH, Kt=Ke=0.05 SI, J=1e-4 kg*m^2, b=1e-4 N*m*s/rad.
-- User's actual submitted MATLAB script: [wp02_analysis.m](CP-01_DC_Motor/wp02_analysis.m).
-- Observed versus independently calculated results: [RESULTS.md](CP-01_DC_Motor/RESULTS.md).
-- Prior model scripts: parameters.m, wp01_model.m.
-
-## Next session
-1. Resume directly at **WP02.04 Root Locus** using existing G. No rebuilding or repeated step/impulse/pole analysis.
-2. Learner performs P-feedback root-locus experiment; then Bode/margins and Nyquist.
-3. When convenient in later model validation, confirm the outstanding WP01 SS equivalence/inertia evidence; no repeat of completed study.
-4. Update STATE.md and append SESSION_LOG.md after each task/lesson, including partial checkpoints. Save user-submitted code and actual numeric outputs.
-5. Give tasks, physical context, parameters, and acceptance criteria; learner writes code and derives results. Give hints before solutions unless explicitly requested.
+## Workflow
+- Read this state, MASTER_PLAN.md and active PLAN.md before starting.
+- Give tasks, physical context, parameters and acceptance criteria; learner writes code/derives results. Hints before complete solutions unless explicitly requested.
+- Update STATE.md and append SESSION_LOG.md after every task/lesson; save actual artifacts/results. Distinguish study closure from verified technical PASS.
 
 **Elapsed active time:** not measured.
