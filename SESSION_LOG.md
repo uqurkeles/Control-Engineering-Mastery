@@ -18,6 +18,16 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Artifacts:** CP-01_DC_Motor/parameters.m and wp01_model.m (unexecuted MATLAB scripts).
 - **Next:** execute in MATLAB, inspect matching TF/SS poles and inertia comparison; review conceptual questions. Do not mark PASS until results actually verified.
 
+## 2026-12-29 — CP01-WP01 and WP02.01–03 continuation
+- **Status:** WP01 study finished; formal verification partial (SS/inertia outputs not supplied). WP02.01 and WP02.02 PASS. WP02.03 covered, analytical check recorded; numeric pole/damp output not supplied.
+- **User work:** created the armature-voltage-to-speed TF; explored inductance and poles previously; ran step and impulse response in MATLAB; already included pzmap, pole and damp in submitted script.
+- **Observed MATLAB:** DC gain 18.5185 (rad/s)/V; 12 V no-load speed 222.2222 rad/s / 2122.1 rpm; rise time 0.1525 s; settling time 0.2759 s; overshoot 0%. Unit impulse peak 216.1892 rad/s at 0.0148 s.
+- **Independent calculations (not user MATLAB output):** poles -14.4753 and -186.5247 1/s; no finite zeros; dominant settling estimate 0.27633 s (0.16% from observed value); unit impulse theoretical peak 216.18978 rad/s at 0.014857 s.
+- **Artifacts:** CP-01_DC_Motor/wp02_analysis.m (user-submitted code); CP-01_DC_Motor/RESULTS.md (evidence ledger).
+- **Do not repeat:** motor TF, inductance sensitivity, step, impulse, pole-zero basics.
+- **Next:** CP01-WP02.04 Root Locus, then frequency response and Nyquist. Keep missing SS/inertia run evidence as a later verification item, not a reason to restart.
+- **Elapsed active time:** not measured.
+
 ---
 
 ## Session template (copy on every WP completion)
