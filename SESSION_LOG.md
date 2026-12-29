@@ -45,6 +45,16 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Next:** CP02-WP02; use existing nonlinear model, do not repeat WP01.
 - **Time spent:** not measured.
 
+## 2026-12-29 — CP02-WP02–WP04 completed in one session
+- **Status:** PASS for WP02, WP03, WP04 (assistant execution by explicit learner request). Actual SciPy RK45 calculations/experiments; MATLAB script supplied, not run in MATLAB.
+- **WP02:** linearized matrices, open-loop poles 0 and +/-7.3824; controllability rank 3, observability ranks 2/3/3/3; nonlinear/linear comparison at 2/5/15 deg.
+- **WP03:** identical nonlinear trials, PP and LQR plus Q/R sweeps. Selected LQR R=400, K=[-1.68978513,-0.22156318,-0.0005]; 1.543 s settling and 0.147462 Nm peak effort. R increase reduces baseline LQR peak torque; angle-weight x4 candidate rejected for nominal torque.
+- **WP04:** observer poles -18,-15,-16; nonlinear plant, initial estimate mismatch and deterministic sensor noise. Noisy case: 1.555 s body settling, 0.165848 Nm peak torque, 0.02143 deg RMS angle error after 1 s. Assertions passed.
+- **Artifacts:** CP-02_Reaction_Wheel/wp02_04_control.m, wp02_04_verify.py, wp02_04_metrics.json, wp02_04_traces.csv; RESULTS.md.
+- **Progress:** 10/24 study WPs completed or closed; 4/24 technically verified. CP-02 at 4/5.
+- **Next:** WP05 Simscape Multibody, disturbance and actuator limits; no earlier work repeated.
+- **Time spent:** not measured.
+
 ---
 
 ## Session template (copy on every WP completion)
