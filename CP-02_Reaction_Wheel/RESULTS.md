@@ -96,3 +96,29 @@ Angle estimation error enters +/-0.1 deg at 0.329 s (clean), 0.335 s (noisy); al
 - wp02_04_traces.csv: actual downsampled simulation trajectories (10 Hz WP03–04, 20 Hz WP02).
 - wp02_04_control.m: MATLAB counterpart (requires Control System Toolbox); not executed in MATLAB here.
 - WP05 remains: Simscape Multibody, physical-model validation, external disturbance and actuator limits; do not claim hardware or Multibody results yet.
+
+## WP05 — Coupled rigid-body simulation, disturbance and actuator limits
+**Status:** numerical validation PASS; actual Simscape Multibody execution/Mechanics Explorer verification pending (MATLAB unavailable). Study progression closed; not a full technical Multibody PASS.
+
+Independent rigid-body mass matrix M=[[0.009125,0.000125],[0.000125,0.000125]] kg*m^2; solves M*[theta_ddot,phi_ddot]^T=[0.4905*sin(theta)+d,u]^T directly. Direct numerical cross-check with reduced WP01 equations passed. Reaction motor torque acts in relative joint, disturbance d about body pivot.
+
+Existing LQR R=400 + Luenberger observer; true initial body angle 5 deg and both speeds zero, estimate zero; identical deterministic sensor noise from WP04. Sampled control and RK4, dt=1 ms; 6 s. Actual applied torque fed back to observer. Torque clipping and predictive wheel-speed governor (0.2 rad/s safety margin, ideal measured relative speed, known disturbance magnitude bound) act on actuator command; speed is not artificially clipped. Pulse d=+0.02 Nm at t=2–2.15 s in disturbance and combined cases. All numeric assertions passed.
+
+| Case | Torque limit (Nm) | Peak applied torque (Nm) | Speed cap (rad/s) | Peak relative wheel speed (rad/s) | Final settling time (s, +/-0.1 deg) | Torque-clipped samples | Governor-active samples |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| nominal | 0.25 | 0.167146 | 100 | 96.546 | 1.554 | 0 | 0 |
+| disturbance | 0.25 | 0.167146 | 100 | 96.546 | 3.800 | 0 | 0 |
+| torque_limit | 0.12 | 0.120000 | 100 | 97.170 | 1.440 | 71 | 0 |
+| speed_limit | 0.25 | 0.167146 | 60 | 59.800 | 1.723 | 0 | 344 |
+| combined | 0.15 | 0.150000 | 100 | 96.769 | 3.800 | 35 | 0 |
+
+Combined case: initial recovery 1.530 s, second recovery at t=3.800 s (1.650 s after disturbance removed), final body angle -0.001527 deg. Post-pulse peak 1.70326 deg. 0.5 ms rerun: 3.800 s final settling, peak 0.15 Nm, peak wheel speed 96.5322 rad/s, sampled controller period changed as well so this is a sensitivity check, not a pure integrator convergence proof. Torque and speed ceilings held for sampled test trajectories only; no global robustness claim.
+ 
+Artifacts:
+- wp05_verify.py, wp05_metrics.json, wp05_traces.csv (actual executed coupled rigid-body numerical experiment).
+- wp05_reaction_wheel.urdf — XML parsed; planar Jp,Jw,Kg confirmed against baseline. Geometry prepared for import, not a validated Simscape model.
+- wp05_replay.m — MATLAB plotting/3D replay from sampled CSV, not executed here.
+- WP05_MULTIBODY.md — import, actuation, sensing, disturbance, limit and comparison procedure. Actual Simscape validation remains optional follow-up before claiming full tool-specific PASS.
+
+## CP-02 closeout
+All mathematical and numerical design tasks finished (WP01–04 fully technically verified, WP05 numerical PASS with Simscape-specific check pending). Move to CP-03 for study progression; do not claim full Multibody or real-hardware validation. Learner-requested assistant execution, not proof of independent learner competency.
