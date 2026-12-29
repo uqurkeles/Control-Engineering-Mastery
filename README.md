@@ -8,7 +8,7 @@ Five compact engineering labs joining classical control, state-space control, ro
 
 | Project | Focus | Budget | Status |
 |---|---|---:|---|
-| [CP-01 DC Motor](CP-01_DC_Motor/PLAN.md) | Modeling, identification, classical and digital control | 3–4 h | Not started |
+| [CP-01 DC Motor](CP-01_DC_Motor/PLAN.md) | Modeling, identification, classical and digital control | 3–4 h | In progress |
 | [CP-02 Reaction Wheel](CP-02_Reaction_Wheel/PLAN.md) | Nonlinear dynamics, linearization, LQR, observer | 3–4 h | Not started |
 | [CP-03 Robotic Arm](CP-03_Robotic_Arm/PLAN.md) | 2-DOF kinematics, Multibody, tracking, motor sizing | 3–4 h | Not started |
 | [CP-04 Op-Amp](CP-04_OpAmp_Stability/PLAN.md) | Analog loop gain, capacitive loading, compensation | 1–2 h | Not started |
@@ -21,9 +21,9 @@ Five compact engineering labs joining classical control, state-space control, ro
 1. Read [STATE.md](STATE.md) to identify the **single next work package**.
 2. Read [MASTER_PLAN.md](MASTER_PLAN.md) and the project's `PLAN.md` for the agreed scope, experiments and PASS criteria.
 3. Perform **one work package at a time**; no unapproved scope expansion.
-4. At the end of **every lesson/work package**, update [STATE.md](STATE.md) and append to [SESSION_LOG.md](SESSION_LOG.md). Do not mark a simulation PASS without verified results.
+4. After **every task/lesson/work package**, update [STATE.md](STATE.md) and append to [SESSION_LOG.md](SESSION_LOG.md). Do not mark a simulation PASS without verified results.
 
-**Next:** `CP01-WP01 — DC Motor Mathematical Modeling`.
+**Next:** `CP01-WP02.04 — Root Locus`.
 
 ## Repository conventions
 
