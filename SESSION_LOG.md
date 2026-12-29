@@ -55,6 +55,15 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Next:** WP05 Simscape Multibody, disturbance and actuator limits; no earlier work repeated.
 - **Time spent:** not measured.
 
+## 2026-12-29 — CP02-WP05 numerical closeout
+- **Status:** numerical PASS; tool-specific Simscape verification pending. Closed for study progression at learner's request to finish in one go, no fabricated Multibody run.
+- **Executed:** independent 2x2 coupled inertia model, five 6 s sampled nonlinear cases with previous LQR/observer, torque cap, predictive relative-wheel-speed governor and pulse disturbance. All numerical assertions passed.
+- **Results:** nominal settling 1.554 s; pulse final settling 3.800 s; tight torque case peak 0.12 Nm (71 clipped samples); tight speed case peak 59.8000 rad/s (344 governor samples). Combined peak torque 0.15 Nm, speed 96.7688 rad/s, final settling 3.800 s. 
+- **Artifacts:** wp05_verify.py, wp05_metrics.json, wp05_traces.csv, wp05_reaction_wheel.urdf (XML/inertia checked), wp05_replay.m (unrun in MATLAB), WP05_MULTIBODY.md. Actual Simscape import/compiled network/Mechanics Explorer not verified.
+- **Progress:** 11/24 study WPs closed; 4/24 fully verified; two projects closed for progression with evidence caveats.
+- **Next:** CP03-WP01, 2R physical arm model.
+- **Time spent:** not measured.
+
 ---
 
 ## Session template (copy on every WP completion)
