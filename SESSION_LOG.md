@@ -28,6 +28,14 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Next:** CP01-WP02.04 Root Locus, then frequency response and Nyquist. Keep missing SS/inertia run evidence as a later verification item, not a reason to restart.
 - **Elapsed active time:** not measured.
 
+## 2026-12-29 — CP-01 administrative closeout; CP-02 initiated
+- **Learner decision:** "geç diğer projeye wp6ya kadar yaptım say" — count all six CP-01 WPs as closed for progression and advance.
+- **Evidence:** prior observed step/impulse results and analytical pole check retained. No new simulation output, controller metrics, or model files supplied for the remaining tasks. No new technical PASS assigned.
+- **Study progression:** 6/24 WPs closed; 1/5 projects closed by learner decision. Formal full-WP verification remains 0/24.
+- **Next:** CP02-WP01 nonlinear modeling and upright equilibrium. Baseline selected for an educational planar reaction-wheel pendulum; WP01 task assigned, execution pending.
+- **Do not repeat:** CP-01 unless learner explicitly requests revisiting it.
+- **Elapsed active time:** not measured.
+
 ---
 
 ## Session template (copy on every WP completion)
