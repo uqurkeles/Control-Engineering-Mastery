@@ -1,6 +1,6 @@
 # Applied Control Engineering — Master Plan v1.0
 
-**Approved:** 29 December 2026 | **Current state:** all projects NOT STARTED; next `CP01-WP01`.
+**Approved:** 29 December 2026 | **Current state:** see STATE.md (CP-01 in progress; next `CP01-WP02.04`).
 
 ## Mission
 
