@@ -1,6 +1,6 @@
 # Applied Control Engineering — Master Plan v1.0
 
-**Approved:** 29 December 2026 | **Current state:** see STATE.md (CP-01 closed by learner, not fully verified; next `CP02-WP05`).
+**Approved:** 29 December 2026 | **Current state:** see STATE.md (CP-01 closed by learner, not fully verified; CP-02 numerical track closed, Multibody pending; next `CP03-WP01`).
 
 ## Mission
 
