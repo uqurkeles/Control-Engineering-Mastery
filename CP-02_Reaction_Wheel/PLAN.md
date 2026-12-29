@@ -1,6 +1,6 @@
 # CP-02 — Reaction Wheel Inverted Pendulum
 
-**Purpose:** stabilize an inherently unstable nonlinear system around its upright equilibrium. **Budget:** 3–4 h active. **Status:** NOT STARTED.
+**Purpose:** stabilize an inherently unstable nonlinear system around its upright equilibrium. **Budget:** 3–4 h active. **Status:** IN PROGRESS — WP01 assigned, not run.
 
 **Plant:** hinged pendulum body + reaction wheel. Input: motor torque; outputs: body angle, angular speed and wheel speed. Rotation conventions and motor counter-torque must be explicitly defined. **Swing-up excluded**; design is for local upright stabilization.
 
@@ -17,3 +17,24 @@
 **PASS:** uncontrolled unstable equilibrium demonstrated; correct controllability/observability evaluation; LQR vs pole placement comparison under equal conditions; nonlinear plant locally stabilizes; at least one disturbance/actuator-limitation experiment; observer validated for an observable sensor arrangement.
 
 **Transfer from CP-01:** state-space foundation, performance measurement and actuator limits. **To CP-03:** nonlinear physics and Multibody joint concepts. **Next:** CP02-WP01.
+
+## WP01 baseline — educational planar model
+Selected example parameters, not measured hardware data:
+
+| Quantity | Symbol | Value |
+|---|---|---:|
+| Pendulum body mass, excluding wheel | m_b | 0.25 kg |
+| Body COM distance from pivot | l_b | 0.12 m |
+| Body inertia about pivot, excluding wheel | J_b | 0.005 kg*m^2 |
+| Wheel mass | m_w | 0.10 kg |
+| Wheel center distance from pivot | l_w | 0.20 m |
+| Wheel radius (solid disk approximation) | r_w | 0.05 m |
+| Gravitational acceleration | g | 9.81 m/s^2 |
+
+- Body angle theta is measured from upright, clockwise positive. Relative wheel angle phi is clockwise positive relative to the body. Wheel absolute angular velocity is theta_dot + phi_dot.
+- Motor torque u is positive on the rotor and acts with equal opposite torque on the body. Ideal rigid body/disc, fixed frictionless pivot, frictionless wheel bearing, no electrical motor dynamics for now.
+- Include wheel center translation inertia in body-side pivot inertia; model wheel spin inertia separately (do not double-count). Derive from the given dimensions and masses.
+- State for initial nonlinear simulation: body angle, body angular speed, relative wheel angular speed; wheel orientation not needed for this symmetric rotor.
+- Learner derives equations and equilibrium, implements MATLAB ODE model (ode45), simulates u=0 at theta(0)=0, 2, 5 degrees, both speeds initially zero. Use radians and 0.5 s observation interval; plot body angle and relative wheel speed. At upright, no motion at exact zero; with nonzero perturbation, observe departure from upright. No controller yet.
+- WP01 acceptance: correct torque-reaction signs and inertia treatment, stationary ideal equilibria, uncontrolled instability shown for small nonzero angles. Distinguish simulation evidence from mathematical predictions.
+- Keep the linearization and controller design for WP02 and WP03 respectively.
