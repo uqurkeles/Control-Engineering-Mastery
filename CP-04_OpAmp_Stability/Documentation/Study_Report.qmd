@@ -1,0 +1,58 @@
+---
+title: "Op-Amp Kararlılığı ve Kompanzasyon"
+subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.1"
+author: "Uğur Keleş"
+lang: tr
+format:
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1.1"
+    papersize: a4
+    toc-title: İçindekiler
+    toc-depth: 3
+    mainfont: Libertinus Serif
+    fontsize: 11pt
+    margin:
+      x: 2.4cm
+      y: 2.5cm
+---
+
+{{< pagebreak >}}
+
+```{=typst}
+#set table(
+  inset: (x: 6pt, y: 5pt),
+  fill: (x, y) => if y == 0 { rgb("edf0f3") } else { white },
+)
+#set table.cell(stroke: 0.45pt + rgb("b5bec6"), inset: (x: 6pt, y: 5pt))
+#show table.cell.where(y: 0): set text(weight: "bold")
+#set par(justify: true, leading: 0.52em, spacing: 0.62em)
+```
+
+# Özet {.unnumbered}
+
+Bu çalışma, bir op-amp'ın kontrol sistemi olarak modellenmesi, geri besleme döngüsünün incelenmesi ve kapasitif yük altında kararlılığının değerlendirilmesi üzerine kuruldu. Amaç, klasik kontrol teorisindeki frekans cevabı ve kararlılık kavramlarını analog elektronik devreler üzerinde uygulamak ve bunları 125 W Buck Converter projesindeki kompanzasyon tasarımına taşımak.
+
+Bu sürümde WP01'in ilk kısmı, yani tek dominant kutuplu, yüksüz op-amp modeli ve kullanıcının MATLAB analiz kodu incelendi. Kapalı döngü deneyleri ve LTspice doğrulaması henüz yapılmadı. Rapordaki teorik sonuçlar ölçüm veya doğrulanmış MATLAB çıktısı olarak sunulmadı.
+
+| İş paketi | Durum |
+|---|---|
+| WP01 - Modelleme ve geri besleme | Devam ediyor; open-loop kodu incelendi |
+| WP02 - Loop gain ve kapasitif yük | Bekliyor |
+| WP03 - Kompanzasyon | Bekliyor |
+| WP04 - Doğrulama | Bekliyor |
+
+{{< pagebreak >}}
+
+{{< include Sections/_01-modeling.qmd >}}
+
+{{< include Sections/_02-open-loop.qmd >}}
+
+# Kaynaklar {.unnumbered}
+
+1. Norman S. Nise, *Control Systems Engineering*, 7. baskı, Bölüm 10, özellikle §10.2 (Bode plots, s. 531) ve §10.7 (gain ve phase margin, s. 566).
+2. George Ellis, *Control System Design Guide*, 4. baskı, Elsevier, 2012, §2.5.1–2.5.2 (s. 22–23) ve §2.6.2 (s. 27). Frekans cevabı ve kararlılık için başvuru.
+3. CP04-WP01, kullanıcının 30.12.2026 tarihinde sunduğu MATLAB kodu (bu dokümanın ilgili bölümünde aynen gösterilmiştir).
+
+Kaynak 1 ve 2 kontrol teorisi içindir. Op-amp parametreleri bu kitaplardan veya bir üretici datasheet'inden alınmamış, eğitim modeli için seçilmiştir.
