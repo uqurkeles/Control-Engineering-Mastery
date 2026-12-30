@@ -30,9 +30,9 @@
 - No swing-up; local upright stabilization only.
 
 ## CP-04 checkpoint
-- WP01 PARTIAL: learner submitted the first-order open-loop MATLAB model with A0=1e5, GBW=1 MHz, Ro=50 ohm, beta=1; dominant pole, Bode, margin, pole, dcgain and bandwidth code reviewed for consistency. Closed-loop code and four MATLAB plots subsequently supplied; margin plot explicitly shows GM=Inf, PM=90 deg, gain crossover 6.28e6 rad/s. Step response monotonic; time scale obscured, numeric command-window output pending.
+- WP01 PARTIAL: learner submitted the first-order open-loop MATLAB model with A0=1e5, GBW=1 MHz, Ro=50 ohm, beta=1; dominant pole, Bode, margin, pole, dcgain and bandwidth code reviewed for consistency. Closed-loop code and four MATLAB plots subsequently supplied; margin plot explicitly shows GM=Inf, PM=90 deg, gain crossover 6.28e6 rad/s. Step response monotonic; new screenshot confirms microsecond scale; numeric command-window output pending.
 - [Study report v0.2](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
-- Next: confirm numeric closed-loop outputs and step time units, then LTspice validation. No CP04 WP marked PASS.
+- Next: confirm numeric closed-loop outputs, then LTspice validation. No CP04 WP marked PASS.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
