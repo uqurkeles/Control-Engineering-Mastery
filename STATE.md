@@ -34,7 +34,8 @@
 - [Study report v0.3](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
 - LTspice open-loop and voltage-follower AC verified from learner plots: 1 Hz closed-loop gain -86.858466 µdB; 992.07788 kHz magnitude -2.9760653 dB, phase -44.770988 deg; low-frequency group delay 159.14841 ns. Open-loop 10 Hz gain 96.989835 dB, phase -44.99911 deg.
 - LTspice transient PASS: PWL 0–100 mV in 1 ns; rise time approximately 349.58 ns (cursor thresholds approximate), settling approximately 625.21 ns from step onset (98.029 mV), output 99.998653 mV at 2 µs, no visible overshoot. Matches analytical model. Actual .asc files remain local; evidence is screenshots.
-- Next: CP04-WP02, loop injection and capacitive loading.
+- WP02.1 PASS (unloaded): learner inserted DC 0 / AC 1 source in feedback, set input AC 0, plotted -V(out)/V(fb). Graph approximately 100 dB low-frequency gain, 1 MHz crossing, phase approaches -90 deg. Consistent with MATLAB; exact cursor values not supplied.
+- Next: WP02.2 capacitive-load mathematical model and subsequent sweep. WP02 remains partial.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
