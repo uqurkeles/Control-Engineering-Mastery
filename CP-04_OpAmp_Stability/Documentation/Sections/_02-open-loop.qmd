@@ -59,7 +59,7 @@ Düşük frekansta kazanç yaklaşık sabittir ve faz gecikmesi küçüktür. Do
 
 ## Geri besleme ve kararlılık ölçütleri
 
-Negatif geri besleme sisteminde çıkışın bir kısmı girişteki referanstan çıkarılır. Açık çevrim kazancı $A(s)$ op-amp'a aitken, döngü kazancı (loop gain) $L(s)=\beta(s)A(s)$ geri besleme yolunu da içerir. Kapalı çevrim kazancı ise girişten çıkışa tanımlanan transfer fonksiyonudur; bu WP'nin sonraki aşamasında öğrenci tarafından oluşturulacaktır.
+Negatif geri besleme sisteminde çıkışın bir kısmı girişteki referanstan çıkarılır. Açık çevrim kazancı $A(s)$ op-amp'a aitken, döngü kazancı (loop gain) $L(s)=\beta(s)A(s)$ geri besleme yolunu da içerir. Kapalı çevrim kazancı ise girişten çıkışa tanımlanan transfer fonksiyonudur; takip eden bölümde öğrenci tarafından hazırlanan voltage follower modeli incelenir.
 
 MATLAB'da `margin(beta*A)` ile döngü kazancının kararlılık marjları incelenir. Gain crossover frequency, döngü kazancı genliğinin 1 olduğu frekanstır. Phase margin bu noktada fazın -180°'ye olan açısal uzaklığıdır. Gain margin, fazın -180° olduğu frekanstaki kazancın 0 dB'ye olan uzaklığıdır. Sonlu bir -180° geçişi yoksa sonlu gain margin ölçümü oluşmayabilir.
 
@@ -74,11 +74,12 @@ Bu modelde tek kutup bulunması gerçek op-amp'ın her yük altında kararlı ol
 | Açık çevrim DC gain | Verilen $A_0$ ile tutarlı olmalı |
 | Bode ve margin komutları | Doğru kullanım |
 | Çıkış direnci | Tanımlı, ancak yüksüz modele dahil değil |
-| MATLAB sayısal sonuçları | Kullanıcı çıktısı henüz sunulmadı |
-| Kapalı çevrim ve LTspice | Bekliyor |
+| MATLAB margin grafiği | GM = Inf; PM = 90°; crossover 6.28 × 10^6 rad/s |
+| Kapalı çevrim | Kod ve grafikler sonraki bölümde | 
+| LTspice | Bekliyor |
 
 MATLAB'ın frekans sonuçları varsayılan olarak rad/s cinsindedir. Hz ile karşılaştırmadan önce $2\pi$ dönüşümü uygulanmalıdır. `bandwidth(A)` açık çevrim düşük frekans kazancına göre -3 dB noktasını verir; GBW ile aynı büyüklük değildir.
 
 ## Sıradaki çalışma
 
-Öğrenci voltage follower'ın kapalı çevrim modelini hazırlayacak, kutbunu, DC kazancını, bant genişliğini ve basamak cevabını inceleyecek. Açık çevrimle farklarını fiziksel olarak yorumlayacak. Sonrasında LTspice modeli ile karşılaştırma yapılacak. Bu aşamaların hesapları ve simülasyon çıktıları henüz rapora eklenmedi.
+Sonraki bölümde öğrencinin kapalı çevrim modelini, Bode ve basamak cevaplarını karşılaştırıyoruz. LTspice doğrulaması henüz yapılmadı.
