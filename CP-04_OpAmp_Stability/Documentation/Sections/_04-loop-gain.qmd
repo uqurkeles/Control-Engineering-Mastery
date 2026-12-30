@@ -1,0 +1,22 @@
+# Döngü kazancı ölçümü (WP02)
+
+## Gerilim enjeksiyonu
+
+Gerilim izleyicide açık çevrim kazancı $A(s)$, döngü kazancı $L(s)=A(s)\beta(s)$ ve kapalı çevrim kazancı $A(s)/(1+L(s))$ farklı tanımlardır. Yüksüz voltage follower için $\beta=1$ olduğundan $L(s)=A(s)$ sayısal olarak aynı eğriyi verir.
+
+Öğrenci, normal giriş kaynağını AC 0 olarak ayarlayıp OUT ve E1'in negatif kontrol terminali (FB) arasına DC 0, AC 1 gerilim kaynağı ekledi. DC geri besleme korunur. E1 giriş empedansı ideal olarak sonsuz olduğundan bu enjeksiyon noktası gerilim enjeksiyonuna uygundur. Küçük sinyalde
+
+$$
+V_{out}=-A(s)V_{FB},\qquad
+L(s)=-\frac{V_{out}}{V_{FB}}
+$$
+
+olur. Eksi işareti, negatif geri besleme işaretini karakteristik denklem $1+L(s)=0$ konvansiyonuna uygun olarak ayırır.
+
+LTspice'ta `-V(out)/V(fb)` çizildi. Ekran görüntüsünde düşük frekans kazancı yaklaşık 100 dB, 0 dB geçişi yaklaşık 1 MHz ve faz -90°'ye yaklaşmaktadır. Bu, WP01 MATLAB döngü kazancı ile uyumludur. Cursor ile kesin sayısal değer alınmadığı için ölçüm yaklaşık grafik okumasıdır; beklenen PM yaklaşık 90° ve sonlu GM geçişi yoktur. WP02.1 PASS (yüksüz model, grafik doğrulaması).
+
+Bu yöntem gerçek analog devrelerde DC çalışma noktasını ve AC yüklenmesini koruyarak döngü kararlılığını incelemek için kullanılır. Gerilim enjeksiyonunun doğruluğu enjeksiyon noktasının empedans ilişkisine bağlıdır; her devrede rastgele bir noktadan aynı oran alınamaz.
+
+## Sıradaki adım
+
+Kapasitif yük modellemesi ve yük altında loop gain taraması. Önce öğrenci modelini çıkaracak; çözüm ve sayısal sonuçlar çalışma tamamlandıktan sonra raporlanacak.
