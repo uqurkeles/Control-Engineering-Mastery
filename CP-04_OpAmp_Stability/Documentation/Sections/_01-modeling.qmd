@@ -1,0 +1,47 @@
+# Op-amp fiziksel modeli ve tasarım gereksinimleri
+
+## Sistem tanımı
+
+İdeal bir op-amp'ın açık çevrim kazancının sonsuz, giriş akımının sıfır ve çıkış direncinin sıfır olduğu kabul edilir. Gerçek bir op-amp'ta ise diferansiyel girişte oluşan gerilim farkı sonlu kazançlı yükseltme katlarında işlenir. İç kapasitanslar ve dirençler bu katların frekans cevabını sınırlar. Çıkış katı da yükten tamamen bağımsız değildir.
+
+Bu nedenle elektronik devrenin hem statik kazancını hem de dinamik davranışını temsil eden bir model gerekiyor. İlk aşamada frekans cevabına odaklanıp yüksek mertebeli kutupları ve büyük sinyal davranışını ihmal ediyoruz.
+
+| Sembol | Tanım | Değer |
+|---|---|---:|
+| $A_0$ | DC açık çevrim kazancı | 100 000 V/V |
+| GBW | Gain-bandwidth product | 1 MHz |
+| $R_o$ | Açık çevrim çıkış direnci | 50 Ω |
+| $V_S$ | Besleme rayları (tasarım girdisi) | ±5 V |
+| $\beta$ | Geri besleme katsayısı | 1 |
+
+Bu değerler belirli bir ticari op-amp'a ait değildir. İlk modelde çıkış yüksüzdür. Dolayısıyla $R_o$ üzerinden akım akmadığı için açık çevrim gerilim transfer fonksiyonu üzerinde etkisi görülmez. Besleme rayları da doğrusal modelde sınır olarak uygulanmamıştır. Yük, çıkış akımı, saturation ve slew rate ilerleyen deneylerde ayrı ele alınacaktır.
+
+## Tek dominant kutuplu açık çevrim model
+
+Diferansiyel giriş gerilimi $v_d=v_+-v_-$ olarak tanımlanır. Op-amp'ın küçük sinyal açık çevrim transfer fonksiyonu
+
+$$
+A(s)=\frac{V_o(s)}{V_d(s)}=\frac{A_0}{1+s/\omega_p}
+$$ {#eq-open-loop}
+
+şeklinde yazılır. $s$ Laplace değişkeni, $\omega_p$ dominant kutbun açısal frekansıdır (rad/s). Kutupla zaman sabiti arasında
+
+$$
+p=-\omega_p,\qquad \tau=\frac{1}{\omega_p},\qquad \omega_p=2\pi f_p
+$$ {#eq-pole}
+
+ilişkisi vardır. $f_p$ Hz cinsinden kutup frekansıdır. Negatif reel kutup, yüksüz modelin doğal cevabının zamanla azaldığını gösterir.
+
+Bir kutup açık çevrim kazancını düşük frekanstaki değerine göre -3 dB yaptığı noktayı belirler. Bu noktanın üzerinde kazanç asimptotik olarak her frekans dekadında 20 dB azalır. Fiziksel olarak iç yükseltme katlarının hızlı değişen giriş farklarını düşük frekanstaki kadar kuvvetli yükseltememesi söz konusudur.
+
+## Gain-bandwidth product
+
+Tek kutuplu modelde kutup frekansının oldukça üzerinde kazanç yaklaşık $A_0 f_p/f$ olur. Bu bölgede kazanç ile frekansın çarpımı yaklaşık sabittir. Bu nedenle model için
+
+$$
+f_p\simeq\frac{GBW}{A_0}
+$$ {#eq-gbw}
+
+bağıntısı kullanılır. Verilen modelde kazanç-frekans ayrımı çok büyük olduğundan yaklaşım yeterlidir. GBW ile açık çevrim -3 dB bant genişliği birbirinin yerine kullanılmamalıdır. Unity-gain frekansı ise açık çevrim kazancının 1 V/V (0 dB) olduğu noktadır; tek dominant kutup modelinde GBW'ye çok yakındır.
+
+Bir sonraki adım, geri besleme etkisini incelemek üzere açık çevrim, döngü ve kapalı çevrim transfer fonksiyonlarını birbirinden ayırmaktır.
