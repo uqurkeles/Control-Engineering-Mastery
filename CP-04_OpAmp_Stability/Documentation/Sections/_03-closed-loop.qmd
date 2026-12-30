@@ -1,0 +1,70 @@
+# Voltage follower ve kapalı çevrim (WP01)
+
+## Geri beslemenin fiziksel anlamı
+
+Open-loop modelde op-amp diferansiyel giriş gerilimini yükseltir. Çıkış doğrudan inverting girişe bağlandığında $\beta=1$ olur ve $e=V_{in}-V_{out}$ hata gerilimi yükseltilir. Çıkış girişin altında kaldığında hata pozitiftir; op-amp çıkışı yükseltir. Çıkış girişin üzerine çıktığında hata negatiftir. Böylece negatif geri besleme çıkışı referansa yaklaştırır.
+
+$$
+V_{out}=A(s)(V_{in}-\beta V_{out})
+$$ {#eq-feedback-error}
+
+Buradan kapalı çevrim transfer fonksiyonu
+
+$$
+A_{cl}(s)=\frac{A(s)}{1+\beta A(s)}
+=\frac{A_0}{1+\beta A_0+s/\omega_p}
+$$ {#eq-closed-loop}
+
+elde edilir. DC kazanç $A_0/(1+\beta A_0)$, kapalı çevrim kutbu ise $-\omega_p(1+\beta A_0)$ olur. İç op-amp'ın fiziksel dominant kutbu değişmedi; geri beslemeli sistemin giriş-çıkış dinamiği değişti.
+
+## MATLAB uygulaması
+
+Öğrencinin open-loop koduna yaptığı ek (30.12.2026):
+
+```matlab
+%% Closed-Loop Model
+Acl = feedback(A, beta)
+
+%% Closed-Loop Analysis
+Acl_DC = dcgain(Acl)
+Acl_DC_dB = 20*log10(Acl_DC)
+
+p_cl = pole(Acl)
+
+BW_cl = bandwidth(Acl);     % rad/s
+BW_cl_Hz = BW_cl/(2*pi)      % Hz
+
+%% Open-Loop vs Closed-Loop Bode
+figure;
+bode(A, Acl);
+grid on;
+legend('Open-Loop', 'Closed-Loop');
+title('Open-Loop vs Closed-Loop Frequency Response');
+
+%% Closed-Loop Step Response
+figure;
+step(Acl);
+grid on;
+title('Voltage Follower Step Response');
+
+info = stepinfo(Acl)
+```
+
+## Sonuçların karşılaştırılması
+
+| Büyüklük | Açık çevrim (analitik) | Kapalı çevrim (analitik) |
+|---|---:|---:|
+| DC kazanç (V/V) | 100 000 | 0.999990 |
+| -3 dB bant genişliği (Hz) | 10 | 1 000 010 |
+| Kutuplar (rad/s) | -62.832 | yakl. -6.28325 × 10^6 |
+| Zaman sabiti | 15.915 ms | 0.159 µs |
+
+Tablodaki değerler model denklemlerinden bağımsız olarak hesaplanmıştır; henüz MATLAB komut penceresinden alınmış sayısal sonuçlar değildir. Kapalı çevrim bant genişliği DC kazançtan -3 dB düşüş olarak tanımlanır.
+
+Öğrencinin dört MATLAB ekran görüntüsünde açık çevrim kazancının düşük frekansta 100 dB olduğu, fazın -90°'ye yaklaştığı, kapalı çevrim kazancının düşük frekansta yaklaşık 0 dB olduğu ve kapalı çevrim kutbunun çok daha yüksek frekansa kaydığı gözlendi. Margin grafiğinin başlığında **GM = Inf, PM = 90°, gain crossover = 6.28 × 10^6 rad/s** yazıyor. Basamak cevabında monoton olarak yaklaşık 1'e yaklaşma görülüyor. Zaman ekseninin bilimsel gösterimi ekran görüntüsünün sağ altındaki bildirim nedeniyle okunamadığı için rise time ve settling time henüz doğrulanmadı. Analitik modelde zaman sabiti yaklaşık 0.159 µs, %10–90 rise time yaklaşık 0.350 µs ve %2 settling time yaklaşık 0.623 µs beklenir.
+
+Geri besleme düşük frekansta kazancı sınırlar: döngü kazancı büyük olduğunda $A_{cl}\simeq 1/\beta$. Frekans arttıkça döngü kazancı düşer ve hata düzeltme kapasitesi azalır. Bu modelde kazanç karşılığında bant genişliği elde edilmiştir; gerçek devrede ek kutuplar ve slew rate bu ideal sonucu sınırlayabilir.
+
+## Sonraki adım
+
+MATLAB sayısal çıktıları ve basamak zaman birimi kontrol edilecek, ardından LTspice davranış modeliyle kıyaslama yapılacak. WP01 kısmi tamamlanmıştır; LTspice çalışması yapılmadan tam PASS verilmez.
