@@ -1,0 +1,84 @@
+# Açık çevrim frekans analizi (WP01)
+
+## MATLAB modelinin kurulması
+
+Aşağıdaki kod öğrencinin sunduğu haliyle kaydedildi. Bu aşamada henüz kapalı çevrim modeli veya kapasitif yük bulunmuyor.
+
+```matlab
+A0  = 1e5;
+GBW = 1e6;   % Hz
+Ro  = 50;    % Ohm
+beta = 1;
+
+%% Dominant Pole
+fp = GBW/A0;
+wp = 2*pi*fp;
+
+%% First-Order Open-Loop Model
+num = A0;
+den = [1/wp, 1];
+
+A = tf(num, den)
+
+%% Bode Diagram
+figure;
+bode(A);
+grid on;
+title('Op-Amp Open-Loop Frequency Response');
+
+%% Stability Margins
+figure;
+margin(beta*A);
+grid on;
+
+%% System Analysis
+pole(A)
+dcgain(A)
+bandwidth(A)
+```
+
+MATLAB'da transfer fonksiyonu katsayıları azalan $s$ kuvvetleri sırasıyla verilir. Payda vektöründeki ilk eleman $1/\omega_p$ olup zaman sabiti birimine sahiptir (s). Bu sayede kod, @eq-open-loop ile aynı modeli oluşturur.
+
+## Bode grafiğinin fiziksel yorumu
+
+Frekans cevabı, transfer fonksiyonunda $s=j\omega$ alınarak bulunur. Tek dominant kutup modeli için kazanç ve faz ifadeleri
+
+$$
+|A(j\omega)|=\frac{A_0}{\sqrt{1+(\omega/\omega_p)^2}}
+$$ {#eq-magnitude}
+
+$$
+\angle A(j\omega)=-\tan^{-1}(\omega/\omega_p)
+$$ {#eq-phase}
+
+olur. Kazanç dB cinsinden $20\log_{10}|A(j\omega)|$ olarak ifade edilir.
+
+![Yüksüz tek kutuplu op-amp modelinin analitik Bode cevabı. Grafik doğrudan model denkleminden üretilmiştir; MATLAB ekran görüntüsü veya deney sonucu değildir.](Figures/open_loop_bode.svg){#fig-open-loop width=90%}
+
+Düşük frekansta kazanç yaklaşık sabittir ve faz gecikmesi küçüktür. Dominant kutup civarında kazanç düşmeye başlar, faz gecikmesi artar. Yüksek frekansta tek kutbun faz katkısı -90°'ye yaklaşır. Şekilde açık çevrim bant genişliği ile 0 dB geçişinin farklı noktalar olduğu görülür.
+
+## Geri besleme ve kararlılık ölçütleri
+
+Negatif geri besleme sisteminde çıkışın bir kısmı girişteki referanstan çıkarılır. Açık çevrim kazancı $A(s)$ op-amp'a aitken, döngü kazancı (loop gain) $L(s)=\beta(s)A(s)$ geri besleme yolunu da içerir. Kapalı çevrim kazancı ise girişten çıkışa tanımlanan transfer fonksiyonudur; bu WP'nin sonraki aşamasında öğrenci tarafından oluşturulacaktır.
+
+MATLAB'da `margin(beta*A)` ile döngü kazancının kararlılık marjları incelenir. Gain crossover frequency, döngü kazancı genliğinin 1 olduğu frekanstır. Phase margin bu noktada fazın -180°'ye olan açısal uzaklığıdır. Gain margin, fazın -180° olduğu frekanstaki kazancın 0 dB'ye olan uzaklığıdır. Sonlu bir -180° geçişi yoksa sonlu gain margin ölçümü oluşmayabilir.
+
+Bu modelde tek kutup bulunması gerçek op-amp'ın her yük altında kararlı olacağı anlamına gelmez. Kapasitif yük, çıkış empedansı ve ilave iç kutuplar döngü fazını değiştirebilir. Bu etkiler henüz modele eklenmedi.
+
+## Kod incelemesi ve kabul kriterleri
+
+| Kontrol | Değerlendirme |
+|---|---|
+| Dominant kutup hesabı | Model varsayımları altında doğru |
+| Transfer fonksiyonu | Doğru katsayı sırası ve birimler |
+| Açık çevrim DC gain | Verilen $A_0$ ile tutarlı olmalı |
+| Bode ve margin komutları | Doğru kullanım |
+| Çıkış direnci | Tanımlı, ancak yüksüz modele dahil değil |
+| MATLAB sayısal sonuçları | Kullanıcı çıktısı henüz sunulmadı |
+| Kapalı çevrim ve LTspice | Bekliyor |
+
+MATLAB'ın frekans sonuçları varsayılan olarak rad/s cinsindedir. Hz ile karşılaştırmadan önce $2\pi$ dönüşümü uygulanmalıdır. `bandwidth(A)` açık çevrim düşük frekans kazancına göre -3 dB noktasını verir; GBW ile aynı büyüklük değildir.
+
+## Sıradaki çalışma
+
+Öğrenci voltage follower'ın kapalı çevrim modelini hazırlayacak, kutbunu, DC kazancını, bant genişliğini ve basamak cevabını inceleyecek. Açık çevrimle farklarını fiziksel olarak yorumlayacak. Sonrasında LTspice modeli ile karşılaştırma yapılacak. Bu aşamaların hesapları ve simülasyon çıktıları henüz rapora eklenmedi.
