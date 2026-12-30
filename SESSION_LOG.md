@@ -69,6 +69,11 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Artifacts:** CP-04_OpAmp_Stability/Documentation/Study_Report.qmd; modular sections and analytical Bode SVG; Quarto/Typst source and build instructions. PDF render not verified (Typst unavailable).
 - **Next:** learner prepares closed-loop voltage-follower model and compares Bode, pole, bandwidth and step response; then LTspice validation. No solution for unfinished work documented.
 
+## 2026-12-30 — CP04-WP01 voltage follower MATLAB checkpoint
+- **Status:** PARTIAL. Learner supplied closed-loop code and four graphs; margin readout PM=90 deg, GM=Inf, crossover 6.28e6 rad/s. Bode and monotonic step shapes consistent with model. Numerical console output and step time scaling still pending; LTspice unrun.
+- Added report section _03-closed-loop.qmd, v0.2; analytic predictions distinguished from observed plots.
+- **Next:** verify numeric outputs and proceed to LTspice.
+
 ---
 
 ## Session template (copy on every WP completion)
