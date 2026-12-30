@@ -1,6 +1,6 @@
 # CP-04 — Op-Amp Stability & Compensation
 
-**Purpose:** connect classical loop stability with realistic analog electronics. **Budget:** 1–2 h active. **Status:** IN PROGRESS — WP01 open-loop MATLAB code reviewed; closed-loop and LTspice pending.
+**Purpose:** connect classical loop stability with realistic analog electronics. **Budget:** 1–2 h active. **Status:** IN PROGRESS — WP01 PASS (unloaded linear model); WP02 next.
 
 **Plant:** realistic manufacturer SPICE model, or justified finite-gain/GBW/output-impedance op-amp; voltage follower or non-inverting amplifier driving capacitive load `CL`.
 
@@ -13,6 +13,6 @@
 
 **PASS:** credible amplifier model and loop definition; load-induced loss of margin/ringing; justified compensation with improved stability and its tradeoff. **Do not force oscillation** if model remains stable. Unmeasured PM is not to be invented.
 
-**Transfer from CP-01:** Bode, crossover, stability margins and overshoot. **To CP-05:** loop injection and analog compensation. **Next:** CP04-WP01.
+**Transfer from CP-01:** Bode, crossover, stability margins and overshoot. **To CP-05:** loop injection and analog compensation. **Next:** CP04-WP02.
 
 **Study notes:** [Quarto + Typst report](Documentation/Study_Report.qmd). Update after substantive learner work and distinguish analytical reference from actual simulation output.
