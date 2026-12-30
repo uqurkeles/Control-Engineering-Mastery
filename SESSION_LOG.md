@@ -79,6 +79,12 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Observed:** open-loop gain at 10 Hz 96.989835 dB, phase -44.99911 deg; closed-loop at 992.07788 kHz -2.9760653 dB, -44.770988 deg; low-frequency gain -86.858466 µdB and group delay 159.14841 ns.
 - **Next:** verify closed-loop transient response. Source schematics remain local; no unperformed simulations claimed.
 
+## 2026-12-30 — CP04-WP01 closeout
+- **Status:** PASS for unloaded linear model. Learner completed MATLAB and LTspice AC/transient tasks.
+- **Observed:** 100 mV step, 1 ns rise; cursor rise time ~349.58 ns, 2% settling ~625.21 ns, output 99.998653 mV at 2 µs; no visible overshoot. Cursor thresholds approximate, screenshots verified; local .asc files not uploaded.
+- **Progress:** 12/24 repository-tracked WPs closed, 5/24 technically verified; CP04 1/4. Quarto study report v0.3 updated; PDF not rendered.
+- **Next:** CP04-WP02, loop gain and capacitive loading.
+
 ---
 
 ## Session template (copy on every WP completion)
