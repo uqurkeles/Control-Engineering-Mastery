@@ -85,6 +85,10 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Progress:** 12/24 repository-tracked WPs closed, 5/24 technically verified; CP04 1/4. Quarto study report v0.3 updated; PDF not rendered.
 - **Next:** CP04-WP02, loop gain and capacitive loading.
 
+## 2026-12-30 — CP04-WP02.1 loop gain
+- **Status:** PASS for unloaded injection measurement. Learner's plot shows approximately 100 dB, 1 MHz crossover, phase approaching -90 deg; no exact cursor readouts. Correct ratio -V(out)/V(fb) with AC input zero and series DC-zero AC injection.
+- **Next:** WP02.2 capacitive loading; WP02 not yet complete.
+
 ---
 
 ## Session template (copy on every WP completion)
