@@ -1,6 +1,6 @@
 ---
 title: "Op-Amp Kararlılığı ve Kompanzasyon"
-subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.1"
+subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.2"
 author: "Uğur Keleş"
 lang: tr
 format:
@@ -34,11 +34,11 @@ format:
 
 Bu çalışma, bir op-amp'ın kontrol sistemi olarak modellenmesi, geri besleme döngüsünün incelenmesi ve kapasitif yük altında kararlılığının değerlendirilmesi üzerine kuruldu. Amaç, klasik kontrol teorisindeki frekans cevabı ve kararlılık kavramlarını analog elektronik devreler üzerinde uygulamak ve bunları 125 W Buck Converter projesindeki kompanzasyon tasarımına taşımak.
 
-Bu sürümde WP01'in ilk kısmı, yani tek dominant kutuplu, yüksüz op-amp modeli ve kullanıcının MATLAB analiz kodu incelendi. Kapalı döngü deneyleri ve LTspice doğrulaması henüz yapılmadı. Rapordaki teorik sonuçlar ölçüm veya doğrulanmış MATLAB çıktısı olarak sunulmadı.
+Bu sürümde WP01'in yüksüz açık ve kapalı çevrim modeli, öğrencinin MATLAB kodu ve dört MATLAB grafiği incelendi. Sayısal komut penceresi çıktıları ve LTspice doğrulaması bekleniyor. Analitik değerler ve ekran görüntülerinden okunan değerler ayrı tutuldu.
 
 | İş paketi | Durum |
 |---|---|
-| WP01 - Modelleme ve geri besleme | Devam ediyor; open-loop kodu incelendi |
+| WP01 - Modelleme ve geri besleme | Devam ediyor; MATLAB açık/kapalı çevrim grafikleri incelendi |
 | WP02 - Loop gain ve kapasitif yük | Bekliyor |
 | WP03 - Kompanzasyon | Bekliyor |
 | WP04 - Doğrulama | Bekliyor |
@@ -48,6 +48,8 @@ Bu sürümde WP01'in ilk kısmı, yani tek dominant kutuplu, yüksüz op-amp mod
 {{< include Sections/_01-modeling.qmd >}}
 
 {{< include Sections/_02-open-loop.qmd >}}
+
+{{< include Sections/_03-closed-loop.qmd >}}
 
 # Kaynaklar {.unnumbered}
 
