@@ -64,6 +64,11 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Next:** CP03-WP01, 2R physical arm model.
 - **Time spent:** not measured.
 
+## 2026-12-30 — CP04-WP01 partial and study report
+- **Status:** PARTIAL. Learner’s open-loop MATLAB code reviewed; no actual MATLAB numeric output or LTspice experiment submitted.
+- **Artifacts:** CP-04_OpAmp_Stability/Documentation/Study_Report.qmd; modular sections and analytical Bode SVG; Quarto/Typst source and build instructions. PDF render not verified (Typst unavailable).
+- **Next:** learner prepares closed-loop voltage-follower model and compares Bode, pole, bandwidth and step response; then LTspice validation. No solution for unfinished work documented.
+
 ---
 
 ## Session template (copy on every WP completion)
