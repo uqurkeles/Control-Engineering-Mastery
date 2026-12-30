@@ -61,10 +61,27 @@ info = stepinfo(Acl)
 
 Tablodaki değerler model denklemlerinden bağımsız olarak hesaplanmıştır; henüz MATLAB komut penceresinden alınmış sayısal sonuçlar değildir. Kapalı çevrim bant genişliği DC kazançtan -3 dB düşüş olarak tanımlanır.
 
-Öğrencinin dört MATLAB ekran görüntüsünde açık çevrim kazancının düşük frekansta 100 dB olduğu, fazın -90°'ye yaklaştığı, kapalı çevrim kazancının düşük frekansta yaklaşık 0 dB olduğu ve kapalı çevrim kutbunun çok daha yüksek frekansa kaydığı gözlendi. Margin grafiğinin başlığında **GM = Inf, PM = 90°, gain crossover = 6.28 × 10^6 rad/s** yazıyor. Basamak cevabında monoton olarak yaklaşık 1'e yaklaşma görülüyor. Zaman ekseninin bilimsel gösterimi ekran görüntüsünün sağ altındaki bildirim nedeniyle okunamadığı için rise time ve settling time henüz doğrulanmadı. Analitik modelde zaman sabiti yaklaşık 0.159 µs, %10–90 rise time yaklaşık 0.350 µs ve %2 settling time yaklaşık 0.623 µs beklenir.
+Öğrencinin dört MATLAB ekran görüntüsünde açık çevrim kazancının düşük frekansta 100 dB olduğu, fazın -90°'ye yaklaştığı, kapalı çevrim kazancının düşük frekansta yaklaşık 0 dB olduğu ve kapalı çevrim kutbunun çok daha yüksek frekansa kaydığı gözlendi. Margin grafiğinin başlığında **GM = Inf, PM = 90°, gain crossover = 6.28 × 10^6 rad/s** yazıyor. Basamak cevabında monoton olarak yaklaşık 1'e yaklaşma görülüyor. Sonraki ekran görüntüsünde zaman eksenindeki ×10⁻⁶ s çarpanı açıkça görülüyor; basamak cevabının mikrosaniye zaman ölçeği analitik modelle uyumlu. Sayısal rise time ve settling time komut penceresi çıktıları henüz sunulmadı. Analitik modelde zaman sabiti yaklaşık 0.159 µs, %10–90 rise time yaklaşık 0.350 µs ve %2 settling time yaklaşık 0.623 µs beklenir.
 
 Geri besleme düşük frekansta kazancı sınırlar: döngü kazancı büyük olduğunda $A_{cl}\simeq 1/\beta$. Frekans arttıkça döngü kazancı düşer ve hata düzeltme kapasitesi azalır. Bu modelde kazanç karşılığında bant genişliği elde edilmiştir; gerçek devrede ek kutuplar ve slew rate bu ideal sonucu sınırlayabilir.
 
+## Basamak cevabının analitik hesabı
+
+$A_0=100000$, $\beta=1$, $\omega_p=2\pi\cdot10=62.831853$ rad/s için pay ve paydayı $1+\beta A_0$ ile bölersek
+
+$
+A_{cl}(s)=\frac{100000/100001}{1+s/(62.831853\cdot100001)}
+=\frac{0.999990}{1+1.591534\cdot10^{-7}s}
+$
+
+elde edilir. Birim basamak $V_{in}(s)=1/s$ olduğunda ters Laplace dönüşümüyle
+
+$
+v_{out}(t)=0.999990(1-e^{-t/(159.1534\,\mathrm{ns})})
+$
+
+bulunur. $t=\tau$ anında son değerin %63.2'sine; $t=5\tau$ anında %99.3'üne ulaşılır. Bu, öğrencinin grafiğindeki hızlı ve monoton artışı açıklar. Analitik %10–90 rise time $t_r=\tau\ln 9\simeq0.350$ µs; %2 settling time $t_s=-\tau\ln(0.02)\simeq0.623$ µs. Bunlar modelden hesaplanmış değerlerdir.
+
 ## Sonraki adım
 
-MATLAB sayısal çıktıları ve basamak zaman birimi kontrol edilecek, ardından LTspice davranış modeliyle kıyaslama yapılacak. WP01 kısmi tamamlanmıştır; LTspice çalışması yapılmadan tam PASS verilmez.
+MATLAB sayısal çıktıları kontrol edilecek, ardından LTspice davranış modeliyle kıyaslama yapılacak. WP01 kısmi tamamlanmıştır; LTspice çalışması yapılmadan tam PASS verilmez.
