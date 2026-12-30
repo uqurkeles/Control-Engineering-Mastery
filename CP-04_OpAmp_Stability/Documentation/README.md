@@ -2,7 +2,7 @@
 
 `Study_Report.qmd` ana Quarto dosyasıdır. Bölümler `Sections/` altında konu bazında tutulur; `Figures/` yalnızca raporda kullanılan görselleri içerir.
 
-Mevcut sürüm: **v0.2**, WP01 açık ve kapalı çevrim MATLAB kodu ve grafik incelemesi. Öğrencinin hazırladığı çalışma ilerledikçe ilgili bölüm güncellenir; henüz yapılmamış deneylerin sonuçları yazılmaz.
+Mevcut sürüm: **v0.3**, WP01 MATLAB ve LTspice AC/transient doğrulaması. Öğrencinin hazırladığı çalışma ilerledikçe ilgili bölüm güncellenir; henüz yapılmamış deneylerin sonuçları yazılmaz.
 
 ## PDF üretimi
 
