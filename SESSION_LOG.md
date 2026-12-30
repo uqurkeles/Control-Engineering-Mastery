@@ -74,6 +74,11 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - Added report section _03-closed-loop.qmd, v0.2; analytic predictions distinguished from observed plots.
 - **Next:** verify numeric outputs and proceed to LTspice.
 
+## 2026-12-30 — CP04-WP01 LTspice AC verification
+- **Status:** PARTIAL. Learner constructed the linear VCVS/RC model and corrected feedback polarity; both open-loop and closed-loop AC plots pass analytical comparison.
+- **Observed:** open-loop gain at 10 Hz 96.989835 dB, phase -44.99911 deg; closed-loop at 992.07788 kHz -2.9760653 dB, -44.770988 deg; low-frequency gain -86.858466 µdB and group delay 159.14841 ns.
+- **Next:** verify closed-loop transient response. Source schematics remain local; no unperformed simulations claimed.
+
 ---
 
 ## Session template (copy on every WP completion)
