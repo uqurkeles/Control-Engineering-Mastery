@@ -1,17 +1,17 @@
 # STATE — Applied Control Engineering
 
-**Updated:** 2026-12-29 (Europe/Istanbul)  
+**Updated:** 2026-12-30 (Europe/Istanbul)  
 **Program version:** 1.0  
-**Study progression:** 11 / 24 WPs completed or closed for progression (45.8%); 2 / 5 projects closed for progression.  
+**Repository-tracked study progression:** 11 / 24 WPs completed or closed for progression (45.8%); 2 / 5 projects closed for progression.  
 **Formal verification:** 4 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
-**Current work:** **CP03-WP01 — 2R Physical Model**.
+**Current work:** **CP04-WP01 — Op-Amp Modeling & Feedback**. Reading-only projects are not newly documented here at the learner’s request.
 
 | Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
 | CP-01 DC Motor | CLOSED BY LEARNER (not fully verified) | 6/6 | None |
 | CP-02 Reaction Wheel | NUMERICAL TRACK CLOSED (Multibody pending) | 5/5 | Optional Simscape check |
-| CP-03 Robotic Arm | NOT STARTED | 0/5 | CP03-WP01 |
-| CP-04 Op-Amp | NOT STARTED | 0/4 | CP04-WP01 |
+| CP-03 Robotic Arm | NOT TRACKED (reading-only) | 0/5 recorded | None |
+| CP-04 Op-Amp | IN PROGRESS (WP01 partial) | 0/4 | Closed-loop model |
 | CP-05 LDO | NOT STARTED | 0/4 | CP05-WP01 |
 
 ## CP-01 closeout
@@ -28,6 +28,11 @@
 - WP05 numerical PASS: five actual coupled rigid-body RK4 tests with torque saturation, speed governor, external torque pulse and noisy observer. Combined peak applied torque 0.15 Nm, peak relative wheel speed 96.769 rad/s, final settling at 3.800 s. URDF XML/inertia checked; import/controller wiring/Mechanics Explorer not actually run (MATLAB unavailable). See wp05_* files and WP05_MULTIBODY.md. WP05 closed for study progression, not a full technical PASS.
 - **Next: CP03-WP01** 2R physical model; do not repeat CP-02 unless learner requests optional Simscape verification.
 - No swing-up; local upright stabilization only.
+
+## CP-04 checkpoint
+- WP01 PARTIAL: learner submitted the first-order open-loop MATLAB model with A0=1e5, GBW=1 MHz, Ro=50 ohm, beta=1; dominant pole, Bode, margin, pole, dcgain and bandwidth code reviewed for consistency. No numerical MATLAB outputs yet submitted.
+- [Study report v0.1](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
+- Next: learner constructs the voltage follower closed-loop model, compares response and provides actual results; LTspice validation follows. No CP04 WP marked PASS.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
