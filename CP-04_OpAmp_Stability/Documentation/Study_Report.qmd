@@ -34,12 +34,12 @@ format:
 
 Bu çalışma, bir op-amp'ın kontrol sistemi olarak modellenmesi, geri besleme döngüsünün incelenmesi ve kapasitif yük altında kararlılığının değerlendirilmesi üzerine kuruldu. Amaç, klasik kontrol teorisindeki frekans cevabı ve kararlılık kavramlarını analog elektronik devreler üzerinde uygulamak ve bunları 125 W Buck Converter projesindeki kompanzasyon tasarımına taşımak.
 
-Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB grafikleri ve LTspice AC/transient deneyleri doğrulandı. Analitik değerler ve ekran görüntülerinden okunan değerler ayrı tutuldu. WP02 kapasitif yük ve loop gain analizi sıradaki adımdır.
+Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB grafikleri ve LTspice AC/transient deneyleri doğrulandı. Analitik değerler ve ekran görüntülerinden okunan değerler ayrı tutuldu. WP02'de yüksüz döngü kazancı enjeksiyonla doğrulandı; kapasitif yük analizi sıradaki adımdır.
 
 | İş paketi | Durum |
 |---|---|
 | WP01 - Modelleme ve geri besleme | PASS; MATLAB ve LTspice AC/transient doğrulandı |
-| WP02 - Loop gain ve kapasitif yük | Sıradaki |
+| WP02 - Loop gain ve kapasitif yük | Devam ediyor; yüksüz loop gain doğrulandı |
 | WP03 - Kompanzasyon | Bekliyor |
 | WP04 - Doğrulama | Bekliyor |
 
@@ -50,6 +50,8 @@ Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB
 {{< include Sections/_02-open-loop.qmd >}}
 
 {{< include Sections/_03-closed-loop.qmd >}}
+
+{{< include Sections/_04-loop-gain.qmd >}}
 
 # Kaynaklar {.unnumbered}
 
