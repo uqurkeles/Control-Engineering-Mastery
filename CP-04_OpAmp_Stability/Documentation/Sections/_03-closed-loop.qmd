@@ -82,6 +82,29 @@ $
 
 bulunur. $t=\tau$ anında son değerin %63.2'sine; $t=5\tau$ anında %99.3'üne ulaşılır. Bu, öğrencinin grafiğindeki hızlı ve monoton artışı açıklar. Analitik %10–90 rise time $t_r=\tau\ln 9\simeq0.350$ µs; %2 settling time $t_s=-\tau\ln(0.02)\simeq0.623$ µs. Bunlar modelden hesaplanmış değerlerdir.
 
+## LTspice davranış modeli ve AC doğrulaması
+
+Öğrenci, birinci gerilim kontrollü gerilim kaynağını (E1, 100000 V/V) 15.915 kΩ seri direnç ve 1 µF toprağa bağlı kapasitörle birleştirdi. E2 birim kazançlı ideal buffer olarak dominant pole katını çıkış yükünden ayırıyor. Seri 50 Ω çıkış direncinden sonraki OUT düğümü yüksüz durumdadır. Açık çevrimde E1 negatif kontrol girişi topraklanır; voltage follower deneyinde OUT düğümüne bağlanır. AC kaynak genliği 1 V, tarama 1 Hz–100 MHz, dekad başına 100 noktadır. Doğrusal modelde besleme rayları ve slew rate sınırlaması bulunmaz.
+
+| Açık çevrim, frekans | LTspice kazanç (dB) | LTspice faz (°) |
+|---:|---:|---:|
+| 1 Hz | 99.956789 | -5.7104169 |
+| 10 Hz | 96.989835 | -44.99911 |
+| Yakl. 1 MHz | Yakl. 0 | -89.999427 |
+
+Açık çevrim grafiği tek kutuplu modelle uyumlu. Yüksek frekansta eğim yaklaşık -20 dB/dekad. Eğim hesabı $[M(f_2)-M(f_1)]/\log_{10}(f_2/f_1)$ şeklindedir; ayrı iki cursor ile doğrudan ölçüm henüz sunulmadı.
+
+| Voltage follower ölçümü | LTspice ekran görüntüsünden |
+|---|---:|
+| 1 Hz kazanç | -86.858466 µdB |
+| 1 Hz faz | -57.293427 µ° |
+| 1 Hz group delay | 159.14841 ns |
+| 992.07788 kHz kazanç | -2.9760653 dB |
+| 992.07788 kHz faz | -44.770988° |
+| 992.07788 kHz group delay | 80.212079 ns |
+
+Düşük frekans kazancı ve cutoff civarındaki sonuçlar MATLAB modeline uygundur. Ölçüm cursor'u 992.078 kHz'de olduğu için tam -3 dB noktasında değildir. RC zaman sabitindeki direnç yuvarlaması da küçük farklılığa neden olur. Düşük frekans group delay değeri birinci dereceden kapalı çevrim zaman sabitiyle uyumludur. Açık ve kapalı çevrim AC doğrulamaları başarılı; transient LTspice doğrulaması bekliyor. Dosyalar öğrencinin bilgisayarında; ekran görüntüsüyle doğrulama yapıldı, .asc dosyaları bu incelemede GitHub'a yüklenmedi.
+
 ## Sonraki adım
 
-MATLAB sayısal çıktıları kontrol edilecek, ardından LTspice davranış modeliyle kıyaslama yapılacak. WP01 kısmi tamamlanmıştır; LTspice çalışması yapılmadan tam PASS verilmez.
+Voltage follower için küçük genlikli giriş basamağıyla transient analizi; rise time, settling time ve overshoot karşılaştırması. WP01 henüz kısmi tamamlanmıştır.
