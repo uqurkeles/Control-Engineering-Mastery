@@ -18,3 +18,5 @@
 **Local organization:** WP01_Modeling, WP02_Loop_Gain, WP03_Compensation and WP04_RealOpAmp (LTspice sources in each WP). Worst-case sweeps belong to WP03; WP04 starts only with new real-model/dual-feedback work. Preserve existing sources and simulation evidence; avoid duplicate schematics.
 
 **Study notes:** [Quarto + Typst report](Documentation/Study_Report.qmd). Update after substantive learner work and distinguish analytical reference from actual simulation output.
+
+**Source index:** [SIMULATION_FILES.md](SIMULATION_FILES.md). Learner-uploaded circuits audited and corrected; restored source files have not been rerun in LTspice.
