@@ -1,6 +1,6 @@
 ---
 title: "Op-Amp Kararlılığı ve Kompanzasyon"
-subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.5"
+subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.6"
 author: "Uğur Keleş"
 lang: tr
 format:
@@ -40,7 +40,7 @@ Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB
 |---|---|
 | WP01 - Modelleme ve geri besleme | PASS; MATLAB ve LTspice AC/transient doğrulandı |
 | WP02 - Loop gain ve kapasitif yük | PASS; loop gain, kapasitif yük ve transient taraması |
-| WP03 - Kompanzasyon | Devam ediyor; pole-zero modeli türetildi |
+| WP03 - Kompanzasyon | PASS; nominal 10 nF için 47 ohm izolasyon direnci seçildi |
 | WP04 - Doğrulama | Bekliyor |
 
 {{< pagebreak >}}
