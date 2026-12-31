@@ -41,7 +41,7 @@ Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB
 | WP01 - Modelleme ve geri besleme | PASS; MATLAB ve LTspice AC/transient doğrulandı |
 | WP02 - Loop gain ve kapasitif yük | PASS; loop gain, kapasitif yük ve transient taraması |
 | WP03 - Kompanzasyon | PASS; nominal 10 nF için 47 ohm izolasyon direnci seçildi |
-| WP04 - Doğrulama | Bekliyor |
+| WP04 - Gerçek op-amp ve çift geri besleme | Devam ediyor; LT1001 DC çalışma noktası doğrulandı |
 
 {{< pagebreak >}}
 
@@ -57,6 +57,8 @@ Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB
 
 {{< include Sections/_06-isolation-resistor.qmd >}}
 
+{{< include Sections/_07-real-opamp.qmd >}}
+
 # Kaynaklar {.unnumbered}
 
 1. Norman S. Nise, *Control Systems Engineering*, 7. baskı, Bölüm 10, özellikle §10.2 (Bode plots, s. 531) ve §10.7 (gain ve phase margin, s. 566).
@@ -64,5 +66,7 @@ Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB
 3. CP04-WP01, kullanıcının 30.12.2026 tarihinde sunduğu MATLAB kodu (bu dokümanın ilgili bölümünde aynen gösterilmiştir).
 
 4. Art Kay ve Collin Wells, Texas Instruments, *Operational Amplifier Stability Theory and Compensation Methods*, SBOA626, Aralık 2025, Bölüm 3 (s. 20–28).
+
+5. Analog Devices, *LT1001 Precision Operational Amplifier*, datasheet, rev. 1001fb, s. 2–3 ve 6. https://www.analog.com/media/en/technical-documentation/data-sheets/LT1001.pdf
 
 Kaynak 1 ve 2 kontrol teorisi içindir. Op-amp parametreleri bu kitaplardan veya bir üretici datasheet'inden alınmamış, eğitim modeli için seçilmiştir.
