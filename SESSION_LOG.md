@@ -110,6 +110,9 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Status:** PASS. Actual learner LTspice AC and transient plots for four loads (100 pF, 1 nF, 10 nF, 100 nF); trends match two-pole model. Analytic crossover 999.538/957.632/521.215/177.001 kHz and PM 88.20/73.26/31.41/10.20 deg. Analytic overshoot 0/0.20/39.70/75.47%; graphical peaks near 100/100/140/175 mV. No individual cursor measurements claimed. 100 nF not settled at 10 us.
 - **Progress:** 13/24 study WPs closed, 6/24 formally verified; CP04 2/4. Report v0.5. Next WP03 compensation.
 
+## 2026-12-31 — CP04-WP03 isolation resistor AC sweep
+- **Status:** PARTIAL. Learner derived pole-zero factor and supplied LTspice AC plot for Riso 1 mΩ, 10, 22, 47, 100, 220 Ω with CL=10 nF and feedback before Riso. Analytic PM 31.41/45.47/58.44/74.92/85.68/89.07 deg; screenshot agreement qualitative, no exact cursors. 47 Ω first swept value above 60° target. Transient and final selection pending; report section _06-isolation-resistor.qmd added.
+
 ---
 
 ## Session template (copy on every WP completion)
