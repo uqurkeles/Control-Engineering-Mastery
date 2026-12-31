@@ -117,6 +117,9 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Status:** PASS for nominal linear model. Actual learner 20 us OUT/LOAD transient sweep plots match analytic trends. Chosen 47 Ω (smallest swept satisfying PM and LOAD OS targets); analytic PM 74.92°, LOAD OS 1.50%, OUT OS 8.13%, rise 0.971 us, settling 1.478 us, LOAD bandwidth 352.43 kHz. No individual cursor values claimed. 100 nF and real op-amp/load trade-off pending WP04.
 - **Progress:** 14/24 study WPs, 7/24 formally verified, CP04 3/4; report v0.6.
 
+## 2026-12-31 — CP04-WP04.1 heavy load transient
+- **Status:** PARTIAL. Initial Cload sweep was ineffective because C2 remained fixed at 10 nF; learner corrected C2={Cload}. Actual 50 us transient plots confirm baseline 100 nF ringing (~175 mV peak) and compensated monotonic LOAD response. Analytical 100 nF/47 Ω PM 87.95°, OS 0%, settling 18.03 us; uncompensated settling 37.20 us. AC plot and manufacturer model pending. No change in WP count.
+
 ---
 
 ## Session template (copy on every WP completion)
