@@ -1,6 +1,6 @@
 ---
 title: "Op-Amp Kararlılığı ve Kompanzasyon"
-subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.3"
+subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.4"
 author: "Uğur Keleş"
 lang: tr
 format:
@@ -34,12 +34,12 @@ format:
 
 Bu çalışma, bir op-amp'ın kontrol sistemi olarak modellenmesi, geri besleme döngüsünün incelenmesi ve kapasitif yük altında kararlılığının değerlendirilmesi üzerine kuruldu. Amaç, klasik kontrol teorisindeki frekans cevabı ve kararlılık kavramlarını analog elektronik devreler üzerinde uygulamak ve bunları 125 W Buck Converter projesindeki kompanzasyon tasarımına taşımak.
 
-Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB grafikleri ve LTspice AC/transient deneyleri doğrulandı. Analitik değerler ve ekran görüntülerinden okunan değerler ayrı tutuldu. WP02'de yüksüz döngü kazancı enjeksiyonla doğrulandı; kapasitif yük analizi sıradaki adımdır.
+Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB grafikleri ve LTspice AC/transient deneyleri doğrulandı. Analitik değerler ve ekran görüntülerinden okunan değerler ayrı tutuldu. WP02'de yüksüz döngü kazancı enjeksiyonla doğrulandı; 10 nF kapasitif yükün matematiksel modeli ve bildirilen AC ölçümü doğrulandı; transient ve yük taraması bekliyor.
 
 | İş paketi | Durum |
 |---|---|
 | WP01 - Modelleme ve geri besleme | PASS; MATLAB ve LTspice AC/transient doğrulandı |
-| WP02 - Loop gain ve kapasitif yük | Devam ediyor; yüksüz loop gain doğrulandı |
+| WP02 - Loop gain ve kapasitif yük | Devam ediyor; yüksüz loop gain ve 10 nF AC analizi doğrulandı |
 | WP03 - Kompanzasyon | Bekliyor |
 | WP04 - Doğrulama | Bekliyor |
 
@@ -53,10 +53,14 @@ Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB
 
 {{< include Sections/_04-loop-gain.qmd >}}
 
+{{< include Sections/_05-capacitive-load.qmd >}}
+
 # Kaynaklar {.unnumbered}
 
 1. Norman S. Nise, *Control Systems Engineering*, 7. baskı, Bölüm 10, özellikle §10.2 (Bode plots, s. 531) ve §10.7 (gain ve phase margin, s. 566).
 2. George Ellis, *Control System Design Guide*, 4. baskı, Elsevier, 2012, §2.5.1–2.5.2 (s. 22–23) ve §2.6.2 (s. 27). Frekans cevabı ve kararlılık için başvuru.
 3. CP04-WP01, kullanıcının 30.12.2026 tarihinde sunduğu MATLAB kodu (bu dokümanın ilgili bölümünde aynen gösterilmiştir).
+
+4. Art Kay ve Collin Wells, Texas Instruments, *Operational Amplifier Stability Theory and Compensation Methods*, SBOA626, Aralık 2025, Bölüm 3 (s. 20–28).
 
 Kaynak 1 ve 2 kontrol teorisi içindir. Op-amp parametreleri bu kitaplardan veya bir üretici datasheet'inden alınmamış, eğitim modeli için seçilmiştir.
