@@ -40,7 +40,7 @@ Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB
 |---|---|
 | WP01 - Modelleme ve geri besleme | PASS; MATLAB ve LTspice AC/transient doğrulandı |
 | WP02 - Loop gain ve kapasitif yük | PASS; loop gain, kapasitif yük ve transient taraması |
-| WP03 - Kompanzasyon | Bekliyor |
+| WP03 - Kompanzasyon | Devam ediyor; pole-zero modeli türetildi |
 | WP04 - Doğrulama | Bekliyor |
 
 {{< pagebreak >}}
@@ -54,6 +54,8 @@ Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB
 {{< include Sections/_04-loop-gain.qmd >}}
 
 {{< include Sections/_05-capacitive-load.qmd >}}
+
+{{< include Sections/_06-isolation-resistor.qmd >}}
 
 # Kaynaklar {.unnumbered}
 
