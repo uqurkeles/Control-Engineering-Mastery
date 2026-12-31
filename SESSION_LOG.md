@@ -89,6 +89,12 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Status:** PASS for unloaded injection measurement. Learner's plot shows approximately 100 dB, 1 MHz crossover, phase approaching -90 deg; no exact cursor readouts. Correct ratio -V(out)/V(fb) with AC input zero and series DC-zero AC injection.
 - **Next:** WP02.2 capacitive loading; WP02 not yet complete.
 
+## 2026-12-31 — CP04-WP02.2 capacitive load
+- **Status:** PARTIAL for WP02; analytical derivation and reported 10 nF AC cursor readout checked. Open-loop poles 62.834 and 2e6 rad/s (magnitudes); closed-loop natural frequency 3.545e6 rad/s, damping 0.2821.
+- **Reported LTspice:** 525.49 kHz, -0.1227 dB, -148.79 deg; approximate phase margin 31.21 deg. Exact analytical crossover 521.215 kHz and PM 31.414 deg. No independent LTspice run or loaded transient recorded.
+- **Report:** v0.4, new capacitive-load section. TI SBOA626 Section 3 discussed; LC and differential loop break deferred to real op-amp model in WP04.
+- **Next:** loaded 100 mV step response and load sweep; progress unchanged.
+
 ---
 
 ## Session template (copy on every WP completion)
