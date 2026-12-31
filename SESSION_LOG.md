@@ -153,6 +153,10 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Status:** PARTIAL. User ran .dc V1 2.5 5.5 0.01; fixed 33 ohm load. Three actual LTspice traces show dropout, output regulation, gate saturation and release. Visual knee ≈3.46 V. Numerical threshold/line regulation readings pending. Analytical threshold VIN≈3.43507 V for VOUT=3.267 V, predicted dropout differential ≈168.07 mV, gate release ≈3.45811 V.
 - Preserved original circuit, MOSFET attributes, operating point and three-panel sweep screenshots and provenance/interpretations in CP-05_LDO_Stability/Evidence. No new simulator run and no WP total change. Final report deferred to project completion.
 
+## 2027-01-01 — CP05-WP01 closeout
+- **Status:** PASS for educational DC model. User ran combined input/load sweep. All regulated values at VIN=4, 5, 5.5 V meet ±1% target. Dropout 17.603/85.777/168.074/247.435 mV at RL=330/66/33/22 ohm. Nominal prediction matches. Line regulation, load regulation and efficiency derived from actual LTspice outputs, not independent simulator run. See Evidence/README.md and measurement log. LEVEL=1 dimension warnings retained; no real device claims.
+- **Progress:** 16/24 study WPs closed (66.7%), 8/24 formally verified, CP05 1/4. Next WP02. ASC remains local.
+
 ---
 
 ## Session template (copy on every WP completion)

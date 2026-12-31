@@ -24,3 +24,16 @@ Three-panel plot, VIN 2.5–5.5 V in 10 mV steps:
 - Next: measure VIN at threshold and Vout at VIN=4 V and 5.5 V for line regulation, then load sweep.
 
 No independent simulator run. Final report to be compiled after the project.
+
+## WP01.3 — combined DC line/load sweep (PASS)
+
+Original snapshots `WP01_03_LoadSweep_Circuit.png` (image(7).png) and `WP01_03_LoadSweep.webp` (image(20261231-230019).webp). The plot shows four VIN sweeps at RL=330, 66, 33, 22 Ω, nominally 10, 50, 100, 150 mA. Colors correspond to step order (green, blue, red, cyan). Higher load moves the onset of regulation to the right because increasing pass current requires more headroom. At high VIN curves remain near 3.3 V but separate slightly due to finite loop gain. The load is resistive, not constant current. Actual numeric log: [WP01_03_Measurements.txt](WP01_03_Measurements.txt).
+
+| RL (Ω) | VIN at VOUT=3.267 V (V) | Dropout (mV) | VOUT @4V (V) | @5V (V) | @5.5V (V) | Line (µV/V, 4→5.5V) |
+|---:|---:|---:|---:|---:|---:|---:|
+|330|3.284603|17.603|3.29647350311|3.29648089409|3.29648470879|7.470|
+|66|3.352777|85.777|3.29552197456|3.29553866386|3.29554700851|16.689|
+|33|3.435074|168.074|3.29474282265|3.29483175278|3.29484319687|66.916|
+|22|3.514435|247.435|3.29397702217|3.29428911209|3.29430317879|217.438|
+
+All VOUT at VIN 4/5/5.5 V within ±1% of 3.3 V. At nominal 33 Ω, analytical threshold VIN=3.43507348 V agrees with measured 3.43507375 V. At VIN=5 V, load regulation across 330→22 Ω: ΔVOUT=-2.191782 mV, actual current difference ≈139.74 mA, effective output resistance ≈15.683 mΩ (magnitude). From nominal OP, PIN=0.499816 W, useful PLOAD=0.328967 W, difference 0.170849 W, efficiency 65.818%. Calculation uses ideal model, no real quiescent-current or thermal model. LTspice warned that W=L=1 µm is shorter/narrower than recommended for LEVEL=1. This is a pedagogical square-law model rather than calibrated device geometry; no physical validation. WP01 complete. WP02 next.
