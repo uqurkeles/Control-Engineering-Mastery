@@ -1,35 +1,62 @@
 # Kapasitif yük altında kararlılık (WP02)
 
-## İkinci kutbun fiziksel kaynağı
+## İkinci kutup neden oluşuyor?
 
-Yüksüz modelin ideal E2 tamponu ile çıkış arasındaki $R_o=50\,\Omega$ direncinden sonra $C_L=10\,\mathrm{nF}$ yükü bağlandı. Tampon, dominant kutup katının yüklenmesini önlediğinden iki RC transfer fonksiyonu çarpılabilir. $\tau_1=R_1C_1=15.915\,\mathrm{ms}$ ve $\tau_2=R_oC_L=0.5\,\mathrm{\mu s}$ için yüklü açık çevrim modeli
+Şimdi OUT düğümüne 10 nF kapasitif yük bağlayalım. Kapasitörün şarj ve deşarj akımı op-amp'ın çıkış direncinden geçer. Böylece $R_o$ ile $C_L$ yeni bir RC zaman sabiti oluşturur ve yükün hızlı değişen gerilimlere cevabı gecikir.
+
+![10 nF kapasitif yük, op-amp'ın 50 Ω çıkış direncinden sonra yer alır. Geri besleme yük düğümünden alınır.](Figures/circuit_loaded.svg){#fig-circuit-loaded width=100%}
+
+
+E2 tamponu iki RC katını birbirinden ayırdığı için transfer fonksiyonlarını çarpabiliriz.
+
+$$
+\tau_1=R_1C_1=15.915\ \mathrm{ms},\quad
+\tau_2=R_oC_L=50\cdot10\ \mathrm{nF}=0.5\ \mu\mathrm{s}
+$$
 
 $$
 A(s)=\frac{A_0}{(1+s\tau_1)(1+s\tau_2)}
 =\frac{100000}{7.9575\times10^{-9}s^2+0.0159155s+1}
 $$
 
-şeklindedir. Kutuplar $-1/\tau_1$ ve $-1/\tau_2$, kutup frekansları 10.0003 Hz ve 318.31 kHz'dir. İkinci kutup ilave faz gecikmesine ve yüksek frekansta asimptotik eğimin -20'den -40 dB/dekad'a değişmesine neden olur.
-
-## Döngü kazancı ve faz marjı
-
-Gerilim izleyicide $\beta=1$ olduğundan $L=A$. Öğrencinin bildirdiği LTspice cursor okuması 525.49 kHz'de -0.1227 dB ve -148.79°'dir. Buradan yaklaşık 31.21° PM okunur; cursor tam 0 dB'de değildir. Analitik referans $|L(j\omega)|=1$ koşuluyla elde edilir:
+İlk kutup yaklaşık 10 Hz. İkinci kutup:
 
 $$
-(1+\omega^2\tau_1^2)(1+\omega^2\tau_2^2)=A_0^2.
+f_{p2}=\frac{1}{2\pi R_oC_L}=318.31\ \mathrm{kHz}
 $$
 
-Bağımsız hesapla gerçek kesişim 521.215 kHz ve PM 31.414°'dir. Öğrencinin yaklaşık okumasıyla uyumludur. Yüksüz yaklaşık 90° marjın azalmasının nedeni yükün oluşturduğu faz gecikmesidir.
+Bu kutup 1 MHz civarındaki unity-gain frekansından önce geldiği için faz marjını azaltacak. İki kutbun etkisi belirgin olduğunda kazanç eğimi -40 dB/dekad'a yaklaşır.
 
-## Geri besleme altında ikinci dereceden davranış
+## Faz marjını hesaplamak
 
-Öğrencinin türetimiyle kapalı çevrim transfer fonksiyonu
+Gerilim izleyicide $\beta=1$ olduğu için $L=A$. 0 dB geçişi için
 
 $$
-A_{CL}(s)=\frac{100000}{7.9575\times10^{-9}s^2+0.0159155s+100001}.
+(1+\omega^2\tau_1^2)(1+\omega^2\tau_2^2)=A_0^2
 $$
 
-Paydanın $s^2+2\zeta\omega_ns+\omega_n^2$ formuyla karşılaştırılması:
+denklemini çözdüğümüzde $f_{gc}=521.215$ kHz ve $PM=31.414^\circ$ elde ederiz. LTspice'ta cursor 525.49 kHz'de -0.1227 dB ve -148.79° gösterdi. Buna göre yaklaşık 31.21° faz marjı var. Cursor tam 0 dB üzerinde olmadığı için küçük fark beklenir.
+
+## Kapalı çevrim neden salınımlı hale geldi?
+
+Geri besleme altında transfer fonksiyonu:
+
+$$
+A_{CL}(s)=\frac{100000}{7.9575\times10^{-9}s^2+0.0159155s+100001}
+$$
+
+Paydayı $s^2+2\zeta\omega_ns+\omega_n^2$ ile karşılaştırmak için $s^2$ katsayısına bölelim. Böylece
+
+$$
+\omega_n=\sqrt{\frac{1+A_0}{\tau_1\tau_2}}
+=3.545\times10^6\ \mathrm{rad/s}
+$$
+
+$$
+\zeta=\frac{\tau_1+\tau_2}{2\sqrt{(1+A_0)\tau_1\tau_2}}=0.2821
+$$
+
+buluruz. Doğal frekans sistemin salınım zaman ölçeğini, sönüm oranı ise salınımın ne kadar hızlı azalacağını belirler.
 
 | Parametre | Açık çevrim | Kapalı çevrim |
 |---|---:|---:|
@@ -37,27 +64,76 @@ Paydanın $s^2+2\zeta\omega_ns+\omega_n^2$ formuyla karşılaştırılması:
 | Sönüm oranı | 89.2076 | 0.282098 |
 | Davranış | Overdamped | Underdamped |
 
-Geri besleme sabit terimi $1+A_0$ katına çıkarırken normalize edilmiş $s$ katsayısını değiştirmez. Bu nedenle doğal frekans artar ve sönüm oranı azalır. Kapalı çevrim kutupları kompleks eşlenik olmakla birlikte sol yarı düzlemdedir; bu ideal ikinci dereceden devrenin düşük faz marjı kararsız olduğu anlamına gelmez. Ringing ve overshoot beklenir; aşağıdaki transient deneyi bunu doğrular.
 
-Bu aşamada 10 nF için analitik türetim ve bildirilen AC cursor okuması doğrulanmıştır. LTspice kaynak dosyası henüz teslim edilmemiştir. Gerçek üretici modeliyle LC/differential loop break deneyi WP04'e bırakılmıştır (TI SBOA626, Bölüm 3).
+Geri besleme paydadaki sabit terimi artırırken normalize edilmiş $s$ katsayısını değiştirmedi. Sönüm oranı azaldı ve kutuplar kompleks eşlenik oldu. Kutuplar hâlâ sol yarı düzlemde olduğu için sistem kararlı. Ancak yüksüz devrenin monoton cevabı yerine ringing ve overshoot bekliyoruz.
 
-## Yük altında transient deney: giriş yükselme süresinin etkisi
+## Transient deneyi: 1 µs ve 1 ns giriş rampaları
 
-Öğrencinin LTspice ekran görüntüsünde giriş PWL(0 0 1u 100m) olup 100 mV'a ulaşma süresi 1 µs'dir. Çıkışta 1.5242881 µs civarında 122.66173 mV tepe, 9.681742 µs'de 99.994385 mV ve 4.2713568 µs'de 98.586391 mV okundu. Yaklaşık overshoot %22.66'dır ve sönümlü ringing görülmektedir. Son okuma yerleşme süresini tek başına belirlemez; son bant dışı geçiş ölçülmelidir.
+İlk deneyde giriş rampası PWL(0 0 1u 100m) olarak ayarlandı. 1.5242881 µs'de 122.66173 mV, 9.681742 µs'de 99.994385 mV ve 4.2713568 µs'de 98.586391 mV okudum. Tepe değerden yaklaşık %22.66 overshoot bulunuyor. Son cursor tek başına kesin settling time ölçümü değildir.
 
-İdeal basamak yerine 1 µs lineer rampa uygulanması ölçülen overshoot ve tepe zamanını değiştirir. Bağımsız analitik basamak cevabının 1 µs boyunca ortalaması (sayısal integrasyon) 122.662 mV tepe ve 1.526 µs tepe zamanı verir; ekran görüntüsüyle uyumludur. Bu sonuç ideal basamak formüllerinin doğrudan karşılığı değildir. WP01 ile eş koşullu karşılaştırma için giriş 1 ns yükselme süresine düzeltilerek deney tekrarlanacak. WP02 tamamlanmadı.
+![10 nF yük ve 1 µs giriş rampası. İlk tepe yaklaşık 122.66 mV.](Figures/lt_ramp_1us.png){#fig-lt-ramp-slow width=90%}
 
-### 1 ns giriş ile doğrulama
 
-Öğrenci PWL(0 0 1n 100m) girişini ve .tran 0 10u 0 1n ayarını kullandı. 971.52429 ns'de 139.16112 mV; 3.9028476 µs'de 98.07689 mV ölçüldü. İlk cursor tam tepeye denk gelmediği için buradan hesaplanan %39.16 overshoot ve 0.972 µs tepe zamanı yaklaşık okumadır. Grafik tepe değerinin yaklaşık 139.7 mV olduğunu gösterir. İkinci cursor son %2 bandına girişe yakındır; yerleşme yaklaşık 3.9 µs'dir. Analitik ideal basamak referansı için $\omega_d=\omega_n\sqrt{1-\zeta^2}=3.4010\times10^6$ rad/s, $f_d=541.286$ kHz, $t_p=\pi/\omega_d=0.923725$ µs ve $M_p=100\exp[-\pi\zeta/\sqrt{1-\zeta^2}]=39.7026\%$ bulunur. Analitik zaman cevabının son %2 bandına giriş zamanı yaklaşık 3.886 µs'dir (1 ns rampa hesaba katılınca yaklaşık 0.5 ns gecikme). Teorik cevap ilk cursor zamanında 139.1615 mV verir; ölçümle örtüşür. Grafik üzerinden ardışık pozitif tepeler arası yaklaşık 1.85 µs okunur; analitik periyot 1.84745 µs'dir. Kesin periyot cursor ölçümü sunulmamıştır. Yüksüz modelde %0 overshoot ve yaklaşık 625 ns yerleşmeye karşı yük altında belirgin ringing ve daha yavaş yerleşme doğrulandı. WP02.3 transient karşılaştırması PASS; kapasitif yük taraması bekliyor.
+Daha sonra girişin 100 mV'a ulaşma süresini PWL(0 0 1n 100m) ile 1 ns yaptım. Bu kez 0.97152429 µs'de 139.16112 mV ve 3.9028476 µs'de 98.07689 mV okudum. İlk cursor tam tepe noktasına denk gelmediği için %39.16 yalnızca yaklaşık okumadır. Gerçek tepe grafikte yaklaşık 139.7 mV.
 
-### Sonlu giriş yükselme süresinin analitik açıklaması
+![Aynı devre, 1 ns giriş rampası. İlk tepe yaklaşık 140 mV, ardından sönümlü salınım.](Figures/lt_ramp_1ns.png){#fig-lt-ramp-fast width=90%}
 
-Girişin 0–100% yükselme süresi $T$ ise 10–90% rise time $0.8T$ olur. Lineer rampanın Laplace dönüşümü $V_{in}(s)=V_0(1-e^{-sT})/(Ts^2)$, birim basamak cevabı $g(t)=\mathcal{L}^{-1}\{A_{CL}(s)/s\}$ olmak üzere çıkış $v_o(t)=V_0/T\int_{\max(0,t-T)}^t g(u)\,du$ şeklindedir. Böylece rampaya verilen cevap ideal basamak cevabının $T$ süreli hareketli ortalamasıdır. $T$ büyüdükçe yüksek frekanslı uyarım azalır. Modelin kutupları değişmez. Analitik cevabın sayısal eşik hesabı ile output 10–90% rise time ideal step için 366.33 ns, 1 ns giriş rampası için 366.33 ns, 100 ns rampa için 369.47 ns ve 1 µs rampa için 669.58 ns bulunur. Bunlar analitik tahminlerdir, görüntülerden ölçülmüş rise time değildir. Giriş eğimi ve gerçek op-amp slew-rate sınırı farklı kavramlardır; mevcut lineer model slew-rate sınırlaması içermez.
 
-## Kapasitif yük taraması (WP02.4)
+Klasik ikinci dereceden sıfırsız sistemin ideal basamak cevabı için
 
-Öğrenci her iki LTspice devresinde C2 değerini {Cload} olarak tanımladı ve .step param Cload list 100p 1n 10n 100n komutuyla AC ve transient taramalarını gerçekleştirdi. AC analizde -V(out)/V(fb) çizildi; transient için 100 mV, 1 ns giriş ve 10 µs simülasyon süresi korundu. Ekran görüntülerinde yük arttıkça crossover frekansı ve faz marjı azalırken overshoot ve ringing artmaktadır.
+$$
+M_p=100e^{-\pi\zeta/\sqrt{1-\zeta^2}}
+=100e^{-\pi\cdot0.2821/\sqrt{1-0.2821^2}}
+=39.70\%
+$$
+
+$$
+\omega_d=\omega_n\sqrt{1-\zeta^2}=3.401\times10^6\ \mathrm{rad/s}
+$$
+
+$$
+t_p=\frac{\pi}{\omega_d}=0.924\ \mu\mathrm{s},
+\qquad T_d=\frac{2\pi}{\omega_d}=1.847\ \mu\mathrm{s}
+$$
+
+Analitik modelde %2 settling time yaklaşık 3.886 µs. Grafikte pozitif tepeler arası süre yaklaşık 1.85 µs ve settling 3.9 µs civarında. Analitik cevap 0.97152429 µs'de 139.1615 mV verir. Bu değer LTspice cursor'ıyla örtüşüyor.
+
+### Giriş yükselme süresini hesaba nasıl katıyoruz?
+
+1 ns veya 1 µs değerini sistemin kutup formülüne yazmıyoruz. Bunlar giriş sinyalinin 0'dan son değere ulaşma süresidir. Sistem aynı kalır, giriş değişir.
+
+$T$ rampanın süresi, $V_0$ genliği ve $g(t)$ birim basamak cevabı olsun. Rampanın Laplace dönüşümü ve sistem cevabı:
+
+$$
+V_{in}(s)=\frac{V_0(1-e^{-sT})}{Ts^2}
+$$
+
+$$
+v_o(t)=\frac{V_0}{T}\int_{\max(0,t-T)}^t g(u)\,du
+$$
+
+Yavaş rampa yüksek frekanslı uyarımı azaltır. Hesaptan 1 µs rampanın tepe değeri 122.662 mV ve tepe zamanı 1.526 µs bulunuyor. Bu yüzden klasik overshoot formülü iki giriş rampasında aynı ölçülen değeri vermez. Kapalı çevrim kutupları ise değişmez.
+
+![Aynı ikinci dereceden modelin üç farklı giriş rampasına analitik cevabı. LTspice verisi değil, transfer fonksiyonundan hesaplanmıştır.](Figures/analytic_ramp.svg){#fig-analytic-ramp width=100%}
+
+
+| Giriş rampası | Analitik çıkış rise time (%10–90) |
+|---|---:|
+| İdeal basamak | 366.33 ns |
+| 1 ns | 366.33 ns |
+| 100 ns | 369.47 ns |
+| 1 µs | 669.58 ns |
+
+Bunlar analitik eşik hesaplarıdır, ayrı cursor ölçümleri değil. Bu doğrusal modelde slew rate yok. Gerçek op-amp'ta slew rate'in nasıl etkilediğini WP04'te ayrıca inceleyeceğiz.
+
+## Kapasitif yükü taramak
+
+C2 kapasitörünün değerini \{Cload\} olarak tanımlayıp .step param Cload list 100p 1n 10n 100n komutuyla dört yükü taradım. AC grafikte -V(out)/V(fb), transient grafikte 100 mV ve 1 ns giriş için V(out) incelendi.
+
+![Dört kapasitif yük için gerçek LTspice AC taraması. Yük büyüdükçe ikinci kutup daha düşük frekansa geliyor.](Figures/lt_load_bode.png){#fig-lt-load-bode width=90%}
+
+![Aynı yüklerin 10 µs transient cevapları. 100 nF yük en yüksek overshoot ve en uzun ringing'i oluşturuyor.](Figures/lt_load_step.png){#fig-lt-load-step width=90%}
+
 
 | Yük | İkinci kutup | Crossover | PM | Overshoot |
 |---|---:|---:|---:|---:|
@@ -67,6 +143,7 @@ Girişin 0–100% yükselme süresi $T$ ise 10–90% rise time $0.8T$ olur. Line
 | 10 nF | 318.310 kHz | 521.215 kHz | 31.41° | 39.70% |
 | 100 nF | 31.831 kHz | 177.001 kHz | 10.20° | 75.47% |
 
-Tablodaki değerler analitik referanstır; dört iz için ayrı cursor sayıları verilmemiştir. Grafiklerde 100 pF ve 1 nF cevapları yaklaşık 100 mV'a çıkmakta, 10 nF yaklaşık 140 mV, 100 nF yaklaşık 175 mV tepe yapmaktadır. 100 nF cevabı 10 µs sonunda henüz yerleşmemiştir. Bununla birlikte sönümlü salınım ve pozitif PM ile ideal model kararlıdır. 100 nF için kesin yerleşme zamanı istenirse analiz süresi uzatılmalıdır.
 
-WP02 PASS: doğru loop enjeksiyonu, yük taraması ve ringing karşılaştırması ekran görüntüleriyle doğrulanmıştır. WP03'te nominal 10 nF ve ağır 100 nF yük için izolasyon direnci ile kompanzasyon incelenecektir.
+Tablodaki sayılar analitik referanstır. Dört eğri için ayrı cursor ölçümü paylaşılmadı. Ekran görüntülerinde 100 pF ve 1 nF cevaplarının yaklaşık 100 mV'a çıktığı, 10 nF'nin yaklaşık 140 mV, 100 nF'nin yaklaşık 175 mV tepe yaptığı görülüyor. 100 nF cevap 10 µs içinde henüz yerleşmedi.
+
+Böylece kapasitif yükün faz marjını düşürdüğünü ve geçici cevabı kötüleştirdiğini gördük. Bir sonraki bölümde yük ile op-amp arasına direnç ekleyerek bu etkiyi azaltacağız.

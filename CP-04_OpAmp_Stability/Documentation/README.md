@@ -1,17 +1,19 @@
 # CP04 çalışma dokümanı
 
-`Study_Report.qmd` ana Quarto dosyasıdır. Bölümler `Sections/` altında konu bazında tutulur; `Figures/` yalnızca raporda kullanılan görselleri içerir.
+Ana dosya: `Study_Report.qmd`. Konular `Sections/` klasöründe, raporun görselleri ve bunların kaynakları `Figures/` klasöründe yer alıyor.
 
-Mevcut sürüm: **v1.0**, WP01–WP04 çalışma kapanışı. LT1001 için nominal PM hedefi sağlandı; LOAD overshoot hedefi sağlanmadı. Öğrencinin hazırladığı çalışma ilerledikçe ilgili bölüm güncellenir; henüz yapılmamış deneylerin sonuçları yazılmaz.
+**Sürüm v1.1**: WP01–WP04 çalışmasının tamamını bir araya getiriyor. 17 gerçek MATLAB/LTspice grafik paneli, 8 yeniden çizilmiş vektör devre şeması ve 4 analitik veya log verisinden üretilmiş grafik olmak üzere 29 şekil içeriyor. Analitik hesapları simülasyon sonuçlarından ayrı gösterdik.
 
-## PDF üretimi
+## Önizleme
 
-Quarto ve Typst destekli bir Quarto kurulumu ile bu klasörde:
+Quarto ve Typst kuruluysa bu klasörde çalıştır:
 
 ```powershell
-quarto render Study_Report.qmd --to typst
+quarto preview Study_Report.qmd --to typst
 ```
 
-Çıktı `Study_Report.pdf` olur. Jeneratör raporundaki gibi A4, 2.4 cm yatay ve 2.5 cm düşey kenar boşlukları, Libertinus Serif, bölümler ve numaralı denklemler kullanılır. Libertinus Serif yoksa kurun ya da QMD'deki `mainfont` alanını değiştirin.
+Rapor A4, Libertinus Serif, 2.4 cm yatay ve 2.5 cm düşey kenar boşlukları, numaralı bölümler, şekiller ve denklemler kullanıyor. Görsellerin kökeni [Figures/SOURCES.md](Figures/SOURCES.md) dosyasından takip edilebilir.
 
-Grafik, eğitim modelinin denkleminden üretilen analitik referanstır; öğrencinin MATLAB sonucu yerine geçmez. LT1001 sonuçları kullanıcının log ve ekran görüntülerinden alınmıştır. Bu sürümün Typst PDF çıktısı tekrar render edilmemiştir.
+LT1001 için nominal faz marjı hedefi sağlandı, ancak LOAD overshoot hedefi sağlanmadı. Fiziksel donanım veya sıcaklık/tolerans doğrulaması yapılmadı. Yeni sürümde deneyler tekrar çalıştırılmadı.
+
+Sayfa düzeni Pandoc ve Typst ile oluşturulmuş bağımsız PDF önizlemesinde kontrol edildi. Tam Quarto önizlemesi bu ortamda çalıştırılamadı.

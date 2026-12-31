@@ -137,6 +137,13 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - Learner pushed four LT1001 ASC files in 7d3e5d1. Static source review; actual user screenshots/logs used, not rerun. Report v1.0 and source index updated. No PDF re-render claimed.
 - **Progress:** 15/24 study WPs (62.5%), 3/5 study projects closed, 7/24 formal WPs, 0/5 formally passed projects. **Next:** CP05-WP01. Do not repeat CP04 experiments unless requested.
 
+## 2027-01-01 — CP04 study report v1.1
+- **Type:** documentation revision, no new simulations or measurements.
+- Reorganized the report around the physical motivation, model, experiment, results and design trade-offs. Revised Turkish prose, preserved the Quarto/Typst layout and added a summary and notation table.
+- Incorporated 17 original MATLAB/LTspice graph panels from learner evidence, 8 redrawn vector schematics and 3 new analytical/log-based plots. Existing analytical Bode retained. Figure sources recorded in Documentation/Figures/SOURCES.md.
+- Reviewed figure paths, source equations, captions and a 31-page A4 PDF preview generated independently using Pandoc and Typst. Exact Quarto CLI preview not executed here. No LTspice or MATLAB reruns.
+- **Status:** CP04 study closed as before, final nominal PM PASS, LOAD overshoot FAIL. Next CP05-WP01.
+
 ---
 
 ## Session template (copy on every WP completion)

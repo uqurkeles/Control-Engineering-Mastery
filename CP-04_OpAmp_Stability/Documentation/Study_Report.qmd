@@ -1,6 +1,6 @@
 ---
 title: "Op-Amp Kararlılığı ve Kompanzasyon"
-subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v1.0"
+subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v1.1"
 author: "Uğur Keleş"
 lang: tr
 format:
@@ -32,16 +32,39 @@ format:
 
 # Özet {.unnumbered}
 
-Bu çalışma, bir op-amp'ın kontrol sistemi olarak modellenmesi, geri besleme döngüsünün incelenmesi ve kapasitif yük altında kararlılığının değerlendirilmesi üzerine kuruldu. Amaç, klasik kontrol teorisindeki frekans cevabı ve kararlılık kavramlarını analog elektronik devreler üzerinde uygulamak ve bunları 125 W Buck Converter projesindeki kompanzasyon tasarımına taşımak.
+Bu çalışmada op-amp'ı bir kontrol sistemi olarak ele aldım. Önce yüksüz ve tek kutuplu bir model kurarak açık çevrim, kapalı çevrim ve loop gain arasındaki farkı inceledim. Daha sonra kapasitif yük bağlayıp faz marjının ve zaman cevabının nasıl değiştiğini gördüm. İzolasyon direnciyle ringing'i azalttıktan sonra LT1001 üretici modeline geçtim. Dirençli yükün oluşturduğu DC hatayı çift geri besleme ile düzelttim ve faz marjını iyileştirdim.
 
-Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB grafikleri ve LTspice AC/transient deneyleri doğrulandı. Analitik değerler ve ekran görüntülerinden okunan değerler ayrı tutuldu. WP02'de yüksüz döngü kazancı enjeksiyonla doğrulandı; 10 nF modeli, transient karşılaştırması ve dört kapasitif yük için AC/transient taraması doğrulandı. WP03'te izolasyon direnci ve ağır yük davranışı incelendi. WP04'te LT1001 üretici modelinde çift geri besleme ile DC regülasyonu ve faz marjı iyileştirildi; yük overshoot hedefinin sağlanmadığı kaydedildi.
-
-| İş paketi | Durum |
+| Deney | Temel sonuç |
 |---|---|
-| WP01 - Modelleme ve geri besleme | PASS; MATLAB ve LTspice AC/transient doğrulandı |
-| WP02 - Loop gain ve kapasitif yük | PASS; loop gain, kapasitif yük ve transient taraması |
-| WP03 - Kompanzasyon | PASS; nominal 10 nF için 47 ohm izolasyon direnci seçildi |
-| WP04 - Gerçek op-amp ve çift geri besleme | Çalışma tamamlandı; PM 72.32°, LOAD overshoot hedefi sağlanmadı |
+| Yüksüz gerilim izleyici | PM yaklaşık 90°, yaklaşık 350 ns rise time |
+| 10 nF yük | Analitik PM 31.41°, overshoot %39.70 |
+| 47 Ω izolasyon, 10 nF | Analitik PM 74.92°, LOAD overshoot %1.50 |
+| LT1001 tek feedback | LOAD 0.977038 V, PM yaklaşık 50.74° |
+| LT1001 çift feedback | DC yük hatası telafi edildi, PM 72.32° (100 Ω ve 100 pF) |
+| Nihai LT1001 transient | LOAD overshoot yaklaşık %32 (10 mV) ve %15 (1 V) |
+
+LT1001 ile faz marjı hedefini sağladık, ancak LOAD overshoot hedefi sağlanmadı. Çalışma nominal SPICE simülasyonu ve analitik hesaplarla sınırlı. Fiziksel donanım veya sıcaklık/tolerans doğrulaması yapmadık.
+
+Rapor boyunca okunabilirlik için kaynak devrelerden yeniden çizilen vektör şemaları, gerçek MATLAB ve LTspice ekran görüntüleri ve analitik referans grafiklerini ayrı gösterdim. Ekran görüntülerinde sadece grafik paneli kullanıldı, izler değiştirilmedi.
+
+{{< pagebreak >}}
+
+# Semboller ve ölçüm tanımları {.unnumbered}
+
+| Gösterim | Anlamı |
+|---|---|
+| $A_0$, $A(s)$ | DC ve frekansa bağlı açık çevrim kazancı |
+| $A_{cl}(s)$ | Kapalı çevrim giriş-çıkış transferi |
+| $\beta(s)$, $L(s)$ | Geri besleme katsayısı, döngü kazancı |
+| $f_p$, $f_z$, $f_{gc}$ | Kutup, sıfır, gain crossover frekansı (Hz) |
+| PM, GM | Faz marjı (°), kazanç marjı (dB) |
+| $R_o$, $R_{ISO}$ | Açık çevrim çıkış direnci, izolasyon direnci (Ω) |
+| $R_L$, $C_L$ | Dirençli ve kapasitif yük |
+| $R_f$, $C_f$ | Çift geri besleme elemanları |
+| OUT, LOAD | İzolasyon direncinden önce ve sonraki düğümler |
+| FB, RET | Ölçümde op-amp eksi girişi ve geri dönüş düğümü |
+| OS, $t_r$, $t_s$ | Overshoot (%), %10–90 rise time, %2 settling time |
+| SR | Slew rate (V/µs) |
 
 {{< pagebreak >}}
 

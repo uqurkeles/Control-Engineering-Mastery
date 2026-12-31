@@ -1,47 +1,143 @@
-# Gerçek op-amp ve çift geri besleme (WP04)
+# LT1001 ve çift geri besleme (WP04)
 
-## LT1001 ve DC çalışma noktası
+## Gerçek op-amp modeline geçmek
 
-LT1001 üretici SPICE modeli seçildi. LT1001C nominal datasheet referansları, 25°C ve ±15 V koşulunda: $A_{VOL}=800$ V/mV (800000 V/V, $R_L\geq2$ kohm ve $V_O=\pm12$ V), GBW 0.8 MHz, slew rate 0.25 V/µs, tipik giriş offset 18 µV, bias akımı ±0.7 nA. Büyük sinyal kazancı ile küçük sinyal model kazancı aynı olmak zorunda değildir. Modelin giriş bias/offset davranışının datasheet ile birebir eşleştiği varsayılmaz.
+Şimdi tek kutuplu eğitim modelini bırakıp LT1001 üretici SPICE modeline geçiyoruz. Datasheet'te LT1001C için 25°C ve ±15 V besleme koşullarındaki tipik değerleri inceledik.
 
-Öğrenci LT1001, ±15 V besleme, 1 V DC giriş, 47 ohm izolasyon direnci ve paralel 2 kohm/10 nF yük ile OUT düğümünden feedback aldı. .op ekran görüntüsünden $V_{OUT}=0.999999$ V, $V_{LOAD}=0.977038$ V, $I_{R1}=-0.488519$ mA (sembol yönü), $I_{R2}=+0.488519$ mA, kondansatör DC akımı yaklaşık sıfır olarak okundu. Analitik ideal bölücü $V_{LOAD}=1\cdot2000/(2000+47)=0.977039$ V verir. Dirençte yaklaşık 22.96 mV düşüm (%2.296 hata) doğrulandı. Bu DC hata yük akımından kaynaklanır; feedback yük düğümünü doğrudan düzenlememektedir.
+| Özellik | Tipik değer / koşul |
+|---|---|
+| Büyük sinyal açık çevrim kazancı | 800 V/mV (800 000 V/V), RL ≥ 2 kΩ, VO = ±12 V |
+| GBW | 0.8 MHz |
+| Slew rate | 0.25 V/µs |
+| Giriş offset gerilimi | 18 µV |
+| Giriş bias akımı | ±0.7 nA |
 
-## DC bias korunarak loop gain ölçümü
+Büyük sinyal kazancı, küçük sinyal transfer fonksiyonundaki kazançla birebir aynı olmak zorunda değil. Sıcaklık aralığına ve LT1001 sınıfına göre datasheet sınırları değişiyor. Simülasyon modeli de gerçek cihazın bütün toleranslarını temsil etmek zorunda değil. Burada nominal 27°C SPICE modeliyle çalıştık.
 
-LT1001 üretici modeli ile eğitim modelindeki tek baskın kutup yaklaşımının dışına çıkıldı. DC giriş 1 V, AC giriş sıfır, besleme ±15 V, yük 2 kohm ve 10 nF olarak tutuldu. AC enjeksiyonu için feedback yoluna 1 TH endüktans, AC 1 V kaynağı ile seri 1 TF kapasitans bağlandı. Endüktans DC'de kısa devre, AC'de yüksek empedans; kapasitans DC'de açık devre, AC'de düşük empedans yaklaşımı sağlar. Bunlar devreye gerçekten takılacak elemanlar değil, simülasyon araçlarıdır.
+## İzolasyon direncinin DC hatası
 
-İlk çalıştırmada LTspice'ın büyük kapasitans için otomatik paralel iletkenlik eklemesi (1 TF için yaklaşık 1 ohm) DC çalışma noktasını bozdu. Enjeksiyon kapasitansına Rpar=1T, endüktansa Rser=0 atandı. Düzeltilen .op sonucunda FB ve OUT 0.999999 V, LOAD 0.977038 V oldu. Tek geri besleme için -V(out)/V(fb) grafiğinde 510.81 kHz'de +0.295 dB ve -129.26° okundu; yaklaşık PM 50.74° (cursor tam 0 dB üzerinde değildir). Eğitim modelindeki 47 ohm için bulunan 74.92° gerçek modelde korunmadı.
+LT1001'i ±15 V ile besledim. Giriş 1 V DC, yük 2 kΩ ile paralel 10 nF ve Riso 47 Ω. Geri besleme OUT düğümünden alınmış durumda.
 
-## Çift geri besleme
+![LT1001 tek geri besleme devresi. 47 Ω izolasyon direnci, paralel 2 kΩ ve 10 nF yük.](Figures/circuit_lt1001_single.svg){#fig-lt1001-single width=100%}
 
-Riso sonrasındaki LOAD düğümünden $R_f=10$ kohm ile DC geri besleme, Riso öncesindeki OUT düğümünden $C_f$ ile yüksek frekans geri beslemesi oluşturuldu. DC'de $C_f$ açık devre olduğundan yük gerilimi düzenlenir. Yüksek frekansta kapasitörün empedansı azalarak OUT yolunu güçlendirir.
 
-Op-amp giriş akımı ve enjeksiyon düzeninin yüklemesi ihmal edildiğinde feedback düğümünde KCL:
+DC'de kondansatör açık devre olduğundan yük gerilimini gerilim bölücüsünden hesaplayabiliriz:
+
+$$
+I_L=\frac{1}{2000+47}=0.48852\ \mathrm{mA}
+$$
+
+$$
+V_{LOAD}=I_L R_L=0.977039\ \mathrm{V}
+$$
+
+$$
+\Delta V=I_L R_{ISO}=22.96\ \mathrm{mV}
+$$
+
+| Büyüklük | Analitik | LTspice .op |
+|---|---:|---:|
+| OUT (V) | 1 | 0.999999 |
+| LOAD (V) | 0.977039 | 0.977038 |
+| Yük akımı (mA) | 0.48852 | 0.488519 |
+| DC gerilim düşümü (mV) | 22.96 | 22.96 |
+
+Yükte yaklaşık %2.296 DC hata oluştu. Op-amp OUT gerilimini 1 V'ta tutuyor fakat LOAD gerilimini doğrudan görmüyor. Bu yüzden yük akımının oluşturduğu direnç düşümünü telafi edemiyor.
+
+## DC çalışma noktasını koruyarak loop gain ölçmek
+
+Gerçek op-amp devresinde AC sinyali enjekte ederken DC geri beslemeyi açık bırakmamamız gerekiyor. Bunun için LTspice'ta 1 TH endüktans ve 1 TF kapasitör kullandım. Bunlar fiziksel devre elemanları değil, simülasyon için seçilmiş çok büyük değerler.
+
+![LC enjeksiyonu. Geri dönüş düğümü OUT veya iki geri besleme yolunun ortak noktası RET olabilir.](Figures/circuit_lc_injection.svg){#fig-lc-injection width=100%}
+
+
+DC'de endüktans kısa devre, kapasitör açık devre gibi davranır. AC'de endüktansın empedansı çok yüksek, kapasitörün empedansı çok düşüktür. Böylece DC çalışma noktası korunurken AC test kaynağı döngüye sinyal verir.
+
+İlk çalıştırmada LTspice büyük kapasitans için otomatik eklenen paralel iletkenlik konusunda uyardı. 1 TF için varsayılan paralel direnç yaklaşık 1 Ω olmuş ve DC çalışma noktasını bozmuştu. Bu nedenle aşağıdaki hatalı grafiği aldık.
+
+![Yanlış çalışma noktasıyla alınan ilk loop gain grafiği. -190 dB civarında başlayan eğri bu devrenin geçerli sonucu değildir.](Figures/lt1001_bad_loop.png){#fig-lt1001-bad-loop width=90%}
+
+
+Kapasitör için Rpar=1T ve endüktans için Rser=0 tanımladım. Düzeltilen .op sonucunda FB ve OUT 0.999999 V, LOAD 0.977038 V oldu. Böylece ilk DC çalışma noktasını koruduğumuzu kontrol ettik.
+
+![Düzeltilen tek geri beslemeli LT1001 loop gain grafiği. Cursor yaklaşık 510.81 kHz civarında.](Figures/lt1001_loop.png){#fig-lt1001-loop width=90%}
+
+
+510.81 kHz'de kazanç +0.295 dB, faz -129.26° okundu. Yaklaşık faz marjı
+
+$$
+PM=180^\circ-129.26^\circ=50.74^\circ
+$$
+
+olur. Cursor tam 0 dB üzerinde değil. Eğitim modelinde 47 Ω ile 74.92° bulmuştuk. Gerçek op-amp modelinde aynı direncin yeteceğini varsayamayız.
+
+## Çift geri besleme ile DC hatayı düzeltmek
+
+İki geri besleme yolu oluşturalım. LOAD düğümünden eksi girişe 10 kΩ direnç, OUT düğümünden aynı eksi girişe kapasitör bağladım. DC'de kapasitör açık olduğu için LOAD gerilimini düzenleyeceğiz. Frekans arttığında kapasitörün empedansı azalacak ve OUT yolunun etkisi artacak.
+
+![Çift geri besleme topolojisinin nihai değerlerle yeniden çizimi. Rf LOAD yolunda, Cf OUT yolunda. İlk DC deneyinde Riso 47 Ω ve Cf 1 nF kullanıldı.](Figures/circuit_lt1001_dual.svg){#fig-lt1001-dual width=100%}
+
+
+Op-amp giriş akımını ve enjeksiyon düzeninin yüklemesini ihmal ederek geri besleme düğümüne KCL yazalım:
 
 $$
 \frac{V_{ret}-V_{load}}{R_f}+sC_f(V_{ret}-V_{out})=0
 $$
 
 $$
-V_{ret}=\frac{V_{load}+sR_fC_f V_{out}}{1+sR_fC_f}.
+V_{ret}=\frac{V_{load}+sR_fC_fV_{out}}{1+sR_fC_f}
 $$
 
-Feedback ağının yüklemesi de ihmal edilirse, $H_L(s)=V_{load}/V_{out}\approx [R_L/(R_L+R_{ISO})]/[1+s(R_L\parallel R_{ISO})C_L]$ ve $\beta(s)\approx[H_L(s)+sR_fC_f]/[1+sR_fC_f]$. Bu yaklaşık bağıntı feedback yollarının frekansa bağlı ağırlığını açıklar; üretici modelinin bütün kutuplarını içermez.
+Feedback ağının yüklemesini de ihmal edersek yükün OUT'a göre transferi
 
-47 ohm, 10 kohm ve 1 nF ile .op sonucu LOAD 0.999999 V, OUT 1.0235 V, yük akımı 0.499999 mA oldu. İdeal DC hesabı: $V_{OUT}=1+0.5\,\mathrm{mA}\cdot47\,\Omega=1.0235$ V. Bu sonuç DC gerilim düşümünün feedback ile telafi edildiğini gösterir; modeldeki yaklaşık 1 µV hata fiziksel cihazın doğruluk garantisi değildir.
+$$
+H_L(s)\simeq
+\frac{R_L/(R_L+R_{ISO})}{1+s(R_L\parallel R_{ISO})C_L}
+$$
 
-## Kompanzasyon parametre taraması
+ve yaklaşık geri besleme katsayısı
 
-LC enjeksiyonunun endüktansı ortak RET ile FB düğümleri arasına alınarak iki feedback yolu birlikte ölçüldü. Return ratio -V(ret)/V(fb) kullanıldı. İlk 47 ohm, 1 nF deneyinde cursor 525.49 kHz, -0.151 dB ve -128.67° (yaklaşık PM 51.33°) gösterdi.
+$$
+\beta(s)\simeq\frac{H_L(s)+sR_fC_f}{1+sR_fC_f}
+$$
 
-AC ölçüm komutları:
+olur. Bu bağıntı iki geri besleme yolunun frekansla değişen ağırlığını açıklıyor. LT1001'in bütün iç kutuplarını içermiyor.
+
+İlk deneyde Riso=47 Ω, Rf=10 kΩ ve Cf=1 nF kullandım. LOAD 1 V'a ulaşacaksa op-amp'ın OUT gerilimini direnç düşümü kadar artırması gerekir.
+
+$$
+I_L=\frac{1}{2000}=0.5\ \mathrm{mA}
+$$
+
+$$
+V_{OUT}=1+0.5\,\mathrm{mA}\cdot47\,\Omega=1.0235\ \mathrm{V}
+$$
+
+| Büyüklük | Tek feedback (LTspice) | Çift feedback (LTspice) |
+|---|---:|---:|
+| LOAD (V) | 0.977038 | 0.999999 |
+| OUT (V) | 0.999999 | 1.0235 |
+| Yük akımı (mA) | 0.488519 | 0.499999 |
+
+DC hata modelde telafi edildi. Buradaki yaklaşık 1 µV giriş-çıkış farkı gerçek cihazın doğruluğunu garanti etmez.
+
+## Faz marjını iyileştirmek
+
+LC enjeksiyonunun endüktansını iki feedback yolunun birleştiği RET ile op-amp'ın eksi girişi FB arasına aldım. Artık iki yolu birlikte değerlendiriyoruz. Grafikte -V(ret)/V(fb) kullanıldı.
+
+İlk 47 Ω, 1 nF deneyinde 525.49 kHz'de -0.151 dB ve -128.67° okundu. Yaklaşık PM 51.33°. DC hatayı düzeltmek tek başına istediğimiz faz marjını sağlamadı.
+
+![Çift geri beslemeyle Riso AC taraması. 47, 100, 220 ve 470 Ω değerleri karşılaştırıldı.](Figures/lt1001_dual_riso.png){#fig-lt1001-dual-riso width=90%}
+
+
+LTspice measurement logunda fazı otomatik okumak için şu komutları kullandım:
 
 ```spice
 .meas AC Fgc WHEN mag(-V(ret)/V(fb))=1 CROSS=1
 .meas AC Phase FIND ph(-V(ret)/V(fb)) WHEN mag(-V(ret)/V(fb))=1 CROSS=1
 ```
 
-LTspice 26.2.1, AC ölçümünde negatif gerçek faz sayısını kompleks polar biçiminde (dB, 180°) yazdırdı. Buradaki 180° loop fazı değildir. Logdaki $d$ değerinden derece cinsinden negatif faz $\phi=-10^{d/20}$ olarak geri kazanıldı; $PM=180^\circ+\phi$. Aşağıdaki frekanslar kullanıcının loglarından, PM değerleri bu dönüşümden elde edildi.
+Fazın logda (dB, 180°) olarak yazılması ilk başta kafa karıştırıcıydı. Buradaki 180°, loop fazı değil. Negatif gerçek faz sayısı kompleks polar gösterimde yazılmış. Logda görülen $d$ değerinden fazı derece olarak $\phi=-10^{d/20}$ ile geri kazanıyoruz. Sonra $PM=180^\circ+\phi$.
 
 | Riso (ohm) | Crossover (kHz) | PM (°) |
 |---:|---:|---:|
@@ -50,7 +146,8 @@ LTspice 26.2.1, AC ölçümünde negatif gerçek faz sayısını kompleks polar 
 | 220 | 670.61 | 55.43 |
 | 470 | 712.58 | 53.95 |
 
-Tablo: Cf=1 nF, Rf=10 kohm. Riso artışı tek başına 60° hedefini sağlamadı.
+
+Rf=10 kΩ, Cf=1 nF iken Riso artışı tek başına PM'yi 60° üzerine çıkaramadı. 100 Ω ile yaklaşık 56.35° elde ettik. Bu direnci sabit tutup Cf değerini değiştirdim.
 
 | Cf (pF) | Crossover (kHz) | PM (°) |
 |---:|---:|---:|
@@ -62,16 +159,32 @@ Tablo: Cf=1 nF, Rf=10 kohm. Riso artışı tek başına 60° hedefini sağlamad�
 | 4700 | 599.38 | 55.11 |
 | 10000 | 599.77 | 54.93 |
 
-Tablo: Riso=100 ohm, Rf=10 kohm. Cf=100 pF seçildi: $R_f C_f=1\,\mu s$, karakteristik frekans 159.15 kHz (1 nF için 15.92 kHz). Bu değişim feedback'in frekansa bağlı ağırlığını değiştirerek ölçülen faz marjını iyileştirdi. Riso=100 ohm ve RL=2 kohm için ideal DC OUT/LOAD oranı 1.05'tir. Sonuçlar 27°C nominal SPICE modeline aittir.
+![Cf taramasında kullanıcının LTspice measurement logundan elde edilen faz marjları. Kesikli çizgi 60° hedefi.](Figures/measured_cf_pm.svg){#fig-cf-pm width=100%}
 
-## Nihai transient ve slew rate
 
-LC enjeksiyon elemanları kaldırılıp feedback yolları normal şekilde bağlandı. Aynı 100 ohm, 10 kohm, 100 pF, 2 kohm, 10 nF ile 50 µs transient analizi yapıldı. Giriş 10 µs anında 10 ns yükselme süreli basamak uyguladı.
-
-Overshoot, DC bias'a göre değil, basamak genliğine göre tanımlandı:
+100 pF deneyi için log $d=40.64281692$ dB verdi:
 
 $$
-OS=100\,\frac{V_{peak}-V_{final}}{V_{final}-V_{initial}}.
+\phi=-10^{40.64281692/20}=-107.68^\circ,\qquad
+PM=72.32^\circ
+$$
+
+100 pF ile $R_fC_f=1\,\mu\mathrm{s}$, karakteristik frekans 159.15 kHz. 1 nF'de bu frekans 15.92 kHz idi. Cf'yi küçülttüğümüzde feedback yollarının frekansa bağlı ağırlığını değiştirdik. Ölçtüğümüz faz marjı 72.32°'ye çıktı. Sonraki transient deneyi için Riso=100 Ω, Rf=10 kΩ ve Cf=100 pF seçtim. Yük 2 kΩ ve 10 nF olarak kaldı.
+
+## Küçük ve büyük sinyal transient
+
+LC enjeksiyon düzenini kaldırıp geri besleme yollarını normal şekilde bağladım. Giriş basamağı 10 µs anında başlıyor ve 10 ns içinde yükseliyor. Toplam analiz 50 µs, maksimum zaman adımı 10 ns.
+
+![10 mV basamak (1 V → 1.01 V). Üst OUT, alt LOAD. Küçük sinyal cevabında ilk tepe ve sönümlü ringing görülüyor.](Figures/lt1001_small_step.png){#fig-lt1001-small-step width=90%}
+
+
+![1 V basamak (1 V → 2 V). OUT'un doğrusal yükseldiği bölüm büyük sinyal slew rate etkisini gösteriyor.](Figures/lt1001_large_step.png){#fig-lt1001-large-step width=90%}
+
+
+Overshoot'u DC gerilime değil, basamak genliğine göre hesaplamalıyız.
+
+$$
+OS=100\frac{V_{peak}-V_{final}}{V_{final}-V_{initial}}
 $$
 
 | Giriş basamağı | LOAD son değer (V) | LOAD tepe (V, yaklaşık) | LOAD OS (yaklaşık) |
@@ -79,22 +192,29 @@ $$
 | 1 → 1.01 V | 1.01 | 1.0132 | 32% |
 | 1 → 2 V | 2.00 | 2.15 | 15% |
 
-Tablo: 31.12.2026 LTspice ekran görüntülerinden görsel okumalar. Raw verisi veya sayısal cursor ölçümü olmadığından tepe/OS değerleri yaklaşık; kesin settling time bildirilmedi. Her iki cevapta da sönümlenen salınım var ve 50 µs penceresinde sürekli osilasyon görülmüyor.
 
-10 mV basamakta küçük sinyal dinamiği baskındır. 1 V basamakta OUT eğrisi yaklaşık doğrusal yükselir, slew-rate sınırlamasının etkisi görülür. Datasheet tipik SR 0.25 V/µs ve ideal OUT değişimi 1.05 V ile tam değişim için nominal alt süre tahmini $1.05/0.25=4.2\,\mu s$ olur. Bu bir slew-rate hesabıdır, ölçülmüş rise/settling time değildir. SR modelden ayrıca ölçülmedi. Büyük sinyal davranışı küçük sinyal faz marjıyla doğrudan tahmin edilemez.
+Tepe değerleri grafiklerden yaklaşık okundu. Kesin settling time veya slew rate cursor ölçümü yapılmadı. Her iki cevap 50 µs analizi içinde sönümleniyor. Yük overshoot'u ise iki basamakta da %10'u aştı.
 
-72.32° loop PM ve belirgin LOAD overshoot bir çelişki değildir: ikinci derece, sıfırsız ve baskın kutup çifti varsayımı burada geçerli değildir; LOAD ve OUT farklı transfer fonksiyonlarına sahiptir. Yükteki gerçek basamak cevabı ayrıca doğrulanmalıdır.
+Slew rate op-amp çıkış geriliminin birim zamanda en fazla ne kadar değişebileceğini gösterir. 100 Ω ile OUT'un DC değeri LOAD'un 1.05 katı. 1 V LOAD basamağında OUT'un yaklaşık 1.05 V değişmesi gerekiyor. Datasheet'in tipik 0.25 V/µs değeriyle tam değişim için nominal süre tahmini
 
-## Değerlendirme ve kapanış
+$$
+t_{SR}=\frac{\Delta V_{OUT}}{SR}
+=\frac{1.05}{0.25}=4.2\ \mu\mathrm{s}
+$$
+
+olur. Bu hesap bir rise time veya settling time ölçümü değil. Büyük basamakta grafiğin yaklaşık doğrusal bölümü slew rate etkisinin görünür olduğunu gösteriyor. Gerçek eğim modelden sayısal olarak ölçülmedi.
+
+## Sonuç ve tasarım kararı
 
 | Kriter | Sonuç |
 |---|---|
-| DC LOAD regülasyonu | İyileştirildi; modelde yaklaşık 1 V |
-| PM ≥ 60° | PASS; nominal 72.32° |
-| LOAD overshoot ≤ %10 | FAIL; iki basamakta da görsel olarak %10 üstü |
+| DC LOAD regülasyonu | İyileştirildi, modelde yaklaşık 1 V |
+| PM ≥ 60° | PASS, nominal 72.32° |
+| LOAD overshoot ≤ %10 | FAIL, iki basamakta da görsel olarak %10 üstü |
 | Sürekli osilasyon olmaması | 50 µs simülasyon penceresinde gözlenmedi |
 | Fiziksel donanım, sıcaklık/tolerans taraması | Yapılmadı |
 
-Çalışma hedefleri kapsamında WP04 kapanmıştır; tüm tasarım kabul kriterleri sağlanmış değildir. En iyi taranan PM tasarımı, tüm transient gereksinimleri için optimum tasarım olarak kabul edilmedi. İlave noise-gain kompanzasyonu (TI SBOA626 §4.4) teorik alternatif olarak ele alındı, uygulanmadı. CP05'e geçerken nominal loop kazancı ve zaman cevabının ayrı ayrı doğrulanması gereği korunacaktır.
 
-Şematikler WP04_Verification/LTspice klasöründe: DC, tek feedback AC, çift feedback AC ve final transient. Son dosya 1→2 V basamağı ile kaydedildi; 10 mV deneyini tekrarlamak için giriş PULSE(1 1.01 10u 10n 10n 100u 200u) yapılır. Ölçümler kullanıcının çalıştırdığı simülasyonlardan; kaynaklar statik kontrol edildi, yeniden LTspice çalıştırılmadı.
+72.32° faz marjına ulaşmamıza rağmen LOAD overshoot'u hedefi aşmış durumda. Bunun sebebi ikinci dereceden sıfırsız modelin bu devrenin tüm dinamiğini temsil etmemesi. OUT ve LOAD transfer fonksiyonları da farklı. Loop gain ve gerçek zaman cevabını ayrı ayrı değerlendirmek gerekiyor.
+
+TI'ın noise-gain kompanzasyonu (§4.4) başka bir yöntem olarak incelendi ancak uygulanmadı. Bu çalışmada ilave bir devre taraması veya sıcaklık ve tolerans doğrulaması yapmadık. Nominal çalışma tamamlandı, bütün kabul kriterleri sağlanmış değil. Bu sonucu LDO ve 125 W buck converter çalışmalarında kullanacağız.
