@@ -1,6 +1,6 @@
 ---
 title: "Op-Amp Kararlılığı ve Kompanzasyon"
-subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.4"
+subtitle: "Control Engineering Mastery | CP-04 | Çalışma Notları | v0.5"
 author: "Uğur Keleş"
 lang: tr
 format:
@@ -34,12 +34,12 @@ format:
 
 Bu çalışma, bir op-amp'ın kontrol sistemi olarak modellenmesi, geri besleme döngüsünün incelenmesi ve kapasitif yük altında kararlılığının değerlendirilmesi üzerine kuruldu. Amaç, klasik kontrol teorisindeki frekans cevabı ve kararlılık kavramlarını analog elektronik devreler üzerinde uygulamak ve bunları 125 W Buck Converter projesindeki kompanzasyon tasarımına taşımak.
 
-Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB grafikleri ve LTspice AC/transient deneyleri doğrulandı. Analitik değerler ve ekran görüntülerinden okunan değerler ayrı tutuldu. WP02'de yüksüz döngü kazancı enjeksiyonla doğrulandı; 10 nF kapasitif yükün matematiksel modeli ve bildirilen AC ölçümü doğrulandı; transient ve yük taraması bekliyor.
+Bu sürümde WP01'in yüksüz açık/kapalı çevrim modeli, öğrencinin MATLAB grafikleri ve LTspice AC/transient deneyleri doğrulandı. Analitik değerler ve ekran görüntülerinden okunan değerler ayrı tutuldu. WP02'de yüksüz döngü kazancı enjeksiyonla doğrulandı; 10 nF modeli, transient karşılaştırması ve dört kapasitif yük için AC/transient taraması doğrulandı.
 
 | İş paketi | Durum |
 |---|---|
 | WP01 - Modelleme ve geri besleme | PASS; MATLAB ve LTspice AC/transient doğrulandı |
-| WP02 - Loop gain ve kapasitif yük | Devam ediyor; yüksüz loop gain ve 10 nF AC analizi doğrulandı |
+| WP02 - Loop gain ve kapasitif yük | PASS; loop gain, kapasitif yük ve transient taraması |
 | WP03 - Kompanzasyon | Bekliyor |
 | WP04 - Doğrulama | Bekliyor |
 
