@@ -37,6 +37,12 @@ Paydanın $s^2+2\zeta\omega_ns+\omega_n^2$ formuyla karşılaştırılması:
 | Sönüm oranı | 89.2076 | 0.282098 |
 | Davranış | Overdamped | Underdamped |
 
-Geri besleme sabit terimi $1+A_0$ katına çıkarırken normalize edilmiş $s$ katsayısını değiştirmez. Bu nedenle doğal frekans artar ve sönüm oranı azalır. Kapalı çevrim kutupları kompleks eşlenik olmakla birlikte sol yarı düzlemdedir; bu ideal ikinci dereceden devrenin düşük faz marjı kararsız olduğu anlamına gelmez. Ringing ve overshoot beklenir, ancak transient ölçümü henüz yapılmamıştır.
+Geri besleme sabit terimi $1+A_0$ katına çıkarırken normalize edilmiş $s$ katsayısını değiştirmez. Bu nedenle doğal frekans artar ve sönüm oranı azalır. Kapalı çevrim kutupları kompleks eşlenik olmakla birlikte sol yarı düzlemdedir; bu ideal ikinci dereceden devrenin düşük faz marjı kararsız olduğu anlamına gelmez. Ringing ve overshoot beklenir; aşağıdaki transient deneyi bunu doğrular.
 
-Bu aşamada 10 nF için analitik türetim ve bildirilen AC cursor okuması doğrulanmıştır. LTspice kaynak dosyası ve bu yükün transient grafiği henüz teslim edilmemiştir. Sonraki adım 100 mV basamak cevabı ve ardından yük taramasıdır. Gerçek üretici modeliyle LC/differential loop break deneyi WP04'e bırakılmıştır (TI SBOA626, Bölüm 3).
+Bu aşamada 10 nF için analitik türetim ve bildirilen AC cursor okuması doğrulanmıştır. LTspice kaynak dosyası henüz teslim edilmemiştir. Gerçek üretici modeliyle LC/differential loop break deneyi WP04'e bırakılmıştır (TI SBOA626, Bölüm 3).
+
+## Yük altında transient deney: giriş yükselme süresinin etkisi
+
+Öğrencinin LTspice ekran görüntüsünde giriş PWL(0 0 1u 100m) olup 100 mV'a ulaşma süresi 1 µs'dir. Çıkışta 1.5242881 µs civarında 122.66173 mV tepe, 9.681742 µs'de 99.994385 mV ve 4.2713568 µs'de 98.586391 mV okundu. Yaklaşık overshoot %22.66'dır ve sönümlü ringing görülmektedir. Son okuma yerleşme süresini tek başına belirlemez; son bant dışı geçiş ölçülmelidir.
+
+İdeal basamak yerine 1 µs lineer rampa uygulanması ölçülen overshoot ve tepe zamanını değiştirir. Bağımsız analitik basamak cevabının 1 µs boyunca ortalaması (sayısal integrasyon) 122.662 mV tepe ve 1.526 µs tepe zamanı verir; ekran görüntüsüyle uyumludur. Bu sonuç ideal basamak formüllerinin doğrudan karşılığı değildir. WP01 ile eş koşullu karşılaştırma için giriş 1 ns yükselme süresine düzeltilerek deney tekrarlanacak. WP02 tamamlanmadı.
