@@ -23,7 +23,7 @@ Five compact engineering labs joining classical control, state-space control, ro
 3. Perform **one work package at a time**; no unapproved scope expansion.
 4. After **every task/lesson/work package**, update [STATE.md](STATE.md) and append to [SESSION_LOG.md](SESSION_LOG.md). Do not mark a simulation PASS without verified results.
 
-**Next:** `CP04-WP04 — Final Verification`.
+**Next:** `CP04-WP04 — Real Op-Amp & Dual Feedback`.
 
 [CP04 study report (Quarto + Typst)](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd).
 
