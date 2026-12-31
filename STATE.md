@@ -39,7 +39,8 @@
 - WP02.4 PASS: learner AC and transient sweep screenshots for 100 pF, 1 nF, 10 nF, 100 nF; consistent with analytical PM 88.20/73.26/31.41/10.20 deg and OS 0/0.20/39.70/75.47%. Values analytical, not cursor readings; 100 nF not settled at 10 us. WP02 PASS.
 - WP03.1–2 theory checked; WP03.3 AC sweep received: Riso 1 mΩ/10/22/47/100/220 Ω, 10 nF, feedback before Riso. Analytical PM 31.41/45.47/58.44/74.92/85.68/89.07 deg, screenshot trends consistent; no exact cursors. Nominal transient sweep subsequently verified.
 - WP03 PASS for nominal linear model: learner 20 us transient plots OUT and LOAD; analytical 47 Ω selected with PM 74.92°, LOAD OS 1.50%, rise 0.971 us, settling 1.478 us, bandwidth 352.43 kHz. Individual cursor measurements not supplied; trends verified visually.
-- Next: WP04 high CL verification and real manufacturer SPICE model, LC/differential loop test, slew-rate distinction and DC-load trade-off. LC/differential loop break with manufacturer model deferred to WP04.
+- WP04.1 partial: corrected 4-case transient plot (10/100 nF, 1 mΩ/47 Ω) verified. 100 nF uncompensated rings with ~175 mV peak; compensated LOAD monotonic. Analytical PM 87.95°, OS 0%, settling 18.03 us for 100 nF/47 Ω. AC sweep pending.
+- Next: complete WP04.1 AC sweep, then real manufacturer model, LC/differential loop test, slew-rate distinction and DC-load trade-off. LC/differential loop break with manufacturer model deferred to WP04.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
