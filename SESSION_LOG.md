@@ -126,6 +126,9 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 ## 2026-12-31 — CP04 schematic audit and cleanup
 - Learner pushed 4963cc6 with 8 ASC, 1 MATLAB and 8 reference PDFs. Duplicate/misnamed sources identified; corrected and verified stored source contents of eight ASC files in WP01–03. Removed two obsolete paths after verifying replacements; original commit preserved. ASCII capacitor notation normalized, MATLAB and PDFs unchanged. Source review only, no LTspice execution claimed. SIMULATION_FILES.md indexes files and heavy-load configuration; no change in WP progress.
 
+## 2026-12-31 — CP04-WP04 LT1001 DC operating point
+- **Status:** WP04.1 PASS; WP04 partial. LT1001 model, ±15 V, input 1 V, Riso 47 Ω, RL 2 kΩ, CL 10 nF; feedback at OUT. Learner .op screenshot: OUT 0.999999 V, LOAD 0.977038 V, I(R1) -0.488519 mA by symbol direction; capacitor DC current negligible. Analytical LOAD 0.977039 V. DC drop 22.96 mV. Datasheet and report section _07-real-opamp.qmd added. Next LC loop break; no change in completed WP count.
+
 ---
 
 ## Session template (copy on every WP completion)
