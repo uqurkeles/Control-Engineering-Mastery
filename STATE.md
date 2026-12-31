@@ -35,8 +35,8 @@
 - LTspice open-loop and voltage-follower AC verified from learner plots: 1 Hz closed-loop gain -86.858466 µdB; 992.07788 kHz magnitude -2.9760653 dB, phase -44.770988 deg; low-frequency group delay 159.14841 ns. Open-loop 10 Hz gain 96.989835 dB, phase -44.99911 deg.
 - LTspice transient PASS: PWL 0–100 mV in 1 ns; rise time approximately 349.58 ns (cursor thresholds approximate), settling approximately 625.21 ns from step onset (98.029 mV), output 99.998653 mV at 2 µs, no visible overshoot. Matches analytical model. Actual .asc files remain local; evidence is screenshots.
 - WP02.1 PASS (unloaded): learner inserted DC 0 / AC 1 source in feedback, set input AC 0, plotted -V(out)/V(fb). Graph approximately 100 dB low-frequency gain, 1 MHz crossing, phase approaches -90 deg. Consistent with MATLAB; exact cursor values not supplied.
-- WP02.2 analytical model and reported AC reading verified for 10 nF: second pole 318.31 kHz; reported cursor 525.49 kHz, -0.1227 dB, -148.79 deg; approximate PM 31.21 deg. Exact analytical crossover 521.215 kHz, PM 31.414 deg; closed-loop damping 0.2821, natural frequency 3.545e6 rad/s. No loaded transient evidence yet.
-- Next: 10 nF closed-loop transient, then capacitive-load sweep. WP02 remains partial. LC/differential loop break with manufacturer model deferred to WP04.
+- WP02.2 analytical model and reported AC reading verified for 10 nF: second pole 318.31 kHz; reported cursor 525.49 kHz, -0.1227 dB, -148.79 deg; approximate PM 31.21 deg. Exact analytical crossover 521.215 kHz, PM 31.414 deg; closed-loop damping 0.2821, natural frequency 3.545e6 rad/s. Loaded transient screenshot received: 1 us input ramp, peak 122.66173 mV at 1.5242881 us, ~22.66% overshoot; ringing confirmed. Analytical ramp peak 122.662 mV at 1.526 us. Repeat with 1 ns rise for ideal-step comparison.
+- Next: repeat 10 nF transient with 1 ns input rise and measure settling, then capacitive-load sweep. WP02 remains partial. LC/differential loop break with manufacturer model deferred to WP04.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
