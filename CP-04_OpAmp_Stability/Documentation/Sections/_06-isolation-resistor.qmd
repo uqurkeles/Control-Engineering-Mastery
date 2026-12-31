@@ -12,3 +12,18 @@ $$
 $L(s)=A_1(s)H(s)\beta(s)$, $\beta=1$ için pole ve zero frekansları sırasıyla $\omega_p=1/[(R_o+R_{ISO})C_L]$ ve $\omega_z=1/(R_{ISO}C_L)$ olur ($R_{ISO}>0$). Pole daha düşük frekanstadır. Öğrencinin doğru belirttiği gibi net faz katkısı $\tan^{-1}(\omega/\omega_z)-\tan^{-1}(\omega/\omega_p)$ olup negatif faz gecikmesi, pole-zero yakınlaştıkça azalır. Bu katın fazı pozitif olmaz; amaç yük kaynaklı gecikmeyi azaltmaktır.
 
 LOAD düğümü geri besleme dışında kaldığından OUT ile LOAD dinamikleri ayrı ölçülmelidir. Direnç yük akımı altında DC düşümüne ve kapasitif yükte ek gecikmeye yol açabilir. Nominal 10 nF için hedef PM en az 60°, LOAD overshoot en fazla %10 ve yüksüz DC kazanç yaklaşık 1. Direnç taraması ve ölçümler beklenmektedir.
+
+## AC direnç taraması
+
+Öğrenci LTspice'ta OUT düğümünden geri besleme alıp LOAD düğümüne 10 nF bağladı; R3 değerini parametreledi. .step param Riso list 1m 10 22 47 100 220 ile altı durum tarandı (1 mΩ sıfıra yakın referans). -V(out)/V(fb) eğrileri modelle uyumludur. Aşağıdaki değerler analitik hesaptır, cursor ölçümü değildir.
+
+| RISO (Ω) | Pole (kHz) | Zero (kHz) | Crossover (kHz) | PM (°) |
+|---:|---:|---:|---:|---:|
+| 0 (referans) | 318.31 | — | 521.22 | 31.41 |
+| 10 | 265.26 | 1591.55 | 494.80 | 45.47 |
+| 22 | 221.05 | 723.43 | 494.40 | 58.44 |
+| 47 | 164.08 | 338.63 | 546.04 | 74.92 |
+| 100 | 106.10 | 159.15 | 676.61 | 85.68 |
+| 220 | 58.95 | 72.34 | 815.91 | 89.07 |
+
+47 Ω, taranan dirençler içinde 60° PM hedefini aşan en küçük değerdir; LOAD overshoot, rise time ve settling karşılaştırması henüz yapılmamıştır. Direnç seçimi transient doğrulaması sonrasında yapılacaktır.
