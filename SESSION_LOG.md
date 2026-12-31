@@ -95,6 +95,10 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Report:** v0.4, new capacitive-load section. TI SBOA626 Section 3 discussed; LC and differential loop break deferred to real op-amp model in WP04.
 - **Next:** loaded 100 mV step response and load sweep; progress unchanged.
 
+## 2026-12-31 — CP04-WP02.3 transient checkpoint
+- **Status:** PARTIAL. Learner screenshot shows 10 nF closed-loop ringing and 100 mV input with 1 us PWL ramp, not 1 ns. Peak 122.66173 mV at 1.5242881 us; late value 99.994385 mV at 9.681742 us. Approximate overshoot 22.66%. Independent numerical integration of analytical step response for 1 us ramp gives 122.662 mV at 1.526 us. Settling not verified by a single cursor point.
+- **Next:** repeat with 1 ns ramp for equivalent near-step test; determine final exit from 2% band and peak-to-peak ringing period. Load sweep pending.
+
 ---
 
 ## Session template (copy on every WP completion)
