@@ -106,6 +106,10 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 ## 2026-12-31 — CP04 finite-rise input discussion
 - Explained ramp Laplace transform and moving-average relationship to ideal step response. Analytic output 10–90% rise time 366.33 ns (1 ns ramp) vs 669.58 ns (1 us ramp); no new LTspice execution claimed. Report section updated. No change to WP count.
 
+## 2026-12-31 — CP04-WP02 sweep closeout
+- **Status:** PASS. Actual learner LTspice AC and transient plots for four loads (100 pF, 1 nF, 10 nF, 100 nF); trends match two-pole model. Analytic crossover 999.538/957.632/521.215/177.001 kHz and PM 88.20/73.26/31.41/10.20 deg. Analytic overshoot 0/0.20/39.70/75.47%; graphical peaks near 100/100/140/175 mV. No individual cursor measurements claimed. 100 nF not settled at 10 us.
+- **Progress:** 13/24 study WPs closed, 6/24 formally verified; CP04 2/4. Report v0.5. Next WP03 compensation.
+
 ---
 
 ## Session template (copy on every WP completion)
