@@ -99,6 +99,10 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Status:** PARTIAL. Learner screenshot shows 10 nF closed-loop ringing and 100 mV input with 1 us PWL ramp, not 1 ns. Peak 122.66173 mV at 1.5242881 us; late value 99.994385 mV at 9.681742 us. Approximate overshoot 22.66%. Independent numerical integration of analytical step response for 1 us ramp gives 122.662 mV at 1.526 us. Settling not verified by a single cursor point.
 - **Next:** repeat with 1 ns ramp for equivalent near-step test; determine final exit from 2% band and peak-to-peak ringing period. Load sweep pending.
 
+## 2026-12-31 — CP04-WP02.3 corrected step response
+- **Status:** PASS for 10 nF transient comparison; full WP02 remains partial. Corrected input 1 ns rise. LTspice cursor 139.16112 mV at 971.52429 ns (slightly after true peak), 98.07689 mV at 3.9028476 us (near final 2% band entry). Graph ringing period ~1.85 us. Analytical ideal step overshoot 39.70%, peak 0.923725 us, settling 3.886 us, ringing frequency 541.286 kHz; predicted output at first cursor for 1 ns ramp 139.1615 mV. Agreement verified, exact ringing cursor not supplied.
+- **Next:** WP02.4 load sweep; progress totals unchanged.
+
 ---
 
 ## Session template (copy on every WP completion)
