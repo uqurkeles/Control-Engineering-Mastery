@@ -113,6 +113,10 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 ## 2026-12-31 — CP04-WP03 isolation resistor AC sweep
 - **Status:** PARTIAL. Learner derived pole-zero factor and supplied LTspice AC plot for Riso 1 mΩ, 10, 22, 47, 100, 220 Ω with CL=10 nF and feedback before Riso. Analytic PM 31.41/45.47/58.44/74.92/85.68/89.07 deg; screenshot agreement qualitative, no exact cursors. 47 Ω first swept value above 60° target. Transient and final selection pending; report section _06-isolation-resistor.qmd added.
 
+## 2026-12-31 — CP04-WP03 nominal closeout
+- **Status:** PASS for nominal linear model. Actual learner 20 us OUT/LOAD transient sweep plots match analytic trends. Chosen 47 Ω (smallest swept satisfying PM and LOAD OS targets); analytic PM 74.92°, LOAD OS 1.50%, OUT OS 8.13%, rise 0.971 us, settling 1.478 us, LOAD bandwidth 352.43 kHz. No individual cursor values claimed. 100 nF and real op-amp/load trade-off pending WP04.
+- **Progress:** 14/24 study WPs, 7/24 formally verified, CP04 3/4; report v0.6.
+
 ---
 
 ## Session template (copy on every WP completion)
