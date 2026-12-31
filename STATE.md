@@ -1,17 +1,17 @@
 # STATE — Applied Control Engineering
 
-**Updated:** 2026-12-31 (Europe/Istanbul)  
+**Updated:** 2027-01-01 (Europe/Istanbul)  
 **Program version:** 1.0  
-**Repository-tracked study progression:** 14 / 24 WPs completed or closed for progression (58.3%); 2 / 5 projects closed for progression.  
+**Repository-tracked study progression:** 15 / 24 WPs completed or closed for progression (62.5%); 3 / 5 projects closed for progression.  
 **Formal verification:** 7 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
-**Current work:** **CP04-WP04 — Real Op-Amp & Dual Feedback**. Reading-only projects are not newly documented here at the learner’s request.
+**Current work:** **CP05-WP01 — LDO Stability**. Reading-only projects are not newly documented here at the learner’s request.
 
 | Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
 | CP-01 DC Motor | CLOSED BY LEARNER (not fully verified) | 6/6 | None |
 | CP-02 Reaction Wheel | NUMERICAL TRACK CLOSED (Multibody pending) | 5/5 | Optional Simscape check |
 | CP-03 Robotic Arm | NOT TRACKED (reading-only) | 0/5 recorded | None |
-| CP-04 Op-Amp | IN PROGRESS (WP01–WP03 PASS) | 3/4 | CP04-WP04 |
+| CP-04 Op-Amp | STUDY CLOSED (WP04 PM PASS, LOAD OS FAIL) | 4/4 | None |
 | CP-05 LDO | NOT STARTED | 0/4 | CP05-WP01 |
 
 ## CP-01 closeout
@@ -31,7 +31,7 @@
 
 ## CP-04 checkpoint
 - WP01 PASS (unloaded linear model): learner submitted the first-order open-loop MATLAB model with A0=1e5, GBW=1 MHz, Ro=50 ohm, beta=1; dominant pole, Bode, margin, pole, dcgain and bandwidth code reviewed for consistency. Closed-loop code and four MATLAB plots subsequently supplied; margin plot explicitly shows GM=Inf, PM=90 deg, gain crossover 6.28e6 rad/s. Step response monotonic; new screenshot confirms microsecond scale; numeric command-window output pending.
-- [Study report v0.6](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
+- [Study report v1.0](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
 - LTspice open-loop and voltage-follower AC verified from learner plots: 1 Hz closed-loop gain -86.858466 µdB; 992.07788 kHz magnitude -2.9760653 dB, phase -44.770988 deg; low-frequency group delay 159.14841 ns. Open-loop 10 Hz gain 96.989835 dB, phase -44.99911 deg.
 - LTspice transient PASS: PWL 0–100 mV in 1 ns; rise time approximately 349.58 ns (cursor thresholds approximate), settling approximately 625.21 ns from step onset (98.029 mV), output 99.998653 mV at 2 µs, no visible overshoot. Matches analytical model. Learner source upload received and organized; evidence remains screenshots; restored source not rerun.
 - WP02.1 PASS (unloaded): learner inserted DC 0 / AC 1 source in feedback, set input AC 0, plotted -V(out)/V(fb). Graph approximately 100 dB low-frequency gain, 1 MHz crossing, phase approaches -90 deg. Consistent with MATLAB; exact cursor values not supplied.
@@ -41,7 +41,9 @@
 - WP03 PASS for nominal linear model: learner 20 us transient plots OUT and LOAD; analytical 47 Ω selected with PM 74.92°, LOAD OS 1.50%, rise 0.971 us, settling 1.478 us, bandwidth 352.43 kHz. Individual cursor measurements not supplied; trends verified visually.
 - WP03 heavy-load extension: corrected 4-case transient plot (10/100 nF, 1 mΩ/47 Ω) verified. 100 nF uncompensated rings with ~175 mV peak; compensated LOAD monotonic. Analytical PM 87.95°, OS 0%, settling 18.03 us for 100 nF/47 Ω. Dedicated heavy-load AC plot not supplied; analytical PM retained and duplicate sweep waived by learner.
 - WP04.1 PASS: LT1001 model, ±15 V, 1 V input, 47 Ω, 2 kΩ/10 nF. Actual .op: OUT 0.999999 V, LOAD 0.977038 V, load current 0.488519 mA; 22.96 mV DC drop agrees with divider. Datasheet nominal values reviewed.
-- Next: bias-preserving LC/differential loop test as appropriate, dual-feedback compensation to address DC load drop and capacitive stability, slew-rate distinction. Do not repeat previous generic model sweeps. Local worst-case files belong to WP03; uploaded sources audited and normalized into eight purpose-specific ASC files; original commit 4963cc6. See CP-04_OpAmp_Stability/SIMULATION_FILES.md. No restored-source LTspice run claimed. LC/differential loop break with manufacturer model deferred to WP04.
+- WP04 LC injection: corrected 1 TF capacitor leakage with Rpar=1T and 1 TH inductor Rser=0. Single-feedback cursor near crossover 510.81 kHz, +0.295 dB, phase -129.26°, approximate PM 50.74°. Dual feedback Rf=10 kohm, Cf=1 nF, Riso=47 ohm corrects LOAD to 0.999999 V, OUT 1.0235 V.
+- WP04 compensation: Riso sweep with Cf=1 nF failed PM ≥60°. Cf sweep at Riso=100 ohm selected 100 pF: measured crossover 539.51 kHz, PM 72.32° (converted negative-real phase log from dB). Final Rf=10 kohm, RL=2 kohm, CL=10 nF; 27°C model. Small/large step LOAD overshoot approximately 32%/15% from screenshots, both above 10% target; no sustained oscillation visible in 50 us. Slew-rate effect observed qualitatively, not independently measured. WP04 study closed, not formal PASS. No PVT/hardware validation. Four learner ASC files uploaded in 7d3e5d1, statically reviewed; no rerun. Noise gain alternative discussed, not implemented.
+- Next: CP05-WP01. No repeat CP04 unless requested. Source index and report updated; PDF render not verified.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
