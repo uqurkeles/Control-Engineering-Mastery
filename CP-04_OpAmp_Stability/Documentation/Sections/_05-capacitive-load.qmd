@@ -1,0 +1,42 @@
+# Kapasitif yük altında kararlılık (WP02)
+
+## İkinci kutbun fiziksel kaynağı
+
+Yüksüz modelin ideal E2 tamponu ile çıkış arasındaki $R_o=50\,\Omega$ direncinden sonra $C_L=10\,\mathrm{nF}$ yükü bağlandı. Tampon, dominant kutup katının yüklenmesini önlediğinden iki RC transfer fonksiyonu çarpılabilir. $\tau_1=R_1C_1=15.915\,\mathrm{ms}$ ve $\tau_2=R_oC_L=0.5\,\mathrm{\mu s}$ için yüklü açık çevrim modeli
+
+$$
+A(s)=\frac{A_0}{(1+s\tau_1)(1+s\tau_2)}
+=\frac{100000}{7.9575\times10^{-9}s^2+0.0159155s+1}
+$$
+
+şeklindedir. Kutuplar $-1/\tau_1$ ve $-1/\tau_2$, kutup frekansları 10.0003 Hz ve 318.31 kHz'dir. İkinci kutup ilave faz gecikmesine ve yüksek frekansta asimptotik eğimin -20'den -40 dB/dekad'a değişmesine neden olur.
+
+## Döngü kazancı ve faz marjı
+
+Gerilim izleyicide $\beta=1$ olduğundan $L=A$. Öğrencinin bildirdiği LTspice cursor okuması 525.49 kHz'de -0.1227 dB ve -148.79°'dir. Buradan yaklaşık 31.21° PM okunur; cursor tam 0 dB'de değildir. Analitik referans $|L(j\omega)|=1$ koşuluyla elde edilir:
+
+$$
+(1+\omega^2\tau_1^2)(1+\omega^2\tau_2^2)=A_0^2.
+$$
+
+Bağımsız hesapla gerçek kesişim 521.215 kHz ve PM 31.414°'dir. Öğrencinin yaklaşık okumasıyla uyumludur. Yüksüz yaklaşık 90° marjın azalmasının nedeni yükün oluşturduğu faz gecikmesidir.
+
+## Geri besleme altında ikinci dereceden davranış
+
+Öğrencinin türetimiyle kapalı çevrim transfer fonksiyonu
+
+$$
+A_{CL}(s)=\frac{100000}{7.9575\times10^{-9}s^2+0.0159155s+100001}.
+$$
+
+Paydanın $s^2+2\zeta\omega_ns+\omega_n^2$ formuyla karşılaştırılması:
+
+| Parametre | Açık çevrim | Kapalı çevrim |
+|---|---:|---:|
+| Doğal açısal frekans (rad/s) | 11210.16 | $3.54498\times10^6$ |
+| Sönüm oranı | 89.2076 | 0.282098 |
+| Davranış | Overdamped | Underdamped |
+
+Geri besleme sabit terimi $1+A_0$ katına çıkarırken normalize edilmiş $s$ katsayısını değiştirmez. Bu nedenle doğal frekans artar ve sönüm oranı azalır. Kapalı çevrim kutupları kompleks eşlenik olmakla birlikte sol yarı düzlemdedir; bu ideal ikinci dereceden devrenin düşük faz marjı kararsız olduğu anlamına gelmez. Ringing ve overshoot beklenir, ancak transient ölçümü henüz yapılmamıştır.
+
+Bu aşamada 10 nF için analitik türetim ve bildirilen AC cursor okuması doğrulanmıştır. LTspice kaynak dosyası ve bu yükün transient grafiği henüz teslim edilmemiştir. Sonraki adım 100 mV basamak cevabı ve ardından yük taramasıdır. Gerçek üretici modeliyle LC/differential loop break deneyi WP04'e bırakılmıştır (TI SBOA626, Bölüm 3).
