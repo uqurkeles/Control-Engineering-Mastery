@@ -27,3 +27,24 @@ LOAD düğümü geri besleme dışında kaldığından OUT ile LOAD dinamikleri 
 | 220 | 58.95 | 72.34 | 815.91 | 89.07 |
 
 47 Ω, taranan dirençler içinde 60° PM hedefini aşan en küçük değerdir; LOAD overshoot, rise time ve settling karşılaştırması henüz yapılmamıştır. Direnç seçimi transient doğrulaması sonrasında yapılacaktır.
+
+## Transient taraması ve nominal direnç seçimi
+
+Öğrenci PWL(0 0 1n 100m) giriş ve 20 µs transient ile aynı altı direnci taradı; OUT ve LOAD izlerini ayrı gösterdi. Ekran görüntülerinde direnç arttıkça LOAD overshoot azalırken büyük dirençlerle yükselme yavaşlar. Hesaplanan LOAD transfer fonksiyonu:
+
+$$
+\frac{V_{LOAD}}{V_{in}}=\frac{A_0}{(1+s\tau_1)(1+s(R_o+R_{ISO})C_L)+A_0(1+sR_{ISO}C_L)}.
+$$
+
+OUT transfer fonksiyonunun payında ayrıca $(1+sR_{ISO}C_L)$ bulunur. Bu nedenle iki düğümdeki overshoot aynı değildir. Aşağıdaki analitik ideal basamak sonuçları 1 ns giriş deneyine yakındır; her iz için cursor ölçümü verilmemiştir.
+
+| RISO (Ω) | OUT OS (%) | LOAD OS (%) | LOAD rise time (µs) | LOAD 2% settling (µs) |
+|---:|---:|---:|---:|---:|
+| 0 | 39.70 | 39.70 | 0.367 | 3.886 |
+| 10 | 24.89 | 23.43 | 0.462 | 2.596 |
+| 22 | 16.02 | 11.96 | 0.597 | 1.983 |
+| 47 | 8.13 | 1.50 | 0.971 | 1.478 |
+| 100 | 3.21 | 0 | 2.102 | 3.806 |
+| 220 | 0.97 | 0 | 4.778 | 8.660 |
+
+Nominal 10 nF için 47 Ω seçildi: taranan seçenekler içinde PM ≥60° ve LOAD OS ≤10% koşullarını sağlayan en küçük direnç; ayrıca en kısa LOAD yerleşme süresini verir. Analitik LOAD -3 dB bandwidth 826.78 kHz'den 352.43 kHz'e düşer (yüksüz değil, 10 nF kompanzasyonsuz referansa göre). 47 Ω için PM 74.92°, LOAD OS 1.50%, DC kazancı yaklaşık 1 (sadece kapasitif yükte). Direnç üzerinden DC yük akımı geçerse $I_{load}R_{ISO}$ gerilim düşümü ortaya çıkar. Gerçek model, yüksek CL (100 nF) ve yük akımı doğrulaması WP04'e bırakılmıştır. WP03 nominal lineer model PASS; ölçüm kanıtı ekran görüntüsüdür, tam sayısal tablolar analitik hesaplanmıştır.
