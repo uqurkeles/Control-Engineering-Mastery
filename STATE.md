@@ -1,6 +1,6 @@
 # STATE — Applied Control Engineering
 
-**Updated:** 2026-12-30 (Europe/Istanbul)  
+**Updated:** 2026-12-31 (Europe/Istanbul)  
 **Program version:** 1.0  
 **Repository-tracked study progression:** 12 / 24 WPs completed or closed for progression (50.0%); 2 / 5 projects closed for progression.  
 **Formal verification:** 5 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
@@ -31,11 +31,12 @@
 
 ## CP-04 checkpoint
 - WP01 PASS (unloaded linear model): learner submitted the first-order open-loop MATLAB model with A0=1e5, GBW=1 MHz, Ro=50 ohm, beta=1; dominant pole, Bode, margin, pole, dcgain and bandwidth code reviewed for consistency. Closed-loop code and four MATLAB plots subsequently supplied; margin plot explicitly shows GM=Inf, PM=90 deg, gain crossover 6.28e6 rad/s. Step response monotonic; new screenshot confirms microsecond scale; numeric command-window output pending.
-- [Study report v0.3](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
+- [Study report v0.4](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
 - LTspice open-loop and voltage-follower AC verified from learner plots: 1 Hz closed-loop gain -86.858466 µdB; 992.07788 kHz magnitude -2.9760653 dB, phase -44.770988 deg; low-frequency group delay 159.14841 ns. Open-loop 10 Hz gain 96.989835 dB, phase -44.99911 deg.
 - LTspice transient PASS: PWL 0–100 mV in 1 ns; rise time approximately 349.58 ns (cursor thresholds approximate), settling approximately 625.21 ns from step onset (98.029 mV), output 99.998653 mV at 2 µs, no visible overshoot. Matches analytical model. Actual .asc files remain local; evidence is screenshots.
 - WP02.1 PASS (unloaded): learner inserted DC 0 / AC 1 source in feedback, set input AC 0, plotted -V(out)/V(fb). Graph approximately 100 dB low-frequency gain, 1 MHz crossing, phase approaches -90 deg. Consistent with MATLAB; exact cursor values not supplied.
-- Next: WP02.2 capacitive-load mathematical model and subsequent sweep. WP02 remains partial.
+- WP02.2 analytical model and reported AC reading verified for 10 nF: second pole 318.31 kHz; reported cursor 525.49 kHz, -0.1227 dB, -148.79 deg; approximate PM 31.21 deg. Exact analytical crossover 521.215 kHz, PM 31.414 deg; closed-loop damping 0.2821, natural frequency 3.545e6 rad/s. No loaded transient evidence yet.
+- Next: 10 nF closed-loop transient, then capacitive-load sweep. WP02 remains partial. LC/differential loop break with manufacturer model deferred to WP04.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
