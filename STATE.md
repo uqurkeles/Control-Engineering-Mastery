@@ -4,7 +4,7 @@
 **Program version:** 1.0  
 **Repository-tracked study progression:** 14 / 24 WPs completed or closed for progression (58.3%); 2 / 5 projects closed for progression.  
 **Formal verification:** 7 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
-**Current work:** **CP04-WP04 — Final Verification**. Reading-only projects are not newly documented here at the learner’s request.
+**Current work:** **CP04-WP04 — Real Op-Amp & Dual Feedback**. Reading-only projects are not newly documented here at the learner’s request.
 
 | Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
@@ -39,8 +39,8 @@
 - WP02.4 PASS: learner AC and transient sweep screenshots for 100 pF, 1 nF, 10 nF, 100 nF; consistent with analytical PM 88.20/73.26/31.41/10.20 deg and OS 0/0.20/39.70/75.47%. Values analytical, not cursor readings; 100 nF not settled at 10 us. WP02 PASS.
 - WP03.1–2 theory checked; WP03.3 AC sweep received: Riso 1 mΩ/10/22/47/100/220 Ω, 10 nF, feedback before Riso. Analytical PM 31.41/45.47/58.44/74.92/85.68/89.07 deg, screenshot trends consistent; no exact cursors. Nominal transient sweep subsequently verified.
 - WP03 PASS for nominal linear model: learner 20 us transient plots OUT and LOAD; analytical 47 Ω selected with PM 74.92°, LOAD OS 1.50%, rise 0.971 us, settling 1.478 us, bandwidth 352.43 kHz. Individual cursor measurements not supplied; trends verified visually.
-- WP04.1 partial: corrected 4-case transient plot (10/100 nF, 1 mΩ/47 Ω) verified. 100 nF uncompensated rings with ~175 mV peak; compensated LOAD monotonic. Analytical PM 87.95°, OS 0%, settling 18.03 us for 100 nF/47 Ω. AC sweep pending.
-- Next: complete WP04.1 AC sweep, then real manufacturer model, LC/differential loop test, slew-rate distinction and DC-load trade-off. LC/differential loop break with manufacturer model deferred to WP04.
+- WP03 heavy-load extension: corrected 4-case transient plot (10/100 nF, 1 mΩ/47 Ω) verified. 100 nF uncompensated rings with ~175 mV peak; compensated LOAD monotonic. Analytical PM 87.95°, OS 0%, settling 18.03 us for 100 nF/47 Ω. Dedicated heavy-load AC plot not supplied; analytical PM retained and duplicate sweep waived by learner.
+- Next: WP04 new manufacturer model, bias-preserving LC/differential loop test as appropriate, dual-feedback compensation to address DC load drop and capacitive stability, slew-rate distinction. Do not repeat previous generic model sweeps. Local worst-case files belong to WP03; physical local files are not accessible from repository connector. LC/differential loop break with manufacturer model deferred to WP04.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
