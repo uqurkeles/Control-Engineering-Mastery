@@ -2,16 +2,16 @@
 
 **Updated:** 2026-12-31 (Europe/Istanbul)  
 **Program version:** 1.0  
-**Repository-tracked study progression:** 12 / 24 WPs completed or closed for progression (50.0%); 2 / 5 projects closed for progression.  
-**Formal verification:** 5 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
-**Current work:** **CP04-WP02 — Loop Gain & Capacitive Loading**. Reading-only projects are not newly documented here at the learner’s request.
+**Repository-tracked study progression:** 13 / 24 WPs completed or closed for progression (54.2%); 2 / 5 projects closed for progression.  
+**Formal verification:** 6 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
+**Current work:** **CP04-WP03 — Stability Compensation**. Reading-only projects are not newly documented here at the learner’s request.
 
 | Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
 | CP-01 DC Motor | CLOSED BY LEARNER (not fully verified) | 6/6 | None |
 | CP-02 Reaction Wheel | NUMERICAL TRACK CLOSED (Multibody pending) | 5/5 | Optional Simscape check |
 | CP-03 Robotic Arm | NOT TRACKED (reading-only) | 0/5 recorded | None |
-| CP-04 Op-Amp | IN PROGRESS (WP01 PASS) | 1/4 | CP04-WP02 |
+| CP-04 Op-Amp | IN PROGRESS (WP01–WP02 PASS) | 2/4 | CP04-WP03 |
 | CP-05 LDO | NOT STARTED | 0/4 | CP05-WP01 |
 
 ## CP-01 closeout
@@ -31,12 +31,13 @@
 
 ## CP-04 checkpoint
 - WP01 PASS (unloaded linear model): learner submitted the first-order open-loop MATLAB model with A0=1e5, GBW=1 MHz, Ro=50 ohm, beta=1; dominant pole, Bode, margin, pole, dcgain and bandwidth code reviewed for consistency. Closed-loop code and four MATLAB plots subsequently supplied; margin plot explicitly shows GM=Inf, PM=90 deg, gain crossover 6.28e6 rad/s. Step response monotonic; new screenshot confirms microsecond scale; numeric command-window output pending.
-- [Study report v0.4](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
+- [Study report v0.5](CP-04_OpAmp_Stability/Documentation/Study_Report.qmd) records the physical model, assumptions, learner code and analytic Bode illustration. Quarto source translated with Pandoc; Typst PDF render not verified in this environment.
 - LTspice open-loop and voltage-follower AC verified from learner plots: 1 Hz closed-loop gain -86.858466 µdB; 992.07788 kHz magnitude -2.9760653 dB, phase -44.770988 deg; low-frequency group delay 159.14841 ns. Open-loop 10 Hz gain 96.989835 dB, phase -44.99911 deg.
 - LTspice transient PASS: PWL 0–100 mV in 1 ns; rise time approximately 349.58 ns (cursor thresholds approximate), settling approximately 625.21 ns from step onset (98.029 mV), output 99.998653 mV at 2 µs, no visible overshoot. Matches analytical model. Actual .asc files remain local; evidence is screenshots.
 - WP02.1 PASS (unloaded): learner inserted DC 0 / AC 1 source in feedback, set input AC 0, plotted -V(out)/V(fb). Graph approximately 100 dB low-frequency gain, 1 MHz crossing, phase approaches -90 deg. Consistent with MATLAB; exact cursor values not supplied.
 - WP02.2 analytical model and reported AC reading verified for 10 nF: second pole 318.31 kHz; reported cursor 525.49 kHz, -0.1227 dB, -148.79 deg; approximate PM 31.21 deg. Exact analytical crossover 521.215 kHz, PM 31.414 deg; closed-loop damping 0.2821, natural frequency 3.545e6 rad/s. Loaded transient screenshot received: 1 us input ramp, peak 122.66173 mV at 1.5242881 us, ~22.66% overshoot; ringing confirmed. Analytical ramp peak 122.662 mV at 1.526 us. Corrected 1 ns transient verified: 139.16112 mV at 971.52429 ns (cursor slightly after peak), 98.07689 mV at 3.9028476 us, visible ringing interval ~1.85 us. Analytical peak 139.701 mV at 0.924 us, overshoot 39.70%, exact step settling 3.886 us; predicted value at first cursor 139.1615 mV. WP02.3 PASS.
-- Next: WP02.4 capacitive-load sweep (100 pF, 1 nF, 10 nF, 100 nF), preserve baseline. WP02 remains partial. LC/differential loop break with manufacturer model deferred to WP04.
+- WP02.4 PASS: learner AC and transient sweep screenshots for 100 pF, 1 nF, 10 nF, 100 nF; consistent with analytical PM 88.20/73.26/31.41/10.20 deg and OS 0/0.20/39.70/75.47%. Values analytical, not cursor readings; 100 nF not settled at 10 us. WP02 PASS.
+- Next: WP03 isolation resistor compensation, compare feedback pickup and load performance. LC/differential loop break with manufacturer model deferred to WP04.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
