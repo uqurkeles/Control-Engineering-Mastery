@@ -1,0 +1,14 @@
+# İzolasyon direnci ile kompanzasyon (WP03)
+
+## Pole-zero modeli
+
+$R_{ISO}$, op-amp'ın $R_o$ çıkış direncinden sonraki OUT düğümü ile kapasitif LOAD düğümü arasına eklenir. Geri besleme OUT düğümünden (dirençten önce) alınır. Öğrencinin türettiği gerilim bölücü:
+
+$$
+H(s)=\frac{R_{ISO}+1/(sC_L)}{R_o+R_{ISO}+1/(sC_L)}
+=\frac{1+sR_{ISO}C_L}{1+s(R_o+R_{ISO})C_L}.
+$$
+
+$L(s)=A_1(s)H(s)\beta(s)$, $\beta=1$ için pole ve zero frekansları sırasıyla $\omega_p=1/[(R_o+R_{ISO})C_L]$ ve $\omega_z=1/(R_{ISO}C_L)$ olur ($R_{ISO}>0$). Pole daha düşük frekanstadır. Öğrencinin doğru belirttiği gibi net faz katkısı $\tan^{-1}(\omega/\omega_z)-\tan^{-1}(\omega/\omega_p)$ olup negatif faz gecikmesi, pole-zero yakınlaştıkça azalır. Bu katın fazı pozitif olmaz; amaç yük kaynaklı gecikmeyi azaltmaktır.
+
+LOAD düğümü geri besleme dışında kaldığından OUT ile LOAD dinamikleri ayrı ölçülmelidir. Direnç yük akımı altında DC düşümüne ve kapasitif yükte ek gecikmeye yol açabilir. Nominal 10 nF için hedef PM en az 60°, LOAD overshoot en fazla %10 ve yüksüz DC kazanç yaklaşık 1. Direnç taraması ve ölçümler beklenmektedir.
