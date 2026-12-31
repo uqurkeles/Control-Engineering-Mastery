@@ -1,0 +1,9 @@
+# Gerçek op-amp ve çift geri besleme (WP04)
+
+## LT1001 ve DC çalışma noktası
+
+LT1001 üretici SPICE modeli seçildi. LT1001C nominal datasheet referansları, 25°C ve ±15 V koşulunda: $A_{VOL}=800$ V/mV (800000 V/V, $R_L\geq2$ kohm ve $V_O=\pm12$ V), GBW 0.8 MHz, slew rate 0.25 V/µs, tipik giriş offset 18 µV, bias akımı ±0.7 nA. Büyük sinyal kazancı ile küçük sinyal model kazancı aynı olmak zorunda değildir. Modelin giriş bias/offset davranışının datasheet ile birebir eşleştiği varsayılmaz.
+
+Öğrenci LT1001, ±15 V besleme, 1 V DC giriş, 47 ohm izolasyon direnci ve paralel 2 kohm/10 nF yük ile OUT düğümünden feedback aldı. .op ekran görüntüsünden $V_{OUT}=0.999999$ V, $V_{LOAD}=0.977038$ V, $I_{R1}=-0.488519$ mA (sembol yönü), $I_{R2}=+0.488519$ mA, kondansatör DC akımı yaklaşık sıfır olarak okundu. Analitik ideal bölücü $V_{LOAD}=1\cdot2000/(2000+47)=0.977039$ V verir. Dirençte yaklaşık 22.96 mV düşüm (%2.296 hata) doğrulandı. Bu DC hata yük akımından kaynaklanır; feedback yük düğümünü doğrudan düzenlememektedir.
+
+Sonraki deney: LC loop break ile DC çalışma noktasını koruyarak küçük sinyal kararlılığını incelemek; ardından çift feedback ile DC hata ve kararlılık karşılaştırması. LT1001 şematiği henüz GitHub'a yüklenmemiştir.
