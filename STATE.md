@@ -48,7 +48,7 @@
 ## CP-05 checkpoint
 - WP01.1 nominal DC operating point PASS (5 V to 3.3 V, nominal 100 mA, target ±1%). Educational level-1 PMOS P_PASS: VTO=-1 V, KP=0.25 A/V², LAMBDA=0.02 1/V, W=L=1 µm, source/body at VIN. R1=17.5 kohm, R2=10 kohm, RL=33 ohm, Cout=10 µF, Vref=1.2 V. Behavioral error amplifier Vgate=limit(Vin+1000*(Vfb-Vref),0,Vin). PMOS inverts, hence FB is the amplifier positive input and REF the negative input.
 - Actual learner LTspice .op screenshot: VOUT=3.29483 V, VFB=1.19812 V, VGATE=3.12061 V, load current=99.8434 mA, source current=99.9635 mA, divider current=119.812 µA. Output error -5.17 mV (-0.157%). VSG=1.87939 V, VSD=1.70517 V, overdrive=0.87939 V: saturation; square-law prediction incl. channel-length modulation 99.9625 mA. No independent LTspice rerun. ASC remains local.
-- Next WP01.2: sweep VIN 2.5–5.5 V with 33 ohm load, quantify line regulation separately from dropout (1% below nominal target is our teaching criterion, not a datasheet definition). WP01 remains partial; no change to WP totals.
+- WP01.2 input sweep screenshot verified: .dc V1 2.5 5.5 0.01; fixed 33 ohm load. VOUT rises during dropout, levels near 3.3 V; gate clamped at 0 V, releases near VIN≈3.46 V; VSG follows VIN up to knee then falls toward ~1.88 V. Analytic 1% target threshold VOUT=3.267 V at VIN≈3.43507 V, VIN−VOUT≈168.07 mV; calculated gate-release boundary 3.45811 V. Exact sweep cursor/measure outputs pending; line regulation not yet quantified. Raw screenshots and interpretations saved under CP-05_LDO_Stability/Evidence/README.md. WP01 remains partial; no change to WP totals.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.

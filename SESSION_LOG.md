@@ -149,6 +149,10 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - Model and results recorded in STATE.md. Actual screenshot: 3.29483 V output at 5 V input, 3.12061 V gate, 1.19812 V FB; 99.8434 mA load, 119.812 µA divider. Output error -0.157%, within ±1%. PMOS saturation verified by analytical inequality and current equation (99.9625 mA calculated vs 99.9635 mA observed).
 - Source ASC local; no independent rerun or manufacturer-specific validation. No changes to completed WP totals (15/24 closed, 7/24 formally verified). Next VIN DC sweep and dropout, then load regulation and power.
 
+## 2027-01-01 — CP05-WP01.2 line sweep evidence
+- **Status:** PARTIAL. User ran .dc V1 2.5 5.5 0.01; fixed 33 ohm load. Three actual LTspice traces show dropout, output regulation, gate saturation and release. Visual knee ≈3.46 V. Numerical threshold/line regulation readings pending. Analytical threshold VIN≈3.43507 V for VOUT=3.267 V, predicted dropout differential ≈168.07 mV, gate release ≈3.45811 V.
+- Preserved original circuit, MOSFET attributes, operating point and three-panel sweep screenshots and provenance/interpretations in CP-05_LDO_Stability/Evidence. No new simulator run and no WP total change. Final report deferred to project completion.
+
 ---
 
 ## Session template (copy on every WP completion)
