@@ -144,6 +144,11 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - Reviewed figure paths, source equations, captions and a 31-page A4 PDF preview generated independently using Pandoc and Typst. Exact Quarto CLI preview not executed here. No LTspice or MATLAB reruns.
 - **Status:** CP04 study closed as before, final nominal PM PASS, LOAD overshoot FAIL. Next CP05-WP01.
 
+## 2027-01-01 — CP05-WP01.1 nominal operating point
+- **Status:** nominal OP PASS, WP01 PARTIAL. Learner calculated feedback resistors and 33 ohm load, built behavioral PMOS LDO in LTspice and ran .op. Corrected loop polarity (FB at amplifier + input).
+- Model and results recorded in STATE.md. Actual screenshot: 3.29483 V output at 5 V input, 3.12061 V gate, 1.19812 V FB; 99.8434 mA load, 119.812 µA divider. Output error -0.157%, within ±1%. PMOS saturation verified by analytical inequality and current equation (99.9625 mA calculated vs 99.9635 mA observed).
+- Source ASC local; no independent rerun or manufacturer-specific validation. No changes to completed WP totals (15/24 closed, 7/24 formally verified). Next VIN DC sweep and dropout, then load regulation and power.
+
 ---
 
 ## Session template (copy on every WP completion)

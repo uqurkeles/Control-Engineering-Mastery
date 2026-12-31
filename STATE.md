@@ -4,7 +4,7 @@
 **Program version:** 1.0  
 **Repository-tracked study progression:** 15 / 24 WPs completed or closed for progression (62.5%); 3 / 5 projects closed for progression.  
 **Formal verification:** 7 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
-**Current work:** **CP05-WP01 — LDO Stability**. Reading-only projects are not newly documented here at the learner’s request.
+**Current work:** **CP05-WP01 — LDO DC modeling (nominal operating point verified)**. Reading-only projects are not newly documented here at the learner’s request.
 
 | Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
@@ -12,7 +12,7 @@
 | CP-02 Reaction Wheel | NUMERICAL TRACK CLOSED (Multibody pending) | 5/5 | Optional Simscape check |
 | CP-03 Robotic Arm | NOT TRACKED (reading-only) | 0/5 recorded | None |
 | CP-04 Op-Amp | STUDY CLOSED (WP04 PM PASS, LOAD OS FAIL) | 4/4 | None |
-| CP-05 LDO | NOT STARTED | 0/4 | CP05-WP01 |
+| CP-05 LDO | IN PROGRESS (WP01.1 nominal OP PASS) | 0/4 | CP05-WP01.2 |
 
 ## CP-01 closeout
 - Learner explicitly requested to count WP01–WP06 as completed for progression and move on. Do not reinterpret this as proof of execution or a technical PASS.
@@ -44,6 +44,11 @@
 - WP04 LC injection: corrected 1 TF capacitor leakage with Rpar=1T and 1 TH inductor Rser=0. Single-feedback cursor near crossover 510.81 kHz, +0.295 dB, phase -129.26°, approximate PM 50.74°. Dual feedback Rf=10 kohm, Cf=1 nF, Riso=47 ohm corrects LOAD to 0.999999 V, OUT 1.0235 V.
 - WP04 compensation: Riso sweep with Cf=1 nF failed PM ≥60°. Cf sweep at Riso=100 ohm selected 100 pF: measured crossover 539.51 kHz, PM 72.32° (converted negative-real phase log from dB). Final Rf=10 kohm, RL=2 kohm, CL=10 nF; 27°C model. Small/large step LOAD overshoot approximately 32%/15% from screenshots, both above 10% target; no sustained oscillation visible in 50 us. Slew-rate effect observed qualitatively, not independently measured. WP04 study closed, not formal PASS. No PVT/hardware validation. Four learner ASC files uploaded in 7d3e5d1, statically reviewed; no rerun. Noise gain alternative discussed, not implemented.
 - Next: CP05-WP01. No repeat CP04 unless requested. Source index and report updated. No experiment or study-status changes in v1.1.
+
+## CP-05 checkpoint
+- WP01.1 nominal DC operating point PASS (5 V to 3.3 V, nominal 100 mA, target ±1%). Educational level-1 PMOS P_PASS: VTO=-1 V, KP=0.25 A/V², LAMBDA=0.02 1/V, W=L=1 µm, source/body at VIN. R1=17.5 kohm, R2=10 kohm, RL=33 ohm, Cout=10 µF, Vref=1.2 V. Behavioral error amplifier Vgate=limit(Vin+1000*(Vfb-Vref),0,Vin). PMOS inverts, hence FB is the amplifier positive input and REF the negative input.
+- Actual learner LTspice .op screenshot: VOUT=3.29483 V, VFB=1.19812 V, VGATE=3.12061 V, load current=99.8434 mA, source current=99.9635 mA, divider current=119.812 µA. Output error -5.17 mV (-0.157%). VSG=1.87939 V, VSD=1.70517 V, overdrive=0.87939 V: saturation; square-law prediction incl. channel-length modulation 99.9625 mA. No independent LTspice rerun. ASC remains local.
+- Next WP01.2: sweep VIN 2.5–5.5 V with 33 ohm load, quantify line regulation separately from dropout (1% below nominal target is our teaching criterion, not a datasheet definition). WP01 remains partial; no change to WP totals.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
