@@ -54,3 +54,19 @@ Bu aşamada 10 nF için analitik türetim ve bildirilen AC cursor okuması doğr
 ### Sonlu giriş yükselme süresinin analitik açıklaması
 
 Girişin 0–100% yükselme süresi $T$ ise 10–90% rise time $0.8T$ olur. Lineer rampanın Laplace dönüşümü $V_{in}(s)=V_0(1-e^{-sT})/(Ts^2)$, birim basamak cevabı $g(t)=\mathcal{L}^{-1}\{A_{CL}(s)/s\}$ olmak üzere çıkış $v_o(t)=V_0/T\int_{\max(0,t-T)}^t g(u)\,du$ şeklindedir. Böylece rampaya verilen cevap ideal basamak cevabının $T$ süreli hareketli ortalamasıdır. $T$ büyüdükçe yüksek frekanslı uyarım azalır. Modelin kutupları değişmez. Analitik cevabın sayısal eşik hesabı ile output 10–90% rise time ideal step için 366.33 ns, 1 ns giriş rampası için 366.33 ns, 100 ns rampa için 369.47 ns ve 1 µs rampa için 669.58 ns bulunur. Bunlar analitik tahminlerdir, görüntülerden ölçülmüş rise time değildir. Giriş eğimi ve gerçek op-amp slew-rate sınırı farklı kavramlardır; mevcut lineer model slew-rate sınırlaması içermez.
+
+## Kapasitif yük taraması (WP02.4)
+
+Öğrenci her iki LTspice devresinde C2 değerini {Cload} olarak tanımladı ve .step param Cload list 100p 1n 10n 100n komutuyla AC ve transient taramalarını gerçekleştirdi. AC analizde -V(out)/V(fb) çizildi; transient için 100 mV, 1 ns giriş ve 10 µs simülasyon süresi korundu. Ekran görüntülerinde yük arttıkça crossover frekansı ve faz marjı azalırken overshoot ve ringing artmaktadır.
+
+| Yük | İkinci kutup | Crossover | PM | Overshoot |
+|---|---:|---:|---:|---:|
+| Yüksüz | — | 1.000 MHz | 90° | 0% |
+| 100 pF | 31.831 MHz | 999.538 kHz | 88.20° | 0% |
+| 1 nF | 3.183 MHz | 957.632 kHz | 73.26° | 0.20% |
+| 10 nF | 318.310 kHz | 521.215 kHz | 31.41° | 39.70% |
+| 100 nF | 31.831 kHz | 177.001 kHz | 10.20° | 75.47% |
+
+Tablodaki değerler analitik referanstır; dört iz için ayrı cursor sayıları verilmemiştir. Grafiklerde 100 pF ve 1 nF cevapları yaklaşık 100 mV'a çıkmakta, 10 nF yaklaşık 140 mV, 100 nF yaklaşık 175 mV tepe yapmaktadır. 100 nF cevabı 10 µs sonunda henüz yerleşmemiştir. Bununla birlikte sönümlü salınım ve pozitif PM ile ideal model kararlıdır. 100 nF için kesin yerleşme zamanı istenirse analiz süresi uzatılmalıdır.
+
+WP02 PASS: doğru loop enjeksiyonu, yük taraması ve ringing karşılaştırması ekran görüntüleriyle doğrulanmıştır. WP03'te nominal 10 nF ve ağır 100 nF yük için izolasyon direnci ile kompanzasyon incelenecektir.
