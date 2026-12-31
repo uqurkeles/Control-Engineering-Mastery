@@ -103,6 +103,9 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Status:** PASS for 10 nF transient comparison; full WP02 remains partial. Corrected input 1 ns rise. LTspice cursor 139.16112 mV at 971.52429 ns (slightly after true peak), 98.07689 mV at 3.9028476 us (near final 2% band entry). Graph ringing period ~1.85 us. Analytical ideal step overshoot 39.70%, peak 0.923725 us, settling 3.886 us, ringing frequency 541.286 kHz; predicted output at first cursor for 1 ns ramp 139.1615 mV. Agreement verified, exact ringing cursor not supplied.
 - **Next:** WP02.4 load sweep; progress totals unchanged.
 
+## 2026-12-31 — CP04 finite-rise input discussion
+- Explained ramp Laplace transform and moving-average relationship to ideal step response. Analytic output 10–90% rise time 366.33 ns (1 ns ramp) vs 669.58 ns (1 us ramp); no new LTspice execution claimed. Report section updated. No change to WP count.
+
 ---
 
 ## Session template (copy on every WP completion)
