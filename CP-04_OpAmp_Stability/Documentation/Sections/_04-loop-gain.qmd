@@ -19,4 +19,4 @@ Bu yöntem gerçek analog devrelerde DC çalışma noktasını ve AC yüklenmesi
 
 ## Sıradaki adım
 
-Kapasitif yük modellemesi ve yük altında loop gain taraması. Önce öğrenci modelini çıkaracak; çözüm ve sayısal sonuçlar çalışma tamamlandıktan sonra raporlanacak.
+Kapasitif yükün matematiksel modeli ve bildirilen AC ölçümü bir sonraki bölümde incelenmiştir.
