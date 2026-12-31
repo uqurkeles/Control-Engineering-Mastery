@@ -129,6 +129,14 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 ## 2026-12-31 — CP04-WP04 LT1001 DC operating point
 - **Status:** WP04.1 PASS; WP04 partial. LT1001 model, ±15 V, input 1 V, Riso 47 Ω, RL 2 kΩ, CL 10 nF; feedback at OUT. Learner .op screenshot: OUT 0.999999 V, LOAD 0.977038 V, I(R1) -0.488519 mA by symbol direction; capacitor DC current negligible. Analytical LOAD 0.977039 V. DC drop 22.96 mV. Datasheet and report section _07-real-opamp.qmd added. Next LC loop break; no change in completed WP count.
 
+## 2026-12-31 — CP04-WP04 LT1001 compensation and study closeout (recorded 2027-01-01)
+- **Status:** Study closed; nominal phase-margin target PASS, LOAD overshoot target FAIL. WP04 not formally passed.
+- LC injection DC leakage corrected (Rpar=1T, Rser=0). Single feedback near crossover 510.81 kHz, phase -129.26°, PM approx 50.74°. Dual feedback at Riso=47 ohm restores DC LOAD 0.999999 V; OUT 1.0235 V.
+- Riso and Cf sweeps completed by learner. Selected Riso=100 ohm, Rf=10 kohm, Cf=100 pF; nominal crossover 539.51 kHz, PM 72.32°. Negative phase readings recovered from complex-polar measurement log; full tables in report.
+- Final 50 us transient, 1→1.01 V and 1→2 V steps: LOAD overshoot approx 32% and 15% by visual graph reading, both exceed 10%; no sustained oscillation visible. Large step slew-rate influence observed, actual SR and settling not measured. No PVT/hardware test. Noise-gain compensation theory only.
+- Learner pushed four LT1001 ASC files in 7d3e5d1. Static source review; actual user screenshots/logs used, not rerun. Report v1.0 and source index updated. No PDF re-render claimed.
+- **Progress:** 15/24 study WPs (62.5%), 3/5 study projects closed, 7/24 formal WPs, 0/5 formally passed projects. **Next:** CP05-WP01. Do not repeat CP04 experiments unless requested.
+
 ---
 
 ## Session template (copy on every WP completion)
