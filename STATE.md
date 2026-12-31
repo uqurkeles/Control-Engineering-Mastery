@@ -37,7 +37,8 @@
 - WP02.1 PASS (unloaded): learner inserted DC 0 / AC 1 source in feedback, set input AC 0, plotted -V(out)/V(fb). Graph approximately 100 dB low-frequency gain, 1 MHz crossing, phase approaches -90 deg. Consistent with MATLAB; exact cursor values not supplied.
 - WP02.2 analytical model and reported AC reading verified for 10 nF: second pole 318.31 kHz; reported cursor 525.49 kHz, -0.1227 dB, -148.79 deg; approximate PM 31.21 deg. Exact analytical crossover 521.215 kHz, PM 31.414 deg; closed-loop damping 0.2821, natural frequency 3.545e6 rad/s. Loaded transient screenshot received: 1 us input ramp, peak 122.66173 mV at 1.5242881 us, ~22.66% overshoot; ringing confirmed. Analytical ramp peak 122.662 mV at 1.526 us. Corrected 1 ns transient verified: 139.16112 mV at 971.52429 ns (cursor slightly after peak), 98.07689 mV at 3.9028476 us, visible ringing interval ~1.85 us. Analytical peak 139.701 mV at 0.924 us, overshoot 39.70%, exact step settling 3.886 us; predicted value at first cursor 139.1615 mV. WP02.3 PASS.
 - WP02.4 PASS: learner AC and transient sweep screenshots for 100 pF, 1 nF, 10 nF, 100 nF; consistent with analytical PM 88.20/73.26/31.41/10.20 deg and OS 0/0.20/39.70/75.47%. Values analytical, not cursor readings; 100 nF not settled at 10 us. WP02 PASS.
-- Next: WP03 isolation resistor compensation, compare feedback pickup and load performance. LC/differential loop break with manufacturer model deferred to WP04.
+- WP03.1–2 theory checked; WP03.3 AC sweep received: Riso 1 mΩ/10/22/47/100/220 Ω, 10 nF, feedback before Riso. Analytical PM 31.41/45.47/58.44/74.92/85.68/89.07 deg, screenshot trends consistent; no exact cursors. WP03 remains partial.
+- Next: transient sweep at both OUT and LOAD; compare overshoot, rise/settling times and select resistor. LC/differential loop break with manufacturer model deferred to WP04.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
