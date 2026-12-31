@@ -120,6 +120,9 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 ## 2026-12-31 — CP04-WP04.1 heavy load transient
 - **Status:** PARTIAL. Initial Cload sweep was ineffective because C2 remained fixed at 10 nF; learner corrected C2={Cload}. Actual 50 us transient plots confirm baseline 100 nF ringing (~175 mV peak) and compensated monotonic LOAD response. Analytical 100 nF/47 Ω PM 87.95°, OS 0%, settling 18.03 us; uncompensated settling 37.20 us. AC plot and manufacturer model pending. No change in WP count.
 
+## 2026-12-31 — CP04 scope and file organization correction
+- Learner requested no repeated circuits or duplicate sweeps. Heavy-load transient is assigned to WP03 rather than WP04; separate heavy-load AC plot not supplied, analytical predicted margin retained, duplicate test waived for study progression only. WP04 will cover a manufacturer model and a new dual-feedback compensation topology with DC-load regulation; LC/differential method and slew-rate distinction as appropriate. No change in completed WP count (CP04 3/4). Local file organization proposed, not executed remotely.
+
 ---
 
 ## Session template (copy on every WP completion)
