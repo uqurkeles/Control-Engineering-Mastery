@@ -185,3 +185,8 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **Type:** planning / catalogue update; no new simulator run or technical PASS.
 - **Decision:** preserve project ideas and learning scope in PROJECT_CATALOG.md; add future projects under stable IDs, select by learning interest rather than sequential numbering. CP01–CP05 keep their original contract. CP06–CP34 are 29 inactive candidates covering applied control, analog circuit theory, EMI/EMC, PCB, power electronics and reliable avionics electronics. Next available ID CP35.
 - **Progress:** unchanged, 19/24 original study WPs closed and 8/24 formally verified. No new active project selected. Separate 125 W Buck Converter remains available as a priority outside this repository.
+
+## 2027-01-01 — Project library centralized
+- **Type:** documentation / catalogue migration; no new experiments or status changes.
+- Learner approved the move of all CP01–CP34 into [Engineering Mastery Hub project library](https://github.com/uqurkeles/Engineering-Mastery-Hub/blob/main/PROJECT_LIBRARY.md). The Hub now holds expanded descriptions, original learning scope, suggested experiments and outcomes, with stable scoped IDs LAB/CP01–LAB/CP34 to avoid conflicts with historical CP identifiers. This repository keeps all CP01–CP05 working files, plans, evidence and reports. PROJECT_CATALOG.md is a compatibility pointer, not a second catalogue.
+- Hub commit: 068cebb5c2f4af16ea0e09937f24d5ba3469e9f6. No new project selected. Original 24-WP metrics unchanged.

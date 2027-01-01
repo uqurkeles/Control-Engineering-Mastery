@@ -1,6 +1,6 @@
 # Applied Control Engineering — Master Plan v1.0
 
-**Approved:** 29 December 2026 | **Current state:** see [STATE.md](STATE.md). This is the original five-project, 24-WP contract; future project ideas are in [PROJECT_CATALOG.md](PROJECT_CATALOG.md) and are selected independently.
+**Approved:** 29 December 2026 | **Current state:** see [STATE.md](STATE.md). This is the original five-project, 24-WP contract; future project ideas are in [Engineering Mastery Hub project library](https://github.com/uqurkeles/Engineering-Mastery-Hub/blob/main/PROJECT_LIBRARY.md) and are selected independently.
 
 ## Mission
 
@@ -56,7 +56,7 @@ Practice classical and modern control using actual physical/electronic models, w
 
 ## Not part of this v1.0
 
-Independent PLL, electronic throttle, ball-and-beam, active suspension, separate mass-spring-damper, full robot CAD, drone simulation, fully switched H-bridge and repeating the 125 W buck model. These were outside v1.0; later candidate projects (including PLL) are now recorded separately in [PROJECT_CATALOG.md](PROJECT_CATALOG.md). They are not active merely by being listed.
+Independent PLL, electronic throttle, ball-and-beam, active suspension, separate mass-spring-damper, full robot CAD, drone simulation, fully switched H-bridge and repeating the 125 W buck model. These were outside v1.0; later candidate projects (including PLL) are now recorded separately in [Engineering Mastery Hub project library](https://github.com/uqurkeles/Engineering-Mastery-Hub/blob/main/PROJECT_LIBRARY.md). They are not active merely by being listed.
 
 ## Future engineering applications
 

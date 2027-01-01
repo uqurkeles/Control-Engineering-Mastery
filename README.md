@@ -2,11 +2,11 @@
 
 **Applied Control Engineering — MATLAB, Simulink, Simscape, Robotics & LTspice**
 
-Five initial engineering labs joining classical control, state-space control, robotics, and analog electronics, plus an expandable Hardware Design Mastery project pool. Software is learned **inside the projects**, not through separate Onramps.
+Five initial engineering labs joining classical control, state-space control, robotics, and analog electronics, with the broader interdisciplinary project library maintained separately in Engineering Mastery Hub. Software is learned **inside the projects**, not through separate Onramps.
 
-## Project pool (CP01–CP34)
+## Central project library (CP01–CP34)
 
-[**PROJECT_CATALOG.md**](PROJECT_CATALOG.md) is the living catalogue of project ideas, learning content, proposed experiments, tools and outputs. The 29 proposed projects CP06–CP34 cover analog circuits, control, power electronics, EMI/EMC, PCB design and reliable avionics electronics. IDs are stable, not an execution order. Pick any candidate, then create its detailed PLAN.md. Add future ideas with the next unused ID. The original 24-WP progression is tracked separately and is not reset or inflated by catalogue growth.
+[**Engineering Mastery Hub — PROJECT_LIBRARY.md**](https://github.com/uqurkeles/Engineering-Mastery-Hub/blob/main/PROJECT_LIBRARY.md) is the canonical catalogue, containing all 34 applied projects and their detailed learning content, experiments, tools and outputs. The 29 future candidates include several engineering disciplines, not just control. IDs are stable, not a required execution order. Choose a project and approve its scope and appropriate working repository before creating its PLAN.md. The original 24-WP progression is tracked here separately.
 
 ## Initial roadmap (CP01–CP05)
 
@@ -22,7 +22,7 @@ Five initial engineering labs joining classical control, state-space control, ro
 
 ## Start or resume
 
-1. Read [STATE.md](STATE.md) to identify the **single active work package**. If no project is active, consult [PROJECT_CATALOG.md](PROJECT_CATALOG.md) and let the learner select a candidate.
+1. Read [STATE.md](STATE.md) to identify the **single active work package**. If no project is active, consult [PROJECT_LIBRARY.md](https://github.com/uqurkeles/Engineering-Mastery-Hub/blob/main/PROJECT_LIBRARY.md) and let the learner select a candidate.
 2. Read [MASTER_PLAN.md](MASTER_PLAN.md) and the project's `PLAN.md` for the agreed scope, experiments and PASS criteria.
 3. Perform **one work package at a time**; no unapproved scope expansion.
 4. After **every task/lesson/work package**, update [STATE.md](STATE.md) and append to [SESSION_LOG.md](SESSION_LOG.md). Do not mark a simulation PASS without verified results.
