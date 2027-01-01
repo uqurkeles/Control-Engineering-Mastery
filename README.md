@@ -2,9 +2,13 @@
 
 **Applied Control Engineering — MATLAB, Simulink, Simscape, Robotics & LTspice**
 
-Five compact engineering labs joining classical control, state-space control, robotics, and analog electronics. Software is learned **inside the projects**, not through separate Onramps.
+Five initial engineering labs joining classical control, state-space control, robotics, and analog electronics, plus an expandable Hardware Design Mastery project pool. Software is learned **inside the projects**, not through separate Onramps.
 
-## Roadmap
+## Project pool (CP01–CP34)
+
+[**PROJECT_CATALOG.md**](PROJECT_CATALOG.md) is the living catalogue of project ideas, learning content, proposed experiments, tools and outputs. The 29 proposed projects CP06–CP34 cover analog circuits, control, power electronics, EMI/EMC, PCB design and reliable avionics electronics. IDs are stable, not an execution order. Pick any candidate, then create its detailed PLAN.md. Add future ideas with the next unused ID. The original 24-WP progression is tracked separately and is not reset or inflated by catalogue growth.
+
+## Initial roadmap (CP01–CP05)
 
 | Project | Focus | Budget | Status |
 |---|---|---:|---|
@@ -18,7 +22,7 @@ Five compact engineering labs joining classical control, state-space control, ro
 
 ## Start or resume
 
-1. Read [STATE.md](STATE.md) to identify the **single next work package**.
+1. Read [STATE.md](STATE.md) to identify the **single active work package**. If no project is active, consult [PROJECT_CATALOG.md](PROJECT_CATALOG.md) and let the learner select a candidate.
 2. Read [MASTER_PLAN.md](MASTER_PLAN.md) and the project's `PLAN.md` for the agreed scope, experiments and PASS criteria.
 3. Perform **one work package at a time**; no unapproved scope expansion.
 4. After **every task/lesson/work package**, update [STATE.md](STATE.md) and append to [SESSION_LOG.md](SESSION_LOG.md). Do not mark a simulation PASS without verified results.

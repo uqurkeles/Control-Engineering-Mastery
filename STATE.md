@@ -5,6 +5,7 @@
 **Repository-tracked study progression:** 19 / 24 WPs completed or closed for progression (79.2%); 4 / 5 projects closed for progression.  
 **Formal verification:** 8 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
 **Current work:** **CP05 study closed — proceed to the separate 125 W Buck Converter project when ready**. Reading-only projects are not newly documented here at the learner’s request.
+**Selectable project pool:** [PROJECT_CATALOG.md](PROJECT_CATALOG.md) preserves CP01–CP34 (29 future candidates). No additional project is active; choose any candidate when the learner requests it. IDs do not imply execution order. Original 24-WP metrics remain unchanged.
 
 | Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
