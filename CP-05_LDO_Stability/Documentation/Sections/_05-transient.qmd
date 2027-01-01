@@ -1,0 +1,140 @@
+# WP04: Yük geçişi ve gate sürücüsünü iyileştirme
+
+## Neden giriş gerilimini değil yük akımını değiştiriyoruz?
+
+Kontrol sisteminde step response dediğimizde her zaman referansa step uygulamak zorunda değiliz. LDO'nun referansı, ulaşmak istediğimiz çıkış gerilimini belirler. Bir besleme regülatörünün asıl görevlerinden biri, bu referans değişmeden yükün ihtiyacı değiştiğinde gerilimi sabit tutmaktır.
+
+Giriş gerilimini değiştirirsek line transient, referansı değiştirirsek reference step response, çıkıştan çekilen akımı değiştirirsek load transient testi yapmış oluruz. Buck converter'da da aynı ayrım geçerlidir. Örneğin giriş gerilimindeki değişim bir bozucu, duty veya referans değişimi ise farklı bir transfer fonksiyonunu test eder. Burada 5 V giriş ve 1.2 V referans sabit kalacak.
+
+![Yük geçişi için devre. Dirençli yük yerine kontrollü akım çeken I1 kullanılır. ESR ve gate kapasitansı deneyler arasında değiştirilir.](Figures/circuit_transient.svg){#fig-trans-circuit width=100%}
+
+`WP04_01_Load_Transient.asc` dosyasında dirençli yükü kaldırıp I1 akım yükünü ekledik.
+
+```spice
+PULSE(10m 100m 5m 1u 1u 5m 10m)
+.tran 0 15m 0 1u
+.step param ESR list 1m 2.2 3.3
+```
+
+Başlangıç akımı 10 mA. 5 ms'de 1 µs yükselme süresiyle 100 mA'a çıkıyor. Yaklaşık 5 ms boyunca yüksek kaldıktan sonra 10 mA'a dönüyor. Analiz 15 ms sürüyor. Bu deneyin yük aralığı, AC analizindeki 10–150 mA direnç taramasından farklı. Burada 150 mA geçişini test etmedik.
+
+## Çıkış kondansatörü yük değişiminde ne yapıyor?
+
+PMOS'un akımı gate gerilimine bağlıdır ve bir anda değişemeyebilir. Çıkış düğümünde
+
+$$
+I_{PMOS}=I_{LOAD}+I_{DIV}+I_C
+$$
+
+yazabiliriz. Kondansatör için
+
+$$
+I_C=C_{OUT}\frac{dV_C}{dt},\qquad
+V_{OUT}=V_C+I_C R_{ESR}
+$$
+
+olur. Yük aniden 90 mA artarsa PMOS henüz akımını artırmadığında kondansatör aradaki farkı karşılar. Bu anda kondansatör boşalır ve çıkış düşer. PMOS yetişene kadar kondansatör gerilimi değişir. Yük azaldığında PMOS'un fazla akımı kondansatörü şarj eder ve çıkış yükselir.
+
+ESR'nin faz marjını iyileştirdiğini görmüştük. Fakat akım değişimi ESR üzerinde bir gerilim sapması da oluşturur. Akımın tamamının anlık olarak kondansatörden geldiği varsayımıyla 3.3 Ω için
+
+$$
+|\Delta V_{ESR}|\simeq R_{ESR}|\Delta I_C|
+=3.3\times0.09=0.297\,\mathrm V
+$$
+
+bulunur. Bu yalnızca başlangıçtaki yaklaştırmadır. Gerçekte yükün 1 µs yükselme süresi ve kontrol döngüsünün aynı anda akım sağlaması nedeniyle sapma farklı olur. ESR seçiminin dinamik maliyetini anlamak açısından önemli.
+
+## İlk transient sonuçları
+
+![100 nF gate kondansatörü ile üç ESR değerinin yük geçişi cevabı.](Figures/initial_transient.png){#fig-trans-initial width=82%}
+
+5 ms'deki yük artışından sonra gerilim yaklaşık 1.9 V'a kadar düşüyor. Yük yeniden azaldığında yaklaşık 4.9 V seviyelerine çıkan bir tepe görülüyor. Bunlar ekran görüntüsünden yaklaşık okumalar, hassas .meas değerleri değil. Düşük ESR'de belirgin ringing var. ESR ile kararlılık iyileştirilse de büyük sapma devam ediyor.
+
+Bu farkı yalnızca faz marjıyla açıklayamayız. AC analizi belirli bir DC çalışma noktasında küçük değişiklikleri inceler. Büyük yük adımında hata yükselteci 0 veya 5 V sınırına ulaşabiliyor. Gate kapasitesinin şarj ve deşarj olması zaman alıyor. Dolayısıyla ilk modelin dinamik sınırlarına bakmamız gerekiyor.
+
+![Aynı yük deneyinde VOUT, gate, sürücü çıkışı ve PMOS drain akımı.](Figures/initial_nodes.png){#fig-trans-nodes width=82%}
+
+VDRV grafiği, B1'in 0 V ve 5 V sınırlarına dayandığını gösteriyor. Gate gerilimi VDRV'yi aynı hızda takip edemiyor. PMOS akımı gecikiyor, kimi anlarda yük akımını aşıyor ve kondansatörü şarj ediyor. Bu sırada çıkışta büyük bir düşüş, yükseliş ve ringing oluşuyor.
+
+Burada iki farklı problem var. Birincisi küçük sinyalde faz marjı. İkincisi büyük sinyalde sürücünün kontrol ettiği gate'in hareket hızı. ESR ile birincisini büyük ölçüde çözmüş olsak da ikincisi henüz çözülmedi.
+
+## Gate kondansatörünü küçültürsek ne olur?
+
+`WP04_02_Gate_Driver_Optimization.asc` dosyasında ESR'yi 3.3 Ω'a sabitledik. Bu kez gate kondansatörünü değiştirdik.
+
+```spice
+.step param Cgate list 100n 10n 1n
+```
+
+$R_G$ değişmediği için gate zaman sabiti ve kutup frekansı doğrudan $C_G$ ile değişiyor.
+
+| $C_G$ | $\tau_G=R_GC_G$ | $f_{p,G}$ |
+|---:|---:|---:|
+| 100 nF | 1.5915 ms | 100 Hz |
+| 10 nF | 159.15 µs | 1 kHz |
+| 1 nF | 15.915 µs | 10 kHz |
+
+Sürücünün gate'i şarj ettiği akımı
+
+$$
+I_G=\frac{V_{DRV}-V_G}{R_G},\qquad
+\frac{dV_G}{dt}=\frac{I_G}{C_G}
+$$
+
+şeklinde düşünebiliriz. Aynı sürücü gerilimi ve direnç için $C_G$ küçüldüğünde gate'in değişim hızı artar. Bu, PMOS'un yükün istediği akıma daha hızlı ulaşmasını sağlar.
+
+![3.3 Ω ESR sabitken 100 nF, 10 nF ve 1 nF gate kondansatörüyle gerçek transient karşılaştırması.](Figures/gate_sweep.png){#fig-gatesweep width=82%}
+
+Grafikte büyük sapmaların ve salınımların belirgin biçimde azaldığını görüyoruz. 1 nF'ı nihai model için seçtik. Bu bir gerçek MOSFET'in gate kapasitansını 100 kat küçülttüğümüz anlamına gelmez. Yaptığımız değişiklik eğitim modelindeki ayrı RC dinamiğini hızlandırmak.
+
+Ancak gate kutbunu değiştirmek aynı zamanda loop gain'i değiştirir. Bu nedenle yalnızca transient grafiğini beğenip bırakmadık. Son tasarımı frekans alanında yeniden kontrol ettik.
+
+## Nihai loop gain
+
+`WP04_03_Final_LoopGain.asc` dosyasında dirençli yükleri yeniden bağladık. ESR=3.3 Ω ve gate kondansatörü 1 nF. Yine 10–150 mA nominal yük noktalarını taradık.
+
+![Nihai modelin gerçek dört yük Bode grafiği.](Figures/final_loop.png){#fig-final-bode width=82%}
+
+| Yük (mA) | $f_{gc}$ önce (kHz) | $f_{gc}$ son (MHz) | PM önce | PM son |
+|---:|---:|---:|---:|---:|
+| 150 | 29.19 | 2.881 | 82.12° | 90.12° |
+| 100 | 25.10 | 2.466 | 80.41° | 90.13° |
+| 50 | 18.91 | 1.833 | 76.74° | 90.17° |
+| 10 | 9.61 | 0.858 | 64.25° | 90.35° |
+
+![Ölçülen önceki ve nihai faz marjlarının aynı ESR ve dirençli yüklerde karşılaştırması.](Figures/final_pm.svg){#fig-final-pm width=100%}
+
+100 nF iken gate kutbu 100 Hz'deydi. 1 nF ile 10 kHz'e çıktı. Nihai crossover frekansları ESR sıfırının ve çıkış kutbunun çok üzerinde olduğundan basit modelde çıkış kutbunun faz gecikmesi sıfırla büyük ölçüde telafi oluyor. Sonuçta döngü 0 dB civarında yaklaşık tek kutuplu bir davranış gösteriyor.
+
+Bu yüzden faz marjı 90°'ye yakın çıkıyor. Fakat MHz seviyesindeki sonuçlar modelin ideal yükselteç ve LEVEL=1 PMOS varsayımına bağlı. Gerçek bir LDO'da yükselteç ek kutupları, transistor parazitleri, sürücü akım sınırları ve parasitik PCB elemanları bulunabilir. Buradaki 2.466 MHz sonucunu gerçek ürün bant genişliği olarak kullanamayız.
+
+## Nihai load transient
+
+`WP04_04_Final_Transient.asc` dosyasında 1 nF gate kondansatörü ve 3.3 Ω ESR ile aynı 10–100 mA yük adımını uyguladık. Bu kez maksimum transient zaman adımını 10 ns'ye düşürdük. Önceki deneyde 1 µs idi.
+
+```spice
+.tran 0 15m 0 10n
+.meas TRAN Vmin MIN V(vout) FROM=5m TO=10m
+.meas TRAN Vmax MAX V(vout) FROM=10m TO=15m
+.meas TRAN Vpre FIND V(vout) AT=4.9m
+.meas TRAN Vloaded FIND V(vout) AT=9.9m
+.meas TRAN Undershoot PARAM Vpre-Vmin
+.meas TRAN Overshoot PARAM Vmax-Vloaded
+```
+
+![Nihai yük geçişi. Üstte çıkış gerilimi, ortada gate gerilimi, altta PMOS akımı.](Figures/final_transient.png){#fig-trans-final width=82%}
+
+| Ölçüm | Sonuç |
+|---|---:|
+| Yük artışı öncesi ($V_{pre}$) | 3.296480 V |
+| 100 mA durumunda ($V_{loaded}$) | 3.294830 V |
+| Minimum çıkış | 3.070708 V |
+| Maksimum çıkış | 3.514339 V |
+| Düşüş, önceki gerilime göre | 225.773 mV |
+| Yükseliş, önceki yüklü gerilime göre | 219.509 mV |
+
+Bu ölçümlerde undershoot ve overshoot, geçiş öncesi gerilime göre tanımlandı. Geçiş sonrası yerleşmiş gerilime göre hesaplarsak düşüş 224.122 mV, yükseliş ise hafif yükteki 3.296480 V referans alınarak 217.859 mV olur. Aradaki fark DC yük regülasyonundan kaynaklanıyor. Bu ayrımı yapmadan sayıları karşılaştırmak doğru olmaz.
+
+Gate ilk durumda yaklaşık 3.7 V, yük arttığında yaklaşık 3.1 V seviyesine düşüyor. PMOS daha fazla akım veriyor. Yük azalınca gate yükseliyor, transistor akımı azaltıyor. Önceki deneylerde gördüğümüz uzun ringing ve büyük salınımlar artık görünmüyor. Ama grafik ölçeğinde kısa süreli gerilim sapmaları hâlâ var. Yerleşme süresi için hassas bir sayısal ölçüm yapmadık.
+
+Nominal DC hedefi ±%1 idi. Transient anında bu bandın dışına çıkılıyor. Transient için ayrı bir tolerans veya settling time hedefi verilmediğinden resmi performans kabulü yapamayız. Yapabileceğimiz çıkarım, gate sürücüsünün hızlanmasıyla ilk modele göre ciddi bir iyileşme elde ettiğimizdir.

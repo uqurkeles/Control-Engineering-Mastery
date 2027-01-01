@@ -1,0 +1,41 @@
+# Sonuç: Bir regülatörü kontrol sistemi olarak tasarlamak
+
+Başlangıçta hedefimiz 5 V'tan 3.3 V elde eden bir regülatör kurmaktı. Direnç bölücüsü ve PMOS ile DC çalışma noktamızı oluşturduk. Giriş ve yük taraması bize dropout'un akımla birlikte arttığını gösterdi. Kararlı DC gerilim elde etmek, dinamik performansın da garanti edildiği anlamına gelmiyordu.
+
+Gate ve çıkış dinamiğini iki kutuplu bir sistem olarak ele aldığımızda faz marjının yalnızca 3.26° olduğunu bulduk. Çıkış kondansatörünün ESR'sinden yararlanarak bir sıfır oluşturduk. 2.2 Ω nominal yükte uygun görünse de hafif yükte hedefi sağlayamadı. Bu nedenle tüm taranan yüklerde gereken marjı sağlayan en küçük değer olan 3.3 Ω'ı seçtik.
+
+Yük akımını hızlı değiştirdiğimizde, bu kompanzasyonun tek başına yeterli olmadığını gördük. Gate sürücüsü yavaş kaldığında çıkışın büyük sapmalar yapabildiğini öğrendik. Gate zaman sabitini küçültüp yeniden AC ve transient analizi yaptık. Nihai modelimiz daha yüksek faz marjı ve çok daha küçük geçici gerilim sapmaları verdi.
+
+## Nihai model ve doğrulama durumu
+
+| Bileşen / koşul | Son seçim |
+|---|---:|
+| $V_{IN}$ / $V_{REF}$ | 5 V / 1.2 V |
+| PMOS | P_PASS, LEVEL=1, W/L=1 |
+| B1 kazancı | 1000 V/V |
+| $R_1$ / $R_2$ | 17.5 kΩ / 10 kΩ |
+| $C_{OUT}$ / ESR | 10 µF / 3.3 Ω |
+| $R_G$ / $C_G$ | 15.915 kΩ / 1 nF |
+| AC test yükleri | 22, 33, 66, 330 Ω |
+| Transient test yükü | 10 ↔ 100 mA, 1 µs kenar |
+
+| Kriter | Sonuç |
+|---|---|
+| DC regülasyon ±%1 | Sağlandı, WP01 modeli |
+| Dropout ve feedback işareti | Açıklandı ve ölçümle doğrulandı |
+| PM ≥60° | Sağlandı, dört dirençli yükte nihai model |
+| Büyük sinyal load transient | İyileşti, 225.8 mV düşüş ve 219.5 mV yükseliş (geçiş öncesine göre) |
+| Transient toleransı / settling | Sayısal kabul hedefi ve settling ölçümü yok |
+| Cout toleransı, PVT, üretici modeli | Doğrulanmadı |
+
+Çalışmayı eğitim açısından tamamladık. Orijinal plandaki birden fazla Cout değeri, nominal dışında 150 mA worst-case transient, hassas recovery/settling ölçümü ve MATLAB'da ayrı doğrulama yapılmadı. Üretici makro-modeli de kullanılmadı. Dolayısıyla sonuçları bir ürün tasarımının tüm köşe koşullarını geçen doğrulaması olarak değil, model bazlı bir kontrol çalışması olarak görmek gerekiyor.
+
+## Bu çalışma bize Buck projesinde ne kazandıracak?
+
+LDO ve anahtarlamalı buck farklı güç katlarıdır. Ancak ikisinde de çalışma noktası seçip küçük sinyal modeli elde etmek, loop gain'i ölçmek, kutup ve sıfırların yerini belirlemek, crossover ile faz marjını birlikte incelemek ve yük transient'ini ayrı doğrulamak gerekiyor. Bir sistemin tek bir nominal noktada iyi davranması da bütün yük aralığında iyi davranacağını garanti etmez.
+
+CP04'te op-amp'ın kapasitif yük nedeniyle kararsızlaşmasını ve kompanzasyonu öğrendik. CP05'te aynı yaklaşımı güç regülatörüne uyguladık. Bundan sonra 125 W buck projesinde Type II/III kompanzasyon ve yük geçişi analizine bu tecrübeyle devam edebiliriz.
+
+## Deneylerin kaynak dosyaları
+
+Her deney ayrı bir ASC dosyası olarak saklandı. Böylece bir deneyin parametrelerini değiştirip önceki deneyin üzerine yazmak yerine hangi tasarım adımını yaptığımızı takip edebiliyoruz. Devrelerin tam listesi ve ölçüm kayıtları [SIMULATION_FILES.md](../SIMULATION_FILES.md) dosyasında mevcut.

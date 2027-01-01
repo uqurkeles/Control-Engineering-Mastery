@@ -1,0 +1,40 @@
+# Neden bir LDO tasarlıyoruz?
+
+Bir elektronik kartta işlemci, ADC, sensör veya başka bir devre belirli bir besleme gerilimine ihtiyaç duyar. Giriş kaynağımız 5 V iken yükün 3.3 V ile çalışması gerekiyorsa arada bu farkı düzenleyen bir güç katı kullanırız. LDO (low-dropout regulator), çıkış gerilimini bir seri geçiş transistörünün iletimini ayarlayarak düzenleyen doğrusal regülatördür. Anahtarlama yapmak yerine PMOS üzerinde bir gerilim düşümü oluşturur.
+
+LDO'nun avantajı basit ve düşük gürültülü bir besleme mimarisine imkân vermesidir. Dezavantajı ise giriş ile çıkış arasındaki gerilim farkının, çekilen akımla birlikte ısıya dönüşmesidir. Bir buck converter daha yüksek verim sağlayabilir. Ancak LDO'da da bir kontrol döngüsü olduğu için CP04'te öğrendiğimiz loop gain, kutup, sıfır ve faz marjı konuları burada doğrudan karşımıza çıkıyor.
+
+## Tasarımın başlangıç koşulları
+
+| Parametre | Değer | Seçim gerekçesi |
+|---|---:|---|
+| Giriş gerilimi | 5 V | Başlangıçta regülasyon için yeterli headroom |
+| Hedef çıkış | 3.3 V | Yaygın bir düşük gerilimli besleme |
+| Referans | 1.2 V | Basitleştirilmiş referans kaynağı |
+| Nominal yük | 100 mA | Hesaplanabilir bir eğitim çalışma noktası |
+| Yük aralığı | 10–150 mA | Düşük ve yüksek akımda davranışı karşılaştırmak |
+| Çıkış kondansatörü | 10 µF | Çıkış dinamiğini ve ESR etkisini incelemek |
+| DC hedefi | ±%1 | 3.267–3.333 V regülasyon bandı |
+| Faz marjı hedefi | ≥60° | Kompanzasyon için ders kapsamında seçilen hedef |
+
+Bu değerler bir ürün gereksiniminden veya bir üretici datasheet'inden alınmadı. LDO'yu küçük parçalar halinde anlayabilmek için tasarım koşulları olarak belirlendi. Önce DC'de doğru gerilimi elde etmek, sonra aynı devrenin frekans cevabını incelemek istiyoruz. Son olarak yük aniden değiştiğinde gerilimin ne kadar sapıp geri döndüğüne bakacağız.
+
+## Çalışma akışımız
+
+İlk aşamada PMOS'u ve feedback bölücüsünü kuruyoruz. Çıkış neden 3.3 V oluyor, giriş azaldığında ne zaman regülasyondan çıkıyor ve yük arttığında bunun bedeli ne oluyor gibi soruları yanıtlıyoruz.
+
+İkinci aşamada ideal hızda çalışan yükselteci gerçek bir kontrol döngüsüne benzetmek için gate yoluna bir RC ekliyoruz. Çıkış kondansatörü ikinci bir kutup oluşturduğu için frekans alanında kararlılık problemi ortaya çıkabiliyor.
+
+Üçüncü aşamada bu sorunu çıkış kondansatörünün ESR sıfırından yararlanarak çözmeye çalışıyoruz. Ancak tek bir yükte iyi sonuç almak yeterli değil. Akım aralığını tarayıp en düşük faz marjına göre seçim yapıyoruz.
+
+Son aşamada yükü bir akım kaynağıyla değiştiriyoruz. Burada AC analizinin göstermediği büyük sinyal davranışını görüyoruz. Gate sürücüsünün zaman sabitini değiştirip hem AC hem transient analizini tekrarlıyoruz.
+
+# LDO'nun fiziksel çalışma prensibi
+
+PMOS'un source ucu girişe, drain ucu çıkışa bağlıdır. Gate gerilimi source geriliminden ne kadar düşükse transistör o kadar güçlü iletir. Dolayısıyla PMOS çıkış katının gate'ten çıkışa olan küçük sinyal kazancı negatiftir. Bu işaret, geri besleme bağlantısını belirler.
+
+Çıkış gerilimi düştüğünde feedback gerilimi de düşer. Hata yükselteci gate gerilimini aşağı çeker. PMOS daha fazla iletir ve çıkış yeniden yükselir. Çıkış yükseldiğinde tam tersi gerçekleşir. Böylece iki işaret değişimi negatif geri beslemeyi oluşturur.
+
+![İlk DC LDO modelinin yeniden çizilmiş şeması. B1'in kontrol girişleri fiziksel pin yerine işlevsel olarak gösterilmiştir. PMOS'un gövdesi source'a bağlıdır.](Figures/circuit_dc.svg){#fig-dc width=100%}
+
+CP04'te voltage follower'da feedback'i op-amp'ın eksi girişine bağlamıştık. Burada PMOS ek bir tersleme yaptığı için hata yükseltecinin artı girişini FB, eksi girişini REF olarak düşünmek gerekiyor. Feedback işaretini yalnızca op-amp üzerindeki artı ve eksi sembollerinden değil, tüm döngüdeki işaret değişiminden belirlemeliyiz.

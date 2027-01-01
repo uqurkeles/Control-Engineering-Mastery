@@ -1,0 +1,103 @@
+# WP03: ESR ile kompanzasyon
+
+## ESR sıfırı nereden geliyor?
+
+Gerçek bir kondansatör tamamen ideal değildir. Seri eşdeğer direnç (ESR) akım geçişlerinde gerilim düşümü oluşturur. Aynı zamanda frekans cevabına yeni bir sıfır ekler. Bu davranışı LTspice'ta kondansatörün `Rser` özelliğiyle modelledik.
+
+Çıkıştan bakılan kondansatör kolunun empedansı
+
+$$
+Z_C(s)=R_{ESR}+\frac{1}{sC_{OUT}}
+$$
+
+olur. Bunu $R_{eq}$ ile paralel yazıp düzenlediğimizde
+
+$$
+Z_{out}(s)=
+R_{eq}\frac{1+sR_{ESR}C_{OUT}}
+{1+s(R_{eq}+R_{ESR})C_{OUT}}
+$$ {#eq-zout}
+
+bulunur. ESR sıfırının ve çıkış kutbunun yerleri şunlardır:
+
+$$
+f_{z,ESR}=\frac{1}{2\pi R_{ESR}C_{OUT}},\qquad
+f_{p,out}=\frac{1}{2\pi(R_{eq}+R_{ESR})C_{OUT}}
+$$
+
+ESR artınca sıfır daha düşük frekansa gelir, faza pozitif katkı yapmaya başlar. Çıkış kutbu da bir miktar aşağı kayar. Yeni loop gain yaklaşık olarak
+
+$$
+T(s)=A_0\beta g_m\frac{Z_{out}(s)}{1+sR_GC_G}
+$$
+
+biçimindedir. Sıfırın katkısı tek başına kararlılığı garanti etmez çünkü crossover da değişir. Her iki büyüklüğü birlikte ölçmek gerekiyor.
+
+## İlk ESR taraması
+
+33 Ω nominal dirençli yükü ve $C_G=100$ nF'ı sabit tuttuk. `WP03_01_ESR_Sweep.asc` dosyasında 10 µF kondansatörün ESR'sini taradık:
+
+```spice
+.step param ESR list 1m 100m 470m 1 2.2 3.3 4.7 10
+```
+
+![Nominal yükte gerçek ESR sweep Bode grafiği. Katı eğriler büyüklük, noktalı eğriler faz.](Figures/esr_sweep.png){#fig-esrsweep width=82%}
+
+Sıfır etkisi belirginleştikçe 0 dB'ye yaklaşan eğrilerin eğimi değişiyor ve faz −180° yerine −90°'ye doğru toparlanıyor. Sayısal ölçüm logları da bunu doğruluyor.
+
+| ESR (Ω) | ESR sıfırı (kHz) | $f_{gc}$ (kHz) | PM (°) |
+|---:|---:|---:|---:|
+| 0.001 | 15915.5 | 11.44 | 3.30 |
+| 0.1 | 159.15 | 11.46 | 7.25 |
+| 0.47 | 33.86 | 11.71 | 22.07 |
+| 1 | 15.92 | 12.78 | 41.47 |
+| 2.2 | 7.23 | 18.26 | 70.21 |
+| 3.3 | 4.82 | 25.10 | 80.41 |
+| 4.7 | 3.39 | 33.90 | 85.22 |
+| 10 | 1.59 | 62.53 | 88.99 |
+
+![Gerçek loglardan hesaplanan PM. 60° çizgisi eğitim hedefini gösteriyor.](Figures/esr_pm.svg){#fig-esrpm width=100%}
+
+Nominal yükte 2.2 Ω, taranan değerler arasında 60° hedefini ilk geçen değer. Bu noktada 2.2 Ω seçebiliriz gibi görünüyor. Fakat nominal yük dışındaki çalışma noktalarını henüz kontrol etmedik.
+
+## 2.2 Ω farklı akımlarda yeterli mi?
+
+`WP03_02_Load_Stability.asc` ile ESR'yi 2.2 Ω'da sabitledik ve 22, 33, 66, 330 Ω yükleri ölçtük. Logdaki gerçek step sırasını kullanarak nominal akımlarla eşleştirdik.
+
+![2.2 Ω ESR ile dört farklı yükte gerçek Bode grafiği.](Figures/load_stability.png){#fig-rload width=80%}
+
+| $R_L$ (Ω) | Nominal (mA) | $f_{gc}$ (kHz) | PM (°) |
+|---:|---:|---:|---:|
+| 22 | 150 | 21.25 | 73.35 |
+| 33 | 100 | 18.26 | 70.21 |
+| 66 | 50 | 13.99 | 64.09 |
+| 330 | 10 | 7.82 | 48.36 |
+
+Hafif yükte faz marjı 48.36°'ye düştü. PMOS çalışma noktası ve çıkış direnci farklılaştığı için hem kutupların konumu hem crossover değişiyor. ESR sıfırı 7.23 kHz'de sabit kalmasına rağmen daha düşük crossover'da faz katkısı daha az etkili oluyor. Nominalde uygun görünen seçimin tüm çalışma aralığında yeterli olmadığını gördük.
+
+## ESR ile yükü birlikte tarıyoruz
+
+`WP03_03_ESR_Optimization.asc` dosyasında dört yükü ve beş ESR değerini birlikte taradık. Toplam 20 çalışma noktası elde ettik.
+
+```spice
+.step param Rload list 330 66 33 22
+.step param ESR list 2.2 3.3 4.7 6.8 10
+```
+
+![ESR ve yükün birlikte değiştiği gerçek 20 eğrili Bode grafiği.](Figures/esr_optimization.png){#fig-grid-bode width=80%}
+
+![Ölçüm loglarından oluşturulan faz marjı matrisi. Çerçeveli satır tüm test edilen yüklerde hedefi sağlayan en küçük taranmış ESR değeridir.](Figures/pm_matrix.svg){#fig-pmgrid width=100%}
+
+| ESR (Ω) | 150 mA | 100 mA | 50 mA | 10 mA | En düşük PM |
+|---:|---:|---:|---:|---:|---:|
+| 2.2 | 73.35° | 70.21° | 64.09° | 48.36° | 48.36° |
+| 3.3 | 82.12° | 80.41° | 76.74° | 64.25° | 64.25° |
+| 4.7 | 86.10° | 85.22° | 83.27° | 75.65° | 75.65° |
+| 6.8 | 88.17° | 87.75° | 86.80° | 82.94° | 82.94° |
+| 10 | 89.19° | 88.99° | 88.56° | 86.77° | 86.77° |
+
+3.3 Ω'ı burada seçmek makul. Daha büyük ESR değerleri modelde faz marjını artırsa da ESR direncinde akım değişimine bağlı daha büyük gerilim sapması oluşabilir. Bu yüzden taranan değerlerden bütün yüklerde 60° hedefini sağlayan en küçük değeri tercih ettik. Bunun sürekli bir optimum olduğunu iddia etmiyoruz. 2.2–3.3 Ω arasını ayrıca taramadık.
+
+Bu aşamada $C_{OUT}=10$ µF sabit. Kapasite toleransı, sıcaklık, DC bias ve gerçek kondansatörün frekansa bağlı empedansı incelenmedi. Bir üretici LDO'sunda ESR aralığı mutlaka kendi datasheet'ine göre seçilmeli [1, 2].
+
+Faz marjı hedefini sağlamış olduk. Peki yük bir anda 10 mA'dan 100 mA'ya çıkarıldığında aynı devrenin çıkışı gerçekten istediğimiz gibi davranacak mı?

@@ -1,0 +1,7 @@
+metric,value,unit,condition
+vmin,3.07070755959,V,5–10 ms
+vmax,3.51433897018,V,10–15 ms
+vpre,3.29648041725,V,4.9 ms
+vloaded,3.29482984543,V,9.9 ms
+undershoot,0.225772857666,V,Vpre-Vmin
+overshoot,0.219509124756,V,Vmax-Vloaded

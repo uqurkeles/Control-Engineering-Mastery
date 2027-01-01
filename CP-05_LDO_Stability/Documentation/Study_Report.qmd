@@ -1,0 +1,69 @@
+---
+title: "LDO Regülatör Tasarımı ve Kararlılığı"
+subtitle: "Control Engineering Mastery | CP-05 | Çalışma Notları | v1.0"
+author: "Uğur Keleş"
+lang: tr
+format:
+  typst:
+    toc: true
+    number-sections: true
+    section-numbering: "1.1.1"
+    papersize: a4
+    toc-title: İçindekiler
+    toc-depth: 3
+    mainfont: Libertinus Serif
+    fontsize: 11pt
+    margin:
+      x: 2.4cm
+      y: 2.5cm
+---
+
+{{< pagebreak >}}
+
+```{=typst}
+#set table(
+  inset: (x: 5pt, y: 4pt),
+  fill: (x, y) => if y == 0 { rgb("edf0f3") } else { white },
+)
+#set table.cell(stroke: 0.45pt + rgb("b5bec6"), inset: (x: 5pt, y: 4pt))
+#show table.cell.where(y: 0): set text(weight: "bold")
+#set par(justify: true, leading: 0.52em, spacing: 0.62em)
+```
+
+# Özet {.unnumbered}
+
+CP04'te bir op-amp'ın negatif geri besleme altında neden kararsızlaşabildiğini öğrenmiştik. Bu çalışmada aynı kontrol yaklaşımını bir besleme devresine uyguluyoruz. Amacımız 5 V girişten 3.3 V elde eden, farklı yük akımlarında gerilimini koruyabilen bir LDO modeli kurmak. Önce DC çalışma noktasını doğruluyoruz, ardından dinamik modeli oluşturup döngünün kararlılığını inceliyoruz. Çıkış kondansatörünün ESR'si ve gate sürücüsünün hızı üzerinden kompanzasyon yaparak nihai modeli elde ediyoruz.
+
+| Aşama | Temel sonuç |
+|---|---|
+| WP01: DC çalışma | 5 V girişte, 33 Ω yükte 3.29483 V çıkış |
+| WP02: İki kutuplu model | 11.44 kHz crossover, 3.26° faz marjı |
+| WP03: ESR seçimi | 3.3 Ω ile 10–150 mA nominal dirençli yük aralığında en düşük PM 64.25° |
+| WP04: Gate sürücüsü | 100 nF yerine 1 nF, aynı yük aralığında PM yaklaşık 90° |
+| WP04: Nihai yük geçişi | 10–100 mA, minimum 3.0707 V, maksimum 3.5143 V |
+
+Burada seçtiğimiz PMOS ve yükselteç bir eğitim modeli. Gerçek bir LDO entegresinin performansını temsil etmiyor. DC ve AC sonuçlarını LTspice ölçümlerinden doğruladık. Nihai transient deneyinde büyük salınımlar belirgin biçimde azaldı, fakat çıkış geriliminde hâlâ yaklaşık 0.22 V'luk geçici sapmalar var. Herhangi bir transient toleransı tanımlamadığımız için buna genel bir performans PASS'i vermiyoruz.
+
+Rapor, yaptığımız 11 ayrı LTspice devresine dayanıyor. Gerçek ekran görüntülerinin grafik panelleri, devrelerin yeniden çizilmiş şemaları ve loglardan üretilen grafikler birbirinden ayrılmıştır. Yeni bir LTspice çalıştırması yapılmamıştır.
+
+{{< pagebreak >}}
+
+{{< include Sections/_01-purpose.qmd >}}
+
+{{< include Sections/_02-dc.qmd >}}
+
+{{< include Sections/_03-loop.qmd >}}
+
+{{< include Sections/_04-esr.qmd >}}
+
+{{< include Sections/_05-transient.qmd >}}
+
+{{< include Sections/_06-conclusion.qmd >}}
+
+# Kaynaklar {.unnumbered}
+
+1. Texas Instruments, *AN-1148 Linear Regulators: Theory of Operation and Compensation*, SNVA020B, 2013. Bölüm 5 ve 7: geri besleme ve kararlılık. Bölüm 9–12: LDO kompanzasyonu, ESR ve çıkış kondansatörü seçimi. [PDF](../Resources/snva020b.pdf).
+2. Bang S. Lee, Texas Instruments, *Understanding the stable range of equivalent series resistance of an LDO regulator*, SLYT187. AC eşdeğer devre ve ESR aralığı. [PDF](../Resources/slyt187.pdf).
+3. Brian M. King, Texas Instruments, *Understanding the load-transient response of LDOs*, SLYT151. Yük geçişinde kondansatör ve kontrol döngüsünün etkisi. [PDF](../Resources/slyt151.pdf).
+
+Bu kaynaklar çalışma prensiplerini açıklamak için kullanıldı. Eğitim modelinin bileşen değerleri ve ölçüm sonuçları kaynakların verdiği gerçek ürün özellikleri değildir. Ölçümler, 01.01.2027 tarihinde LTspice 26.2.1'de yapılan kullanıcı deneylerine aittir. Görsellerin ve sayısal kayıtların kökeni [Figures/SOURCES.md](Figures/SOURCES.md) ve [Data/README.md](Data/README.md) dosyalarında yer alıyor.

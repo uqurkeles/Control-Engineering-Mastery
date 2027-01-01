@@ -1,0 +1,110 @@
+# WP02: DC modelden küçük sinyal modeline
+
+DC modelimiz kararlı bir gerilim değeri veriyor. Ancak DC analizinde kondansatörler açık devre ve frekans sıfırdır. Gate'in ve çıkışın değişmesinin ne kadar süreceğini söylemez. Bu nedenle ilk devreye dinamik bir hata yükselteci/gate yolu ekledik.
+
+## Birinci kutup: gate sürücüsü
+
+Davranışsal kaynağın çıkışına $R_G=15.915\,\mathrm{k}\Omega$ seri direnç ve gate'e $C_G=100$ nF kondansatör bağladık. RC, ideal kaynak ile gate arasındaki hız sınırlamasını temsil ediyor. Değerleri yaklaşık 100 Hz kutup elde etmek için seçtik.
+
+$$
+\frac{V_G(s)}{V_{DRV}(s)}=\frac{1}{1+sR_GC_G}
+$$
+
+$$
+\tau_G=R_GC_G=1.5915\,\mathrm{ms},\qquad
+f_{p,G}=\frac{1}{2\pi R_GC_G}\simeq100\,\mathrm{Hz}
+$$
+
+Bu bir gerçek MOSFET'in datasheet gate kapasitesi değil. Kontrolcü dinamiğini basitçe temsil eden harici model elemanı. Daha sonra bu kutbun yerini değiştireceğiz.
+
+## İkinci kutup: PMOS ve çıkış ağımız
+
+5 V giriş sabitken gate gerilimindeki küçük bir artış PMOS'un çıkışa verdiği akımı azaltır. Çalışma noktasından türeterek transconductance ve çıkış direncini hesaplayabiliriz:
+
+$$
+\begin{aligned}
+g_m&\simeq K_P\frac WL V_{OV}(1+\lambda V_{SD})
+=0.2273\,\mathrm{S}\\
+r_o&\simeq \frac{1}{\tfrac12 K_P(W/L)V_{OV}^2\lambda}
+=517.25\,\Omega
+\end{aligned}
+$$
+
+$g_m$ bir voltluk küçük gate gerilimi değişimine karşı akımın ne kadar değiştiğini anlatır. $r_o$ ise çıkış geriliminin PMOS akımına olan etkisini temsil eder.
+
+Çıkışta PMOS'un küçük sinyal çıkış direnci, yük direnci ve bölücü birbirlerine paralel görünür. 33 Ω çalışma noktası için
+
+$$
+R_{eq}=r_o\parallel R_L\parallel(R_1+R_2)
+\simeq30.99\,\Omega
+$$
+
+bulunur. ESR'yi ihmal ettiğimizde bu direnç ve çıkış kondansatörü bir kutup oluşturur.
+
+$$
+f_{p,out}=\frac{1}{2\pi R_{eq}C_{OUT}}
+\simeq513.64\,\mathrm{Hz}
+$$
+
+Yük değiştiğinde $R_L$ ve PMOS'un $g_m$, $r_o$ değerleri değişir. Bu nedenle çıkış kutbunun sabit kalmasını bekleyemeyiz. Bu özellik ESR seçimini yaparken belirleyici olacak.
+
+Küçük sinyalde besleme ve referans sabit, hata yükselteci sınırlamanın dışında kabul edilirse, negatif geri besleme işaretini ayrı tutarak pozitif DC kazançlı loop gain ifademiz
+
+$$
+T(s)\simeq\frac{A_0\beta g_m R_{eq}}
+{(1+sR_GC_G)(1+sR_{eq}C_{OUT})}
+$$ {#eq-two-pole}
+
+olur. Nominal DC döngü kazancı yaklaşık 2561.6, yani 68.17 dB. Yükseltecin tek başına kazancı 60 dB olsa da PMOS ve divider da döngüye dahil oldu.
+
+## Loop gain'i devre üzerinden nasıl ölçüyoruz?
+
+CP04'te voltage injection yöntemini kullanmıştık. LDO'da B1'in girişindeki feedback düğümünü divider'dan ayırıp araya seri bir test kaynağı koyuyoruz. Kaynağın DC değeri sıfır, AC değeri 1.
+
+![Loop gain ölçüm devresi. Vtest, yüksek empedanslı B1 girişinde RET ve FB arasına yerleştirilmiştir. WP02'de ESR nominal olarak eklenmedi. WP03 ve WP04'te aynı topolojiye ESR dahil edildi.](Figures/circuit_ac.svg){#fig-loop width=100%}
+
+DC'de kaynak kısa devre gibi davranır. Dolayısıyla lineerleştireceğimiz devrenin operating point'i korunur. AC analizinde kaynak, geri besleme çevrimine küçük sinyal testi için kullanılır. Buradaki AC 1 değeri gerçek devreye fiziksel olarak 1 V genlikli büyük bir sinüs uyguladığımız anlamına gelmez. LTspice operating point etrafındaki lineer modeli çözer.
+
+B1'in giriş empedansı ideal olarak sonsuz olduğu için voltaj enjeksiyonu burada uygundur. Divider tarafında geri dönen değişim RET, yükseltece giren değişim FB'dir. PMOS'un tersleyici etkisini işaret dışında tutabilmek için çizdirdiğimiz ifade
+
+$$
+T(j\omega)=-\frac{V(RET)}{V(FB)}
+$$ {#eq-injection}
+
+olur. Bode grafiğinde 0 dB seviyesinde $|T|=1$ olan frekansı bulup fazı okuyoruz.
+
+$$
+\mathrm{PM}=180^\circ+\angle T(j2\pi f_{gc})
+$$
+
+Bu, referanstan çıkışa kapalı çevrim transferi değildir. Döngüde dolaşan küçük sinyalin ne kadar büyüyüp hangi faza geldiğini ölçer. İki kutup fazı −180°'ye yaklaştırırsa, 0 dB civarında negatif geri besleme etkisi zayıflar ve salınıma eğilim artar.
+
+## İlk loop gain sonucu
+
+`WP02_01_TwoPole_LoopGain.asc` dosyasında şu analizi kullandık:
+
+```spice
+.ac dec 100 1 10Meg
+.meas AC Fgc WHEN mag(-V(ret)/V(fb))=1 CROSS=1
+.meas AC Phase FIND ph(-V(ret)/V(fb))
++ WHEN mag(-V(ret)/V(fb))=1 CROSS=1
+```
+
+![33 Ω yük, 100 nF gate kondansatörü ve ek ESR olmadan gerçek iki kutuplu Bode grafiği.](Figures/two_pole.png){#fig-twopole width=80%}
+
+Ölçülen crossover 11.442 kHz. LTspice logundaki faz ifadesi ise ilk bakışta anlaşılmıyordu: `(44.9465802851dB,180°)`. Bu değerin 44.95° PM veya 180° doğrudan döngü fazı olmadığını ayırmamız gerekiyor.
+
+`ph(...)` negatif bir reel sayı üretir. AC ölçüm çıktısı bunu kompleks Bode biçiminde gösterdiğinde büyüklüğü dB, negatif işareti 180° olarak raporlar. Gerçek fazı bu şekilde geri elde ederiz:
+
+$$
+\begin{aligned}
+\phi&=-10^{44.9465802851/20}\simeq-176.738^\circ\\
+\mathrm{PM}&=180^\circ-176.738^\circ=3.262^\circ
+\end{aligned}
+$$ {#eq-phase-decode}
+
+Diğer ölçümlerde de aynı dönüşümü kullandık. Faz değerinin negatif olduğuna logdaki 180° ile karar verdik, grafikteki faz eğrisinin yönüyle de karşılaştırdık. Bu işlem orijinal ölçümü değiştirerek yeni bir simülasyon üretmez.
+
+Yaklaşık modelimizde iki kutup 100 ve 514 Hz olduğunda 0 dB kesişimi yaklaşık 11.45 kHz çıkar. Bu frekansta iki kutbun faz gecikmesi toplamı yaklaşık 177°'dir. Gerçek logdaki 3.26° marjla tutarlı. Model DC'de doğru sonuç vermesine rağmen dinamik olarak yeterli faz rezervine sahip değil.
+
+Böylece CP04'teki problemi bu kez bir güç regülatöründe gördük. Şimdi çıkış ağındaki ESR ile fazı iyileştirmenin yolunu arayacağız.

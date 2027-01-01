@@ -171,3 +171,12 @@ Chronological log of *actual* study sessions, runs and validated results. Log a 
 - **What not to reteach next session:**
 - **Time spent:**
 - **Next WP and required carryover:**
+
+
+## 2027-01-01 — CP05-WP02 through WP04, study closeout
+- **Status:** study closed, original complete formal scope partially verified. WP01 PASS retained; WP02 core loop gain validated, WP03 and WP04 nominal simulations documented. No new simulation run during documentation.
+- **WP02:** 100 Hz gate RC, output pole approximately 514 Hz, measured fgc=11.442 kHz and PM=3.262 degrees. Phase logs decoded from negative real Bode display.
+- **WP03:** ESR sweep at 33 ohm; 2.2 ohm nominal PM=70.21 degrees but 10 mA nominal PM=48.36 degrees. 20-case ESR/Rload sweep: 3.3 ohm selected, minimum PM=64.25 degrees among four loads.
+- **WP04:** 10–100 mA current-load transient, large droop and ringing with 100 nF gate capacitor. At fixed ESR 3.3 ohm swept gate C=100/10/1 nF. Final 1 nF: AC fgc=0.858–2.881 MHz, PM=90.12–90.35 degrees for four resistor loads. Final transient extrema 3.070708 V and 3.514339 V, preceding-baseline undershoot/overshoot 225.773/219.509 mV. No defined transient acceptance limit or measured recovery time. No manufacturer model, multi-Cout, worst-case 150 mA transient, MATLAB execution, PVT or hardware verification.
+- **Files:** 11 learner ASC sources unchanged (uploaded 073921c), RESULTS.md, SIMULATION_FILES.md, Quarto/Typst study report (19 figures: 12 LTspice panels, 3 redrawn schematics, 4 log plots) and three CSV measurement datasets. Independent A4 Pandoc/Typst preview checked; exact Quarto CLI preview not available.
+- **Progress:** 19/24 WPs closed for study progression (79.2%), 4/5 projects closed. Formal verification remains 8/24, no formal project PASS. CP03 reading only, not tracked. Next separate 125 W Buck Converter project.

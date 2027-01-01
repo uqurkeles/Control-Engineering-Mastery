@@ -1,0 +1,173 @@
+# WP01: İlk DC modeli ve regülasyon
+
+## Feedback dirençlerini nasıl belirledik?
+
+Negatif geri besleme altında yükselteç, bölücü gerilimini referansa yaklaştırmaya çalışır. Bölücü oranı
+
+$$
+V_{FB}=V_{OUT}\frac{R_2}{R_1+R_2}=\beta V_{OUT}
+$$ {#eq-divider}
+
+olduğundan ideal durumda $V_{FB}=V_{REF}$ kabul edebiliriz. Çıkışın 3.3 V olmasını istediğimiz için
+
+$$
+V_{OUT}=V_{REF}\left(1+\frac{R_1}{R_2}\right)
+$$
+
+$$
+R_1=10\,\mathrm{k}\Omega\left(\frac{3.3}{1.2}-1\right)
+=17.5\,\mathrm{k}\Omega
+$$
+
+bulunur. $R_2=10\,\mathrm{k}\Omega$ eğitim modeli için seçildi. Dirençleri çok küçültmek bölücü akımını artırır. Gerçek bir tasarımda çok büyük dirençler de giriş bias akımı ve kaçakların etkisini artırabilir. Bizim ideal yükselteç modelimizde bu ikinci etki yok.
+
+Nominal yükü direnç ile oluşturduk:
+
+$$
+R_L=\frac{V_{OUT}}{I_L}
+=\frac{3.3}{0.1}=33\,\Omega
+$$
+
+Bu yükün akımı çıkış gerilimine bağlıdır. Yani 100 mA ifadesi yalnızca nominal 3.3 V çalışma noktası için geçerlidir.
+
+## PMOS ve hata yükselteci
+
+Üretici modeli yerine katsayılarını bildiğimiz bir LEVEL=1 PMOS kullandık. Bununla transistörün hangi çalışma bölgesinde olduğunu ve akımın nasıl oluştuğunu hesaplayabiliyoruz.
+
+```spice
+.model P_PASS PMOS (LEVEL=1 VTO=-1 KP=0.25 LAMBDA=0.02)
+```
+
+$|V_T|=1$ V, $K_P=0.25$ A/V² ve $\lambda=0.02$ V⁻¹. W/L oranını 1 aldık (W=L=1 µm). Bu değerler kalibre edilmiş üretim parametreleri değildir. LTspice LEVEL=1 modeli için boyutların önerilenden küçük olduğuna dair uyarı verdi. Bu yüzden eşdeğer modeli bir gerçek MOSFET seçimi olarak değerlendirmiyoruz.
+
+Hata yükseltecini davranışsal gerilim kaynağıyla tanımladık:
+
+```spice
+V=limit(V(vin)+1000*(V(fb)-V(ref)),0,V(vin))
+```
+
+Kazancı 1000 olarak seçmek, açık çevrimde yaklaşık 60 dB DC kazanç verir. Bu değer LDO'nun tüm loop gain'i değildir. PMOS kazancı ve feedback oranı da döngüye katılır. VIN terimi gate sürücüsünü girişe referanslar. Çıkışını 0 ile VIN arasında sınırlayarak gate'in besleme raylarının dışına çıkmasını önleriz. İlk modelde ayrı bir gate dinamiği henüz yoktur.
+
+## İlk operating point
+
+`WP01_01_OperatingPoint.asc` dosyasında `.op` analizi yaptık. Çıkış geriliminin, gate geriliminin ve akımın beklediğimiz yönde olduğunu kontrol ettik.
+
+![Gerçek LTspice operating point kaydı.](Figures/op_log.png){#fig-op width=80%}
+
+| Büyüklük | LTspice sonucu |
+|---|---:|
+| $V_{IN}$ | 5 V |
+| $V_{REF}$ | 1.2 V |
+| $V_{OUT}$ | 3.29483 V |
+| $V_{FB}$ | 1.19812 V |
+| $V_G$ | 3.12061 V |
+| Yük akımı | 99.8434 mA |
+| Bölücü akımı | 119.812 µA |
+| PMOS source akımı | 99.9635 mA |
+
+Gerilim hatası $3.29483-3.3=-5.17$ mV, yani yaklaşık −%0.157. Hedefimiz ±%1 olduğu için DC çalışma noktası kabul edilebilir. Hatanın sıfır olmamasının nedeni sonlu yükselteç kazancıdır. Gate'i 3.12061 V seviyesinde tutmak için belirli bir feedback hatası gerekir. B1 henüz sınırlamaya girmediğinden
+
+$$
+V_{OUT}-3.3=\frac{V_G-V_{IN}}{1000\beta}
+=\frac{-1.87939}{363.636}=-5.168\,\mathrm{mV}
+$$
+
+elde edilir. Simülasyon ile denklemin birbirine uyduğunu görüyoruz.
+
+## PMOS hangi çalışma bölgesinde?
+
+PMOS için pozitif büyüklüklerle çalışalım:
+
+$$
+\begin{aligned}
+V_{SG}&=5-3.12061=1.87939\,\mathrm V\\
+V_{SD}&=5-3.29483=1.70517\,\mathrm V\\
+V_{OV}&=V_{SG}-|V_T|=0.87939\,\mathrm V
+\end{aligned}
+$$
+
+$V_{SD}>V_{OV}$ olduğundan transistor doyum bölgesindedir. Doyumda LEVEL=1 akım denklemiyle
+
+$$
+I_D\simeq \frac{K_P}{2}\frac WL V_{OV}^2(1+\lambda V_{SD})
+=99.96\,\mathrm{mA}
+$$
+
+bulunur. Bu yaklaşık değer, ölçülen source akımına çok yakındır. Yük akımı ve feedback bölücü akımının toplamı PMOS akımına eşittir. MOSFET gate'i DC'de ideal olarak akım çekmez.
+
+Bu çalışma noktasında yararlı yük gücü yaklaşık 329 mW, kaynaktan çekilen güç 500 mW'tır. Aradaki yaklaşık 171 mW, ağırlıklı olarak PMOS'taki kayıptır. Modelin yük verimi yaklaşık %65.82. İdeal durumda doğrusal regülatörün verimi $V_{OUT}/V_{IN}$ oranına yaklaşır. Quiescent current ve sıcaklık etkileri bu modelde temsil edilmez.
+
+## Giriş gerilimi azalırsa: dropout
+
+LDO, giriş gerilimi hedef çıkışa yaklaştığında PMOS'u daha güçlü iletime sokmak zorunda kalır. B1 gate gerilimini en fazla 0 V'a kadar indirebilir. Bundan sonra PMOS üzerinde gerekli akımı oluşturacak kadar $V_{SD}$ kalmazsa çıkış girişle birlikte düşmeye başlar. Buna dropout bölgesi diyoruz.
+
+`WP01_02_InputSweep.asc` ile giriş kaynağını 2.5 V'tan 5.5 V'a 10 mV adımlarla taradık. Yük 33 Ω.
+
+```spice
+.dc V1 2.5 5.5 0.01
+```
+
+![Giriş taraması. Üstte VOUT, ortada gate gerilimi, altta VSG = VIN − VG.](Figures/input_sweep.png){#fig-input width=80%}
+
+İlk grafikte çıkışın girişe bağlı yükseldiği bölgeyi, sonra 3.3 V civarında yataylaştığı bölgeyi görüyoruz. İkinci grafikte gate bir süre 0 V'ta kalıyor. Kontrolcü bu noktada daha fazla iletim isteyemiyor. Yaklaşık 3.46 V civarında gate alt sınırdan ayrılıyor ve regülatör kontrol yeteneğini geri kazanıyor.
+
+Dropout'u karşılaştırmak için nominal gerilimin %1 altını eşik olarak kullandık: 3.267 V. Bu, eğitim amaçlı tanımımız. Gerçek bir datasheet farklı bir gerilim sapması veya test koşulu belirleyebilir.
+
+$$
+V_{DO}=V_{IN}\big|_{V_{OUT}=3.267\,V}-3.267\,V
+$$ {#eq-dropout}
+
+33 Ω yükte gate 0 V iken PMOS lineer (triyot) bölgede çalışır. Eşik anındaki akım $3.267/33+3.267/27500$ A'dır. Bu akımı triyot denklemi
+
+$$
+I_D=K_P\frac WL
+\left[(V_{SG}-|V_T|)V_{SD}-\frac{V_{SD}^2}{2}\right]
+(1+\lambda V_{SD})
+$$
+
+ile eşitleyip $V_{SG}=V_{IN}$, $V_{SD}=V_{IN}-3.267$ yazdığımızda $V_{IN}\simeq3.43507348$ V elde ederiz. Hesaplanan dropout yaklaşık 168.07 mV. Bu değeri bir sonraki ölçümle karşılaştıracağız.
+
+## Farklı yüklerde dropout ve regülasyon
+
+`WP01_03_LoadSweep.asc` ile aynı giriş taramasını dört farklı direnç için yaptık. Böylece 10, 50, 100 ve 150 mA nominal yük noktalarına ulaştık. Gerilim eşiklerini ve regüle bölgedeki üç gerilimi ölçtük.
+
+```spice
+.step param Rload list 330 66 33 22
+.meas DC VinDO FIND V(vin) WHEN V(vout)=3.267
+.meas DC Vdrop PARAM VinDO-3.267
+.meas DC Vout4 FIND V(vout) AT=4
+.meas DC Vout5 FIND V(vout) AT=5
+.meas DC Vout55 FIND V(vout) AT=5.5
+```
+
+![Gerçek dört yük taraması. Giriş gerilimi yatay eksende, çıkış gerilimi düşey eksende. Daha büyük yükte regülasyon başlangıcı sağa kayıyor.](Figures/load_sweep.png){#fig-load-dc width=80%}
+
+| $R_L$ (Ω) | Nominal (mA) | $V_{IN,DO}$ (V) | Dropout (mV) | $V_{OUT}$ (5 V girişte) |
+|---:|---:|---:|---:|---:|
+| 330 | 10 | 3.284603 | 17.603 | 3.296481 |
+| 66 | 50 | 3.352777 | 85.777 | 3.295539 |
+| 33 | 100 | 3.435074 | 168.074 | 3.294832 |
+| 22 | 150 | 3.514435 | 247.435 | 3.294289 |
+
+![Ölçüm loglarından oluşturulan dropout grafiği. Akım ekseni nominal 3.3 V değerlerine göre verilmiştir.](Figures/dropout.svg){#fig-dropout width=100%}
+
+Akım arttıkça PMOS'un daha fazla gerilim düşümüne ihtiyacı var. Nominal 100 mA için ölçülen 168.074 mV analitik hesapla uyuşuyor.
+
+Line regulation, giriş gerilimi değiştiğinde regüle edilmiş çıkışın ne kadar değiştiğini anlatır. Örneğin 33 Ω için
+
+$$
+\frac{\Delta V_{OUT}}{\Delta V_{IN}}
+=\frac{3.29484319687-3.29474282265}{5.5-4}
+=66.916\,\mu\mathrm V/\mathrm V
+$$
+
+| Nominal yük (mA) | $V_{OUT}$ (4 V girişte) | $V_{OUT}$ (5.5 V girişte) | Line regulation (µV/V) |
+|---:|---:|---:|---:|
+| 10 | 3.296474 | 3.296485 | 7.470 |
+| 50 | 3.295522 | 3.295547 | 16.689 |
+| 100 | 3.294743 | 3.294843 | 66.916 |
+| 150 | 3.293977 | 3.294303 | 217.438 |
+
+Yük regülasyonunu 5 V girişte 10–150 mA nominal aralığında karşılaştırdığımızda çıkış 2.192 mV azalıyor. Gerçek akım farkı yaklaşık 139.74 mA olduğundan eşdeğer kapalı çevrim çıkış direnci yaklaşık 15.68 mΩ. Tüm regüle çalışma noktaları ±%1 bandı içinde.
+
+Bu sonuçlar bize bir DC regülatör kurduğumuzu gösteriyor. Ama bir şeye henüz cevap vermedik: Kontrol döngüsü yük değişimine yeterince hızlı ve kararlı cevap verebilecek mi?

@@ -1,6 +1,6 @@
 # CP05 — WP01 evidence catalogue
 
-Original user-provided LTspice screenshots. Images are preserved without cropping, recoloring or editing. Local ASC has not been uploaded as of this checkpoint.
+Original user-provided LTspice screenshots. Images are preserved without cropping, recoloring or editing. Source ASC files were subsequently uploaded in commit 073921c. See [simulation index](../SIMULATION_FILES.md).
 
 | File | Source filename | Content |
 |---|---|---|
@@ -36,4 +36,4 @@ Original snapshots `WP01_03_LoadSweep_Circuit.png` (image(7).png) and `WP01_03_L
 |33|3.435074|168.074|3.29474282265|3.29483175278|3.29484319687|66.916|
 |22|3.514435|247.435|3.29397702217|3.29428911209|3.29430317879|217.438|
 
-All VOUT at VIN 4/5/5.5 V within ±1% of 3.3 V. At nominal 33 Ω, analytical threshold VIN=3.43507348 V agrees with measured 3.43507375 V. At VIN=5 V, load regulation across 330→22 Ω: ΔVOUT=-2.191782 mV, actual current difference ≈139.74 mA, effective output resistance ≈15.683 mΩ (magnitude). From nominal OP, PIN=0.499816 W, useful PLOAD=0.328967 W, difference 0.170849 W, efficiency 65.818%. Calculation uses ideal model, no real quiescent-current or thermal model. LTspice warned that W=L=1 µm is shorter/narrower than recommended for LEVEL=1. This is a pedagogical square-law model rather than calibrated device geometry; no physical validation. WP01 complete. WP02 next.
+All VOUT at VIN 4/5/5.5 V within ±1% of 3.3 V. At nominal 33 Ω, analytical threshold VIN=3.43507348 V agrees with measured 3.43507375 V. At VIN=5 V, load regulation across 330→22 Ω: ΔVOUT=-2.191782 mV, actual current difference ≈139.74 mA, effective output resistance ≈15.683 mΩ (magnitude). From nominal OP, PIN=0.499816 W, useful PLOAD=0.328967 W, difference 0.170849 W, efficiency 65.818%. Calculation uses ideal model, no real quiescent-current or thermal model. LTspice warned that W=L=1 µm is shorter/narrower than recommended for LEVEL=1. This is a pedagogical square-law model rather than calibrated device geometry; no physical validation. WP01 complete. Subsequent WP02–WP04 results are recorded in the [study report](../Documentation/Study_Report.qmd) and [measurement data](../Documentation/Data/README.md).

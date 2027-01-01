@@ -2,9 +2,9 @@
 
 **Updated:** 2027-01-01 (Europe/Istanbul)  
 **Program version:** 1.0  
-**Repository-tracked study progression:** 16 / 24 WPs completed or closed for progression (66.7%); 3 / 5 projects closed for progression.  
+**Repository-tracked study progression:** 19 / 24 WPs completed or closed for progression (79.2%); 4 / 5 projects closed for progression.  
 **Formal verification:** 8 / 24 WPs fully verified; 0 / 5 projects formally passed. CP-01 closed at learner's explicit direction; CP-02 numerical track completed, actual Simscape validation pending.  
-**Current work:** **CP05-WP02 — LDO small-signal model and loop gain**. Reading-only projects are not newly documented here at the learner’s request.
+**Current work:** **CP05 study closed — proceed to the separate 125 W Buck Converter project when ready**. Reading-only projects are not newly documented here at the learner’s request.
 
 | Project | Study status | Closed WPs | Next |
 |---|---|---:|---|
@@ -12,7 +12,7 @@
 | CP-02 Reaction Wheel | NUMERICAL TRACK CLOSED (Multibody pending) | 5/5 | Optional Simscape check |
 | CP-03 Robotic Arm | NOT TRACKED (reading-only) | 0/5 recorded | None |
 | CP-04 Op-Amp | STUDY CLOSED (WP04 PM PASS, LOAD OS FAIL) | 4/4 | None |
-| CP-05 LDO | IN PROGRESS (WP01 PASS) | 1/4 | CP05-WP02 |
+| CP-05 LDO | STUDY CLOSED (educational model; partial verification) | 4/4 | None |
 
 ## CP-01 closeout
 - Learner explicitly requested to count WP01–WP06 as completed for progression and move on. Do not reinterpret this as proof of execution or a technical PASS.
@@ -47,10 +47,15 @@
 
 ## CP-05 checkpoint
 - WP01.1 nominal DC operating point PASS (5 V to 3.3 V, nominal 100 mA, target ±1%). Educational level-1 PMOS P_PASS: VTO=-1 V, KP=0.25 A/V², LAMBDA=0.02 1/V, W=L=1 µm, source/body at VIN. R1=17.5 kohm, R2=10 kohm, RL=33 ohm, Cout=10 µF, Vref=1.2 V. Behavioral error amplifier Vgate=limit(Vin+1000*(Vfb-Vref),0,Vin). PMOS inverts, hence FB is the amplifier positive input and REF the negative input.
-- Actual learner LTspice .op screenshot: VOUT=3.29483 V, VFB=1.19812 V, VGATE=3.12061 V, load current=99.8434 mA, source current=99.9635 mA, divider current=119.812 µA. Output error -5.17 mV (-0.157%). VSG=1.87939 V, VSD=1.70517 V, overdrive=0.87939 V: saturation; square-law prediction incl. channel-length modulation 99.9625 mA. No independent LTspice rerun. ASC remains local.
+- Actual learner LTspice .op screenshot: VOUT=3.29483 V, VFB=1.19812 V, VGATE=3.12061 V, load current=99.8434 mA, source current=99.9635 mA, divider current=119.812 µA. Output error -5.17 mV (-0.157%). VSG=1.87939 V, VSD=1.70517 V, overdrive=0.87939 V: saturation; square-law prediction incl. channel-length modulation 99.9625 mA. No independent LTspice rerun. ASC uploaded in 073921c.
 - WP01.2 input sweep screenshot verified: .dc V1 2.5 5.5 0.01; fixed 33 ohm load. VOUT rises during dropout, levels near 3.3 V; gate clamped at 0 V, releases near VIN≈3.46 V; VSG follows VIN up to knee then falls toward ~1.88 V. Analytic 1% target threshold VOUT=3.267 V at VIN≈3.43507 V, VIN−VOUT≈168.07 mV; calculated gate-release boundary 3.45811 V. Exact sweep cursor/measure outputs pending; line regulation not yet quantified. Raw screenshots and interpretations saved under CP-05_LDO_Stability/Evidence/README.md. WP01 remains partial; no change to WP totals.
 
-- WP01 PASS (educational DC model): combined VIN/RL sweep actual log confirms dropout 17.603/85.777/168.074/247.435 mV for 330/66/33/22 ohm. Nominal 33 ohm analytical 168.07348 mV matches measurement. Line regulation (4–5.5 V) 7.470/16.689/66.916/217.438 µV/V; at 5 V load regulation 2.192 mV across 10–150 mA nominal, effective output resistance 15.68 milliohm. Nominal calculated load efficiency 65.82%, PIN 499.816 mW, PLOAD 328.967 mW, difference 170.849 mW. All regulated points meet ±1% target. LEVEL=1 model dimensions warnings recorded; not a calibrated semiconductor model. Raw screenshots and log saved in Evidence; ASC local. Next WP02.
+- WP01 PASS (educational DC model): combined VIN/RL sweep actual log confirms dropout 17.603/85.777/168.074/247.435 mV for 330/66/33/22 ohm. Nominal 33 ohm analytical 168.07348 mV matches measurement. Line regulation (4–5.5 V) 7.470/16.689/66.916/217.438 µV/V; at 5 V load regulation 2.192 mV across 10–150 mA nominal, effective output resistance 15.68 milliohm. Nominal calculated load efficiency 65.82%, PIN 499.816 mW, PLOAD 328.967 mW, difference 170.849 mW. All regulated points meet ±1% target. LEVEL=1 model dimensions warnings recorded; not a calibrated semiconductor model. Raw screenshots and log saved in Evidence; ASC uploaded in 073921c.
+
+- WP02 core AC objective verified: Rg=15.915 kohm, Cgate=100 nF, Cout=10 uF, RL=33 ohm; approximate two poles 100 Hz/513.64 Hz; measured crossover 11.442 kHz and PM 3.262 degrees. Negative real phase log decoded as -10^(dB/20), not its displayed 180-degree complex argument. MATLAB counterpart not executed, so full formal scope remains partial.
+- WP03: ESR sweep 1 milliohm to 10 ohm. At 2.2 ohm, nominal 100 mA PM 70.21 degrees but 10 mA nominal load PM 48.36 degrees. 20-case sweep selected 3.3 ohm (smallest tested candidate satisfying all four loads, worst PM 64.25 degrees). Cout fixed at 10 uF.
+- WP04: large load steps initially produce large droop/overshoot due to slow gate RC and limiter saturation. Gate sweep 100/10/1 nF, selected 1 nF at ESR 3.3 ohm. Final AC crossover 0.858–2.881 MHz, PM 90.12–90.35 degrees across four resistor loads in educational model. Final 10–100 mA current step measured 3.070708 V min and 3.514339 V max, undershoot 225.773 mV and overshoot 219.509 mV relative to pre-step values. No exact settling metric or transient target. Real LDO model, Cout sweep, 150 mA worst-case load transient and PVT/hardware validation not done.
+- CP05 study closed for progression, not a formal full-project PASS. [Study report](CP-05_LDO_Stability/Documentation/Study_Report.qmd), [results](CP-05_LDO_Stability/RESULTS.md), [11 ASC index](CP-05_LDO_Stability/SIMULATION_FILES.md), 19 figures and supplied log tables. No new LTspice run or edits to ASC sources. Formal count remains 8/24 (WP02–04 original scope not fully executed). Next: separate 125 W Buck Converter project; CP03 remains reading-only at learner request.
 
 ## Workflow
 - Read this state, MASTER_PLAN.md and active PLAN.md before starting.
